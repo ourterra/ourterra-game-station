@@ -1,7 +1,7 @@
 {
   "name": "cgs-core",
   "displayName": "Game Station Core",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Workflow skills, safety hooks, a code reviewer and project templates for making games with Claude Code.",
   "author": {
     "name": "ourterra"

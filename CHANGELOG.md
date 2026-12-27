@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (2026-12-27, unreleased)
+
+### Changed
+
+- Genre guides: one file per genre (74 files, about 35 000 words, before: five group files with
+  about 4 900 words), each with engine fit, build order, starting values, traps, data model, tests
+  to write first, prototype, playtest, art, accessibility and cost.
+
 ## 0.3.0 (2026-12-27, unreleased)
 
 ### Added

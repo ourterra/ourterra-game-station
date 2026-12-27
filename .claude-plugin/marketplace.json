@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "CLAUDE GAME STATION: a modular game studio for Claude Code. Godot, Unity, Unreal Engine, the web, Defold, Roblox, LÖVE, Bevy, pygame and Ebitengine.",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "plugins": [
     {

@@ -1,7 +1,7 @@
 {
   "name": "cgs-systems",
   "displayName": "Game Station Systems",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Gameplay systems for Godot, Unity, Unreal and the web: patterns, physics, navigation, AI, terrain, procedural generation, effects, animation, audio, input, UI, saves, multiplayer and game feel.",
   "author": { "name": "ourterra" },
   "license": "MIT",

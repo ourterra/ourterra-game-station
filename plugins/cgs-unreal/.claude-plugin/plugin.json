@@ -1,7 +1,7 @@
 {
   "name": "cgs-unreal",
   "displayName": "Game Station Unreal",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Unreal Engine 5 setup, conventions, an offline project checker, automation tests and packaging, next to Epic's Unreal MCP plugin.",
   "author": { "name": "ourterra" },
   "license": "MIT",

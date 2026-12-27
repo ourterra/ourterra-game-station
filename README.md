@@ -20,8 +20,8 @@ playable starters for **Godot 4**, **browser games** (three.js, Phaser, PixiJS),
   sounds and low-poly meshes, plus an asset licence ledger.
 - **Local AI on request**: images, seamless PBR textures, music and sound effects through
   ComfyUI on your computer, with the model licences shown before anything is downloaded.
-- **Genre guides**: 74 genres with core loop, must-have systems, traps, first prototype and art
-  direction.
+- **Genre guides**: one file for each of 74 genres with core loop, build order, starting values,
+  traps, data model, tests to write first, prototype, playtest, art and accessibility.
 - **A rendering showcase**: the same rainy forest in three.js and Godot (instancing, PBR, HDR sky,
   wet surfaces, rain, volumetric mist, refraction, caustics, film LUT).
 

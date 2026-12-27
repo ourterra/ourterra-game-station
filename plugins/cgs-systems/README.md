@@ -21,7 +21,7 @@ Unity 6, Unreal Engine 5 and the web. For Defold, LÖVE, Bevy and pygame the sam
 | `feel` | camera, shake, hit pause, forgiveness |
 | `2d` | sprites, tilemaps, pixel art, parallax |
 | `dialogue` | Ink, Yarn Spinner, Dialogic, branching |
-| `genres` | 74 genre guides with art direction |
+| `genres` | 74 genre guides, one file each, with art direction |
 
 ## Install
 
