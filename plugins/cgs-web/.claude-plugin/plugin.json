@@ -1,0 +1,9 @@
+{
+  "name": "cgs-web",
+  "displayName": "Game Station Web",
+  "version": "0.1.0",
+  "description": "Browser games with Phaser 4 or three.js: playable starters, automated Chrome playtests, publishing and iOS/Android wrapping.",
+  "author": { "name": "ourterra" },
+  "license": "MIT",
+  "keywords": ["web", "html5", "phaser", "threejs", "capacitor", "game-development"]
+}

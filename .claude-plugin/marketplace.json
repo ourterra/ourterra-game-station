@@ -1,0 +1,66 @@
+{
+  "name": "claude-game-station",
+  "owner": {
+    "name": "ourterra"
+  },
+  "metadata": {
+    "description": "CLAUDE GAME STATION: a modular game studio for Claude Code. Godot, Unity, Unreal Engine and the web.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "cgs-core",
+      "source": "./plugins/cgs-core",
+      "description": "Workflow skills, safety hooks, a code reviewer and project templates. Install this first.",
+      "category": "development"
+    },
+    {
+      "name": "cgs-team",
+      "source": "./plugins/cgs-team",
+      "description": "Optional: 20 studio roles as subagents and a team workflow.",
+      "category": "development"
+    },
+    {
+      "name": "cgs-godot",
+      "source": "./plugins/cgs-godot",
+      "description": "Godot 4 specialist: setup, conventions, add-ons, tests, export.",
+      "category": "development"
+    },
+    {
+      "name": "cgs-unity",
+      "source": "./plugins/cgs-unity",
+      "description": "Unity 6 specialist that works next to the official Unity plugin.",
+      "category": "development"
+    },
+    {
+      "name": "cgs-unreal",
+      "source": "./plugins/cgs-unreal",
+      "description": "Unreal Engine 5 specialist that works next to Epic's Unreal MCP plugin.",
+      "category": "development"
+    },
+    {
+      "name": "cgs-web",
+      "source": "./plugins/cgs-web",
+      "description": "Browser games with three.js or Phaser, including iOS and Android wrappers.",
+      "category": "development"
+    },
+    {
+      "name": "cgs-graphics",
+      "source": "./plugins/cgs-graphics",
+      "description": "Rendering techniques with quality tiers: forest, PBR, sky, rain, fog, grading, water, GI.",
+      "category": "development"
+    },
+    {
+      "name": "cgs-systems",
+      "source": "./plugins/cgs-systems",
+      "description": "Gameplay systems: physics, navigation, terrain, voxels, VFX, animation, audio, UI, saves.",
+      "category": "development"
+    },
+    {
+      "name": "cgs-assets",
+      "source": "./plugins/cgs-assets",
+      "description": "Generate your own textures, skies, LUTs, sounds and meshes, and keep a license ledger.",
+      "category": "development"
+    }
+  ]
+}

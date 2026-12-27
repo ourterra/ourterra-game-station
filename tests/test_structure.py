@@ -1,0 +1,148 @@
+"""Structure checks for every plugin: manifests, frontmatter, links and listing budget.
+
+Run with: python3 -m unittest discover -s tests
+"""
+import json
+import os
+import re
+import unittest
+
+
+try:
+    import yaml
+except ImportError as error:  # reported as skipped, never as passed
+    raise unittest.SkipTest("PyYAML is required: python3 -m pip install pyyaml") from error
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLUGINS = os.path.join(ROOT, "plugins")
+# All names plus descriptions that Claude Code lists to the model stay under this size.
+LISTING_BUDGET = 8000
+DESCRIPTION_LIMIT = 120
+
+
+def plugin_dirs():
+    return sorted(os.path.join(PLUGINS, name) for name in os.listdir(PLUGINS)
+                  if os.path.isdir(os.path.join(PLUGINS, name)))
+
+
+def markdown_files():
+    for folder, dirs, files in os.walk(PLUGINS):
+        dirs[:] = sorted(d for d in dirs if d not in ("node_modules", ".godot"))
+        for name in sorted(files):
+            if name.endswith(".md"):
+                yield os.path.join(folder, name)
+
+
+def frontmatter(path):
+    with open(path, encoding="utf-8") as handle:
+        text = handle.read()
+    match = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not match:
+        return None, text
+    return yaml.safe_load(match.group(1)), text[match.end():]
+
+
+def skills():
+    for plugin in plugin_dirs():
+        base = os.path.join(plugin, "skills")
+        for name in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+            yield os.path.basename(plugin), name, os.path.join(base, name, "SKILL.md")
+
+
+def agents():
+    for plugin in plugin_dirs():
+        base = os.path.join(plugin, "agents")
+        for name in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+            yield os.path.basename(plugin), name.removesuffix(".md"), os.path.join(base, name)
+
+
+class Manifests(unittest.TestCase):
+    def test_marketplace_lists_exactly_the_plugin_folders(self):
+        with open(os.path.join(ROOT, ".claude-plugin", "marketplace.json"), encoding="utf-8") as handle:
+            market = json.load(handle)
+        listed = {entry["name"]: entry["source"] for entry in market["plugins"]}
+        folders = {os.path.basename(path) for path in plugin_dirs()}
+        self.assertEqual(set(listed), folders)
+        for name, source in listed.items():
+            self.assertEqual(source, f"./plugins/{name}")
+
+    def test_each_plugin_has_manifest_and_readme(self):
+        for plugin in plugin_dirs():
+            with self.subTest(plugin=os.path.basename(plugin)):
+                with open(os.path.join(plugin, ".claude-plugin", "plugin.json"), encoding="utf-8") as handle:
+                    manifest = json.load(handle)
+                self.assertEqual(manifest["name"], os.path.basename(plugin))
+                self.assertFalse(manifest["name"].startswith(("claude-", "anthropic-")))
+                self.assertEqual(manifest["license"], "MIT")
+                with open(os.path.join(plugin, "README.md"), encoding="utf-8") as handle:
+                    self.assertGreaterEqual(len(handle.read().split()), 40)
+
+
+class Frontmatter(unittest.TestCase):
+    def test_skills(self):
+        for plugin, name, path in skills():
+            with self.subTest(skill=f"{plugin}:{name}"):
+                meta, body = frontmatter(path)
+                self.assertIsNotNone(meta, "missing or broken frontmatter")
+                self.assertEqual(meta.get("name"), name)
+                self.assertTrue(meta.get("description"), "no description")
+                self.assertLessEqual(len(meta["description"]), DESCRIPTION_LIMIT)
+                self.assertTrue(body.strip())
+
+    def test_agents(self):
+        for plugin, name, path in agents():
+            with self.subTest(agent=f"{plugin}:{name}"):
+                meta, body = frontmatter(path)
+                self.assertIsNotNone(meta, "missing or broken frontmatter")
+                self.assertEqual(meta.get("name"), name)
+                self.assertTrue(meta.get("description"))
+                self.assertLessEqual(len(meta["description"]), DESCRIPTION_LIMIT)
+                self.assertTrue(body.strip())
+
+    def test_listing_budget(self):
+        total = 0
+        for plugin, name, path in skills():
+            meta, _ = frontmatter(path)
+            if meta and not meta.get("disable-model-invocation"):
+                total += len(f"{plugin}:{name}") + len(meta["description"])
+        self.assertLess(total, LISTING_BUDGET, f"listed skills use {total} characters")
+
+
+class Content(unittest.TestCase):
+    def test_relative_links_resolve(self):
+        link = re.compile(r"\]\((?!https?:|#|mailto:)([^)\s]+?)(?:#[^)]*)?\)")
+        for path in markdown_files():
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
+            for target in link.findall(text):
+                with self.subTest(file=os.path.relpath(path, ROOT), link=target):
+                    self.assertTrue(os.path.exists(os.path.join(os.path.dirname(path), target)))
+
+    def test_plugin_root_paths_exist(self):
+        reference = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+[\w/])")
+        for plugin in plugin_dirs():
+            for folder, _, files in os.walk(plugin):
+                if "node_modules" in folder:
+                    continue
+                for name in files:
+                    if not name.endswith((".md", ".json", ".sh")):
+                        continue
+                    path = os.path.join(folder, name)
+                    with open(path, encoding="utf-8") as handle:
+                        for target in reference.findall(handle.read()):
+                            with self.subTest(file=os.path.relpath(path, ROOT), target=target):
+                                self.assertTrue(os.path.exists(os.path.join(plugin, target.rstrip("/"))))
+
+    def test_no_placeholders(self):
+        placeholder = re.compile(r"\b(TODO|FIXME|TBD|lorem ipsum)\b|<your[ _-]|add your (code|logic) here", re.I)
+        for path in markdown_files():
+            if os.sep + "templates" + os.sep in path:
+                continue
+            with open(path, encoding="utf-8") as handle:
+                for number, line in enumerate(handle, 1):
+                    with self.subTest(file=os.path.relpath(path, ROOT), line=number):
+                        self.assertIsNone(placeholder.search(line), line.strip())
+
+
+if __name__ == "__main__":
+    unittest.main()

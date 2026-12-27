@@ -1,0 +1,38 @@
+# Game Station Systems
+
+Engine-neutral guidance for the systems most games need, with the matching tool in Godot 4,
+Unity 6, Unreal Engine 5 and the web.
+
+| Skill | For |
+|---|---|
+| `patterns` | state machines, signals, pooling, data-driven design |
+| `physics` | Jolt and engine physics, layers, stability |
+| `navigation` | Recast/Detour navigation meshes and agents |
+| `ai` | behaviour, perception, utility scoring |
+| `terrain` | heightfields, Terrain3D, voxels, chunks |
+| `procgen` | seeded generation and validation |
+| `vfx` | particles and effects, budgets, flashing safety |
+| `animation` | rigs, blending, root motion, retargeting |
+| `audio` | buses, variation, adaptive music |
+| `input` | actions, rebinding, touch and gamepad |
+| `ui` | scaling, safe areas, focus, menus |
+| `saves` | versioned, safe save files |
+| `multiplayer` | authority, prediction, testing |
+| `feel` | camera, shake, hit pause, forgiveness |
+| `2d` | sprites, tilemaps, pixel art, parallax |
+| `dialogue` | Ink, Yarn Spinner, Dialogic, branching |
+| `genres` | checklists per genre |
+
+## Install
+
+Add the marketplace once (see the repository README) and install `cgs-core` first, then:
+
+```
+/plugin install cgs-systems@claude-game-station
+```
+
+## What is tested
+
+Code examples are compiled or syntax-checked by `tests/compile_snippets.py`; the navigation
+example was also run in Node with `recast-navigation` 0.44. The advice for Unity and Unreal
+comes from their documentation and was not run in their editors.

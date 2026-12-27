@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Crystal Run</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f14; }
+      canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; }
+      #hud {
+        position: fixed; left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top));
+        color: #e8f1ff; font: 600 18px system-ui, sans-serif; text-shadow: 0 1px 3px #000;
+        pointer-events: none; user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hud" aria-live="polite">Crystals: 0</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+# Game Station Assets
+
+Generators that create game assets on your own computer, so a new project has textures, a sky, colour grading, sounds and vegetation without downloading anything or checking third-party licenses. Plus guidance on free asset sources and local AI models.
+
+| Skill | What you get |
+|---|---|
+| `textures` | Tileable PBR sets (bark, mud, leather, rock, moss) and alpha cards (needles, fern, grass) |
+| `lighting-assets` | Equirectangular HDR skies with sun direction; LUTs for three.js, Godot, Unity and Unreal |
+| `sounds` | Rain and wind loops, thunder, footsteps, game and UI effects |
+| `meshes` | Spruce, pine, rock, fern and grass GLB files with LODs for instancing |
+| `optimize` | glTF-Transform workflow for size, draw calls and LODs |
+| `sources` | CC0 and other sources, redistribution limits, character animation |
+| `ai-generation` | Local models with licenses and hardware needs (run with `/cgs-assets:ai-generation`) |
+
+Agent: `asset-producer`.
+
+Requirements: Python 3.9+, `pip install numpy pillow`. Generators record each file in `assets/ledger.csv` when the project has one (`/cgs-core:init` creates it).
+
+The procedural assets are good for prototypes, learning and stylised games. They do not replace an artist for hero assets or characters.
+
+## Install
+
+Add the marketplace once (see the repository README) and install `cgs-core` first, then:
+
+```
+/plugin install cgs-assets@claude-game-station
+```

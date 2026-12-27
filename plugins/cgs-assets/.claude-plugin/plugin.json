@@ -1,0 +1,9 @@
+{
+  "name": "cgs-assets",
+  "displayName": "Game Station Assets",
+  "version": "0.1.0",
+  "description": "Make your own game assets offline: PBR textures, foliage cards, HDR skies, colour LUTs, sound effects and low-poly models, plus free asset sources and local AI options.",
+  "author": { "name": "ourterra" },
+  "license": "MIT",
+  "keywords": ["assets", "textures", "pbr", "hdri", "lut", "audio", "gltf", "game-development"]
+}

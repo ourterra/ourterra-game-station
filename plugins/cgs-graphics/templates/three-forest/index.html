@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rainy Forest</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #10151a; }
+      canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; }
+      #hud, #message {
+        position: fixed; color: #e8eef4; font: 500 13px system-ui, sans-serif;
+        text-shadow: 0 1px 3px #000; user-select: none;
+      }
+      #hud { left: max(12px, env(safe-area-inset-left)); right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); pointer-events: none; }
+      #hud button {
+        pointer-events: auto; margin: 6px 6px 0 0; padding: 10px 12px; min-height: 44px;
+        border: 1px solid #8fa3b8; border-radius: 8px; background: #16222ecc; color: inherit; font: inherit;
+      }
+      #hud button.off { opacity: 0.45; text-decoration: line-through; }
+      #message { inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; font-size: 16px; white-space: pre-line; }
+      #message:empty { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="hud" aria-live="polite"></div>
+    <div id="message" role="status">Loading forest…</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

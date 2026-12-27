@@ -1,0 +1,8 @@
+# Web
+node_modules/
+coverage/
+playtest-results/
+*.log
+ios/App/Pods/
+android/.gradle/
+android/app/build/

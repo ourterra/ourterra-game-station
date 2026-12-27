@@ -1,0 +1,50 @@
+# Contributing
+
+## Layout
+
+```
+.claude-plugin/marketplace.json   the catalogue of plugins
+plugins/<name>/.claude-plugin/    plugin.json and icon
+plugins/<name>/skills/<skill>/    SKILL.md, references/, scripts/
+plugins/<name>/agents/            subagents
+plugins/cgs-core/hooks/           session, edit guard and data checks
+plugins/*/templates/              files copied into projects
+tests/                            repository tests
+```
+
+## Rules for skills
+
+- One job per skill. The description says when to use it, in at most 120 characters.
+- All skill names and descriptions that Claude can trigger stay below 8000 characters together;
+  `tests/test_structure.py` checks this.
+- Skills with side effects get `disable-model-invocation: true`.
+- Details go to `references/`, so `SKILL.md` stays short.
+- Quote frontmatter values that contain `: `.
+- State versions and dates for facts that change. Do not state what you have not checked.
+- Write in English.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+Code examples are compiled with Godot and the .NET SDK:
+
+```bash
+GODOT_BIN=/path/to/godot GODOT_NUPKGS=/path/to/GodotSharp/Tools/nupkgs python3 tests/compile_snippets.py
+```
+
+Groups without a tool are reported as skipped, not as passed.
+
+Validate the plugins:
+
+```bash
+claude plugin validate --strict .
+for p in plugins/*; do claude plugin validate --strict "$p"; done
+```
+
+## Pull requests
+
+Keep them small. Say what you ran and what you could not check. Do not add third-party files
+without their licence and a line in `THIRD_PARTY_NOTICES.md`.
