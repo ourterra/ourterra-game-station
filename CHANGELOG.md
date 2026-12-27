@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 (2026-12-27, unreleased)
+
+### Changed
+
+- The project is now called Ourterra Game Station. Its marketplace is `ourterra-game-station` and
+  every plugin name starts with `ogs-` instead of `cgs-`, so commands read `/ogs-core:start`.
+  Remove the old marketplace and add this one; game projects themselves need no change.
+
 ## 0.4.0 (2026-12-27, unreleased)
 
 ### Added
@@ -27,13 +35,13 @@
 
 ### Added
 
-- Roblox module (`cgs-roblox`): a multiplayer Rojo starter with server authority and saved best
+- Roblox module (`ogs-roblox`): a multiplayer Rojo starter with server authority and saved best
   scores, conventions, a checker (Rojo build, type check against the Roblox API, Lune tests) and
   publishing steps with the current access rules; works next to Roblox's official Studio plugin.
-- Ebitengine module (`cgs-ebitengine`): a Go starter with rule tests and a self-playing mode, a
+- Ebitengine module (`ogs-ebitengine`): a Go starter with rule tests and a self-playing mode, a
   checker (vet, tests, builds for Windows, macOS, Linux and the browser, a run), a browser build
   script and export notes.
-- PixiJS starter in `cgs-web`, with rule tests; the setup skill points to the official PixiJS skills.
+- PixiJS starter in `ogs-web`, with rule tests; the setup skill points to the official PixiJS skills.
 - The real-tool smoke check also covers Roblox, Ebitengine and the three web starters.
 
 ### Changed
@@ -48,7 +56,7 @@
 
 - Engine modules for Defold, LÖVE, Bevy and pygame-ce: playable starters with tests, a project
   checker, an engine specialist and export skills.
-- Local AI generation with ComfyUI (`cgs-assets:ai-generation`): images, seamless PBR textures,
+- Local AI generation with ComfyUI (`ogs-assets:ai-generation`): images, seamless PBR textures,
   music and sound effects; missing models are named with size and licence.
 - 74 genre guides with art direction (before: 31 short checklists).
 - Real-engine smoke check for the code starters (`tests/engine_smoke.py`) and a CI job for it.

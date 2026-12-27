@@ -1,0 +1,9 @@
+{
+  "name": "ogs-web",
+  "displayName": "Ourterra Game Station Web",
+  "version": "0.5.0",
+  "description": "Browser games with Phaser 4, PixiJS 8 or three.js: playable starters, automated Chrome playtests, publishing and iOS/Android wrapping.",
+  "author": { "name": "ourterra" },
+  "license": "MIT",
+  "keywords": ["web", "html5", "phaser", "pixijs", "threejs", "capacitor", "game-development"]
+}

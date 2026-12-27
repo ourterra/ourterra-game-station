@@ -1,0 +1,11 @@
+{
+  "name": "ogs-team",
+  "displayName": "Ourterra Game Station Team",
+  "version": "0.5.0",
+  "description": "Twenty studio roles as subagents plus a team workflow. Optional: each installed role adds a little context.",
+  "author": {
+    "name": "ourterra"
+  },
+  "license": "MIT",
+  "keywords": ["gamedev", "agents"]
+}

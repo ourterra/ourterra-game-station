@@ -66,14 +66,14 @@ def check_godot(items, workdir):
         name = f"snippets/{slug(source, line)}.{extension}"
         origin[name] = f"{source}:{line}"
         write(os.path.join(project, name), code)
-    checker = os.path.join(ROOT, "plugins", "cgs-godot", "scripts", "godot_check.gd")
+    checker = os.path.join(ROOT, "plugins", "ogs-godot", "scripts", "godot_check.gd")
     subprocess.run([binary, "--headless", "--path", project, "--import"], capture_output=True, timeout=900)
     result = subprocess.run([binary, "--headless", "--path", project, "--script", checker],
                             capture_output=True, text=True, timeout=900)
-    marker = next((l for l in result.stdout.splitlines() if l.startswith("CGS_CHECK:")), None)
+    marker = next((l for l in result.stdout.splitlines() if l.startswith("OGS_CHECK:")), None)
     if marker is None:
         return ["Godot snippet check did not finish:\n" + result.stderr[-2000:]], None
-    report = json.loads(marker[len("CGS_CHECK:"):])
+    report = json.loads(marker[len("OGS_CHECK:"):])
     if report["checked"] != len(items):
         return [f"Godot checked {report['checked']} files, expected {len(items)}"], None
     failures = []
@@ -205,7 +205,7 @@ def main(argv=None):
         else:
             key = "other"
         groups[key].append(item)
-    workdir = tempfile.mkdtemp(prefix="cgs-snippets-")
+    workdir = tempfile.mkdtemp(prefix="ogs-snippets-")
     failures, skipped = [], []
     try:
         for key, function in (("godot", check_godot), ("cs", check_csharp), ("unity", check_csharp_syntax),

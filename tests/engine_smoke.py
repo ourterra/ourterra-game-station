@@ -21,7 +21,7 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PLAYTEST = os.path.join(ROOT, "plugins", "cgs-web", "scripts", "playtest.mjs")
+PLAYTEST = os.path.join(ROOT, "plugins", "ogs-web", "scripts", "playtest.mjs")
 DEFINITIONS = os.environ.get("ROBLOX_DEFINITIONS")
 # engine: (extra checker arguments, Lua unit tests of the starter)
 ENGINES = {
@@ -37,7 +37,7 @@ ENGINES = {
 EXPECTED_GAPS = {"roblox": ("run: play it in Roblox Studio",)}
 WEB_STARTERS = ("phaser", "three", "pixi")
 # engines whose project to check is not templates/<engine>-starter of their own plugin
-PROJECTS = {"godot": ("cgs-graphics", "godot-forest")}
+PROJECTS = {"godot": ("ogs-graphics", "godot-forest")}
 
 
 def shell(command, cwd, timeout=900):
@@ -67,7 +67,7 @@ def web(folder):
     problems = []
     for name in WEB_STARTERS:
         target = os.path.join(folder, name)
-        shutil.copytree(os.path.join(ROOT, "plugins", "cgs-web", "templates", f"{name}-starter"), target,
+        shutil.copytree(os.path.join(ROOT, "plugins", "ogs-web", "templates", f"{name}-starter"), target,
                         ignore=shutil.ignore_patterns("node_modules", "dist"))
         steps = [["npm", "install", "--no-audit", "--no-fund"], ["npm", "run", "build"]]
         if os.path.isdir(os.path.join(target, "tests")):
@@ -85,9 +85,9 @@ def smoke(engine, folder):
     if engine == "web":
         return web(folder)
     args, lua_tests = ENGINES[engine]
-    plugin = os.path.join(ROOT, "plugins", f"cgs-{engine}")
+    plugin = os.path.join(ROOT, "plugins", f"ogs-{engine}")
     target = os.path.join(folder, engine)
-    owner, name = PROJECTS.get(engine, (f"cgs-{engine}", f"{engine}-starter"))
+    owner, name = PROJECTS.get(engine, (f"ogs-{engine}", f"{engine}-starter"))
     shutil.copytree(os.path.join(ROOT, "plugins", owner, "templates", name), target,
                     ignore=shutil.ignore_patterns("__pycache__", "target", ".godot"))
     if engine == "ebitengine":

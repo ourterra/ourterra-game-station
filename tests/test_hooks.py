@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HOOKS = os.path.join(ROOT, "plugins", "cgs-core", "hooks")
+HOOKS = os.path.join(ROOT, "plugins", "ogs-core", "hooks")
 
 
 def find_bash():
@@ -75,7 +75,7 @@ class Hooks(unittest.TestCase):
         for path in (".env", "release.keystore", "art/hero.png", ".godot/cache.cfg", "player.gd.uid"):
             code, err = self.guard(os.path.join(self.root, path))
             self.assertEqual(code, 2, path)
-            self.assertIn("Blocked by Game Station", err)
+            self.assertIn("Blocked by Ourterra Game Station", err)
 
     def test_guard_blocks_unity_meta_and_unreal_intermediate(self):
         self.make("Unity/ProjectSettings/ProjectVersion.txt", "m_EditorVersion: 6000.3.1f1\n")

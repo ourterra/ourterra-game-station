@@ -1,9 +1,0 @@
-{
-  "name": "cgs-love",
-  "displayName": "Game Station LÖVE",
-  "version": "0.4.0",
-  "description": "LÖVE 11.5 games in Lua: playable starter, conventions, a checker that runs the game and packaging.",
-  "author": { "name": "ourterra" },
-  "license": "MIT",
-  "keywords": ["love2d", "love", "lua", "game-development"]
-}

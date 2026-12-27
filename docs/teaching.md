@@ -15,23 +15,23 @@
 ## Roblox with students
 
 Letting others play a Roblox game needs an age check that processes a face scan or an ID document
-(see `cgs-roblox:publish`). Keep school projects private or test them in Studio, and ask the data
+(see `ogs-roblox:publish`). Keep school projects private or test them in Studio, and ask the data
 protection officer before students create or verify accounts.
 
 ## The teaching skill
 
-`/cgs-core:teach` turns the work into lessons: it explains before it builds, asks the learner to
+`/ogs-core:teach` turns the work into lessons: it explains before it builds, asks the learner to
 predict what a change will do, and keeps each step small.
 
 ## A short course: your first browser game (5 sessions of 90 minutes)
 
 | Session | Goal | Skills | Learners produce |
 |---|---|---|---|
-| 1 | Idea on one page | `cgs-core:brief`, `cgs-systems:genres` | brief with a core loop and a cut list |
-| 2 | Moving character | `cgs-web:setup`, `cgs-core:implement` | playable prototype on laptop and phone |
-| 3 | One rule that makes it a game | `cgs-core:design`, `cgs-core:test` | design note and a passing test |
-| 4 | Feel and fairness | `cgs-systems:feel`, `cgs-core:playtest` | play-test notes from a classmate |
-| 5 | Publish | `cgs-assets:sources`, `cgs-core:licenses`, `cgs-web:publish` | licence ledger and a build to share |
+| 1 | Idea on one page | `ogs-core:brief`, `ogs-systems:genres` | brief with a core loop and a cut list |
+| 2 | Moving character | `ogs-web:setup`, `ogs-core:implement` | playable prototype on laptop and phone |
+| 3 | One rule that makes it a game | `ogs-core:design`, `ogs-core:test` | design note and a passing test |
+| 4 | Feel and fairness | `ogs-systems:feel`, `ogs-core:playtest` | play-test notes from a classmate |
+| 5 | Publish | `ogs-assets:sources`, `ogs-core:licenses`, `ogs-web:publish` | licence ledger and a build to share |
 
 Ask learners to explain, in their own words, one piece of code per session. A game that works but
 nobody can explain has not been learned.

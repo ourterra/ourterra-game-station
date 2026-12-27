@@ -1,0 +1,9 @@
+{
+  "name": "ogs-pygame",
+  "displayName": "Ourterra Game Station pygame",
+  "version": "0.5.0",
+  "description": "pygame-ce games: playable starter, conventions, a headless checker and builds for desktop and the browser.",
+  "author": { "name": "ourterra" },
+  "license": "MIT",
+  "keywords": ["pygame", "pygame-ce", "python", "pygbag", "game-development"]
+}

@@ -14,17 +14,17 @@ from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGINS = os.path.join(ROOT, "plugins")
-sys.path.insert(0, os.path.join(PLUGINS, "cgs-core", "scripts"))
+sys.path.insert(0, os.path.join(PLUGINS, "ogs-core", "scripts"))
 
-from cgs_project import detect_engine  # noqa: E402
+from ogs_project import detect_engine  # noqa: E402
 
 
 def starter(engine):
-    return os.path.join(PLUGINS, f"cgs-{engine}", "templates", f"{engine}-starter")
+    return os.path.join(PLUGINS, f"ogs-{engine}", "templates", f"{engine}-starter")
 
 
 def script(engine, name="check_project.py"):
-    return os.path.join(PLUGINS, f"cgs-{engine}", "scripts", name)
+    return os.path.join(PLUGINS, f"ogs-{engine}", "scripts", name)
 
 
 def run(path, *args, env=None):
@@ -68,7 +68,7 @@ class Detection(Scratch):
                 found = detect_engine(starter(engine))
                 self.assertIsNotNone(found)
                 self.assertEqual(found[0], engine)
-        pixi = detect_engine(os.path.join(PLUGINS, "cgs-web", "templates", "pixi-starter"))
+        pixi = detect_engine(os.path.join(PLUGINS, "ogs-web", "templates", "pixi-starter"))
         self.assertEqual((pixi[0], pixi[2]), ("web", "Web (pixi.js)"))
 
     def test_similar_projects_are_not_taken_for_games(self):
@@ -81,7 +81,7 @@ class Detection(Scratch):
                 self.assertIsNone(detect_engine(folder))
 
     def test_init_adds_the_engine_ignore_lines(self):
-        init = os.path.join(PLUGINS, "cgs-core", "scripts", "init_project.py")
+        init = os.path.join(PLUGINS, "ogs-core", "scripts", "init_project.py")
         for engine, line in (("pygame", ".venv/"), ("love", "*.love"), ("defold", "*.pass.txt"), ("bevy", "target/"),
                              ("roblox", "build.rbxlx"), ("ebitengine", "dist/")):
             with self.subTest(engine=engine):
@@ -167,7 +167,7 @@ class Love(Scratch):
         write(folder, "__main__.py", "import sys, time\n"
               "print('drivers which support OpenGL 2.1', file=sys.stderr, flush=True)\n"
               "time.sleep(60)\n")  # python <folder> stands in for love <folder>
-        spec = importlib.util.spec_from_file_location("cgs_love_check", script("love"))
+        spec = importlib.util.spec_from_file_location("ogs_love_check", script("love"))
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         with mock.patch.dict(os.environ, {"DISPLAY": ":0"}):  # no xvfb: the stand-in needs no screen
@@ -214,8 +214,8 @@ class Love(Scratch):
             code, output = run(script("love", "package.py"), "--fit-web", web)
             self.assertEqual(code, 0, output)
         page = read(os.path.join(web, "index.html"))
-        self.assertEqual(page.count("cgs: fit the game"), 1)
-        self.assertLess(page.index("cgs: fit the game"), page.index("</head>"))
+        self.assertEqual(page.count("ogs: fit the game"), 1)
+        self.assertLess(page.index("ogs: fit the game"), page.index("</head>"))
         code, output = run(script("love", "package.py"), "--fit-web", self.folder)
         self.assertNotEqual(code, 0)
         self.assertIn("run love.js first", output)
@@ -334,7 +334,7 @@ class Ebitengine(Scratch):
 class Pixi(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "Node is not installed")
     def test_rules(self):
-        folder = os.path.join(PLUGINS, "cgs-web", "templates", "pixi-starter")
+        folder = os.path.join(PLUGINS, "ogs-web", "templates", "pixi-starter")
         result = subprocess.run([shutil.which("node"), "--test", "tests/rules.test.js"], cwd=folder,
                                 capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

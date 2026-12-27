@@ -6,6 +6,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import unittest
 
 
@@ -19,7 +20,7 @@ PLUGINS = os.path.join(ROOT, "plugins")
 # Skill names plus descriptions that Claude Code lists to the model stay under this size for a project
 # that installs every general plugin and up to three engine plugins.
 LISTING_BUDGET = 8000
-ENGINE_PLUGINS = tuple(f"cgs-{name}" for name in ("godot", "unity", "unreal", "web", "defold", "love", "bevy",
+ENGINE_PLUGINS = tuple(f"ogs-{name}" for name in ("godot", "unity", "unreal", "web", "defold", "love", "bevy",
                                                   "pygame", "roblox", "ebitengine"))
 DESCRIPTION_LIMIT = 120
 
@@ -127,7 +128,7 @@ class Content(unittest.TestCase):
 
     def test_skill_and_agent_references_exist(self):
         known = {f"{p}:{n}" for p, n, _ in skills()} | {f"{p}:{n}" for p, n, _ in agents()}
-        reference = re.compile(r"\bcgs-[a-z]+:[a-z0-9][a-z0-9-]*")
+        reference = re.compile(r"\bogs-[a-z]+:[a-z0-9][a-z0-9-]*")
         folders = [ROOT] + [os.path.join(ROOT, name) for name in ("docs", "evals")]
         paths = list(markdown_files()) + [os.path.join(folder, name) for folder in folders
                                           for name in sorted(os.listdir(folder)) if name.endswith((".md", ".json"))]
@@ -181,6 +182,20 @@ class Content(unittest.TestCase):
         self.assertIn(f"{len(plugin_dirs())} plugins**", readme)
         with open(os.path.join(ROOT, ".claude-plugin", "marketplace.json"), encoding="utf-8") as handle:
             self.assertIn(f"{skills} skills, {agents} agents and {tools} tools", handle.read())
+
+    def test_former_name_is_gone(self):
+        former = re.compile("c" + r"gs[-_:]|claude[ -]game[ -]" + "station", re.I)
+        tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True).stdout.decode("utf-8")
+        if not tracked:
+            self.skipTest("not a Git checkout")
+        for name in filter(None, tracked.split("\0")):
+            with self.subTest(file=name):
+                self.assertIsNone(former.search(name))
+                path = os.path.join(ROOT, name)
+                if name == "CHANGELOG.md" or name.endswith((".lock", ".png")) or not os.path.isfile(path):
+                    continue
+                with open(path, encoding="utf-8", errors="replace") as handle:
+                    self.assertIsNone(former.search(handle.read()))
 
     def test_no_placeholders(self):
         placeholder = re.compile(r"\b(TODO|FIXME|TBD|lorem ipsum)\b|<your[ _-]|add your (code|logic) here", re.I)

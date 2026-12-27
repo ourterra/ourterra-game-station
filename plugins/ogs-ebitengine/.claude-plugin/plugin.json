@@ -1,0 +1,16 @@
+{
+  "name": "ogs-ebitengine",
+  "displayName": "Ourterra Game Station Ebitengine",
+  "version": "0.5.0",
+  "description": "2D games in Go with Ebitengine: playable starter, conventions, tests, builds for desktop and browser, and a self-playing check.",
+  "author": {
+    "name": "ourterra"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ebitengine",
+    "golang",
+    "2d",
+    "game-development"
+  ]
+}

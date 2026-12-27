@@ -27,9 +27,9 @@ import threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-GENERAL = ["cgs-core", "cgs-team", "cgs-graphics", "cgs-systems", "cgs-assets"]
-ENGINES = ["cgs-godot", "cgs-web", "cgs-unity", "cgs-unreal", "cgs-pygame", "cgs-love", "cgs-defold", "cgs-bevy",
-           "cgs-roblox", "cgs-ebitengine"]
+GENERAL = ["ogs-core", "ogs-team", "ogs-graphics", "ogs-systems", "ogs-assets"]
+ENGINES = ["ogs-godot", "ogs-web", "ogs-unity", "ogs-unreal", "ogs-pygame", "ogs-love", "ogs-defold", "ogs-bevy",
+           "ogs-roblox", "ogs-ebitengine"]
 
 
 def profile(expect, engine, everything=False):
@@ -41,7 +41,7 @@ def profile(expect, engine, everything=False):
 
 
 def first_skill(lines):
-    """Return (skill, finished): the first cgs skill Claude calls, or None at the end."""
+    """Return (skill, finished): the first ogs skill Claude calls, or None at the end."""
     for line in lines:
         try:
             event = json.loads(line)
@@ -51,7 +51,7 @@ def first_skill(lines):
             for block in event.get("message", {}).get("content", []):
                 if block.get("type") == "tool_use" and block.get("name") == "Skill":
                     skill = str(block.get("input", {}).get("skill", ""))
-                    if skill.startswith("cgs-"):
+                    if skill.startswith("ogs-"):
                         return skill, True
         elif event.get("type") == "result":
             if event.get("is_error"):
@@ -82,7 +82,7 @@ def ask(claude, query, plugins, model, timeout, my_settings):
         command += ["--plugin-dir", os.path.join(ROOT, "plugins", name)]
     if model:
         command += ["--model", model]
-    folder = tempfile.mkdtemp(prefix="cgs-trigger-")
+    folder = tempfile.mkdtemp(prefix="ogs-trigger-")
     try:
         process = subprocess.Popen(command, cwd=folder, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                    stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",
@@ -114,7 +114,7 @@ def main():
     parser.add_argument("--only", help="only queries whose expected skill contains this text")
     parser.add_argument("--limit", type=int, help="run at most this many queries")
     parser.add_argument("--model", help="model to use, as for claude --model")
-    parser.add_argument("--engine", default="cgs-godot", choices=ENGINES,
+    parser.add_argument("--engine", default="ogs-godot", choices=ENGINES,
                         help="engine plugin for queries that are not about an engine")
     parser.add_argument("--all", action="store_true", help="load every plugin in every session")
     parser.add_argument("--my-settings", action="store_true", help="keep your user settings and plugins")

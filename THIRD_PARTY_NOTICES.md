@@ -45,7 +45,7 @@ Games built from the Ebitengine starter contain these; ship their licence notice
 | ComfyUI | GPL-3.0 |
 
 Godot, Unity and Unreal Engine are used under their own terms. Asset sources and AI models named
-in `cgs-assets` have their own terms; record every asset in the project's `assets/ledger.csv`.
+in `ogs-assets` have their own terms; record every asset in the project's `assets/ledger.csv`.
 
 ## Acknowledgements
 

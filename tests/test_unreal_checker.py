@@ -10,7 +10,7 @@ import unittest
 from support import remove_tree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECKER = os.path.join(ROOT, "plugins", "cgs-unreal", "scripts", "check_project.py")
+CHECKER = os.path.join(ROOT, "plugins", "ogs-unreal", "scripts", "check_project.py")
 
 GITIGNORE = "Binaries/\nIntermediate/\nSaved/\nDerivedDataCache/\n"
 ATTRIBUTES = "*.uasset filter=lfs diff=lfs merge=lfs -text\n*.umap filter=lfs diff=lfs merge=lfs -text\n"

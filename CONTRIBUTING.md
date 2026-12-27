@@ -7,7 +7,7 @@
 plugins/<name>/.claude-plugin/    plugin.json and icon
 plugins/<name>/skills/<skill>/    SKILL.md, references/, scripts/
 plugins/<name>/agents/            subagents
-plugins/cgs-core/hooks/           session, edit guard and data checks
+plugins/ogs-core/hooks/           session, edit guard and data checks
 plugins/*/templates/              files copied into projects
 tests/                            repository tests
 ```

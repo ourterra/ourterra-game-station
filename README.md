@@ -1,4 +1,4 @@
-# CLAUDE GAME STATION
+# Ourterra Game Station
 
 **112 skills · 33 agents · 21 command-line tools · 74 genre guides · 10 engines and platforms · 15 plugins**
 
@@ -34,20 +34,20 @@ You need Claude Code, Git, Python 3.9 or newer and `bash` (on Windows: Git for W
 From a clone (works for a private repository):
 
 ```bash
-git clone https://github.com/ourterra/claude-game-station.git
+git clone https://github.com/ourterra/ourterra-game-station.git
 ```
 
 Then inside Claude Code, started in the folder that contains the clone:
 
 ```text
-/plugin marketplace add ./claude-game-station
-/plugin install cgs-core@claude-game-station
+/plugin marketplace add ./ourterra-game-station
+/plugin install ogs-core@ourterra-game-station
 ```
 
 Or add it straight from GitHub (needs Git access to the repository):
 
 ```text
-/plugin marketplace add ourterra/claude-game-station
+/plugin marketplace add ourterra/ourterra-game-station
 ```
 
 Then install the modules you need. Every plugin adds its skill descriptions to the context, so
@@ -55,31 +55,31 @@ install only what the project uses, and normally one engine plugin (up to three 
 
 | Plugin | For | Skills | Agents |
 |---|---|---|---|
-| `cgs-core` | the workflow, hooks, project templates (install first) | 33 | 1 |
-| `cgs-team` | 20 studio roles and a team workflow | 1 | 20 |
-| `cgs-godot` | Godot 4: setup, conventions, add-ons, tests, export | 5 | 1 |
-| `cgs-web` | browser games with three.js, Phaser or PixiJS; mobile wrappers, publishing, play-testing | 5 | 1 |
-| `cgs-unity` | Unity 6, next to Unity's official plugin | 5 | 1 |
-| `cgs-unreal` | Unreal Engine 5, next to Epic's Unreal MCP plugin | 5 | 1 |
-| `cgs-roblox` | Roblox as Rojo projects: starter, type and test checks, publishing | 4 | 1 |
-| `cgs-defold` | Defold: starter, checker, bundles with bob | 4 | 1 |
-| `cgs-love` | LÖVE in Lua: starter, checker, packaging | 4 | 1 |
-| `cgs-bevy` | Bevy in Rust: starter, checker, desktop and web builds | 4 | 1 |
-| `cgs-pygame` | pygame-ce in Python: starter, checker, desktop and web builds | 4 | 1 |
-| `cgs-ebitengine` | Ebitengine in Go: starter, checker, desktop and browser builds | 4 | 1 |
-| `cgs-graphics` | rendering techniques and the forest showcase | 10 | 1 |
-| `cgs-systems` | physics, navigation, AI, procedural generation, saves, genres and more | 17 | 0 |
-| `cgs-assets` | generate textures, skies, LUTs, sounds, meshes; local AI; licence ledger | 7 | 1 |
+| `ogs-core` | the workflow, hooks, project templates (install first) | 33 | 1 |
+| `ogs-team` | 20 studio roles and a team workflow | 1 | 20 |
+| `ogs-godot` | Godot 4: setup, conventions, add-ons, tests, export | 5 | 1 |
+| `ogs-web` | browser games with three.js, Phaser or PixiJS; mobile wrappers, publishing, play-testing | 5 | 1 |
+| `ogs-unity` | Unity 6, next to Unity's official plugin | 5 | 1 |
+| `ogs-unreal` | Unreal Engine 5, next to Epic's Unreal MCP plugin | 5 | 1 |
+| `ogs-roblox` | Roblox as Rojo projects: starter, type and test checks, publishing | 4 | 1 |
+| `ogs-defold` | Defold: starter, checker, bundles with bob | 4 | 1 |
+| `ogs-love` | LÖVE in Lua: starter, checker, packaging | 4 | 1 |
+| `ogs-bevy` | Bevy in Rust: starter, checker, desktop and web builds | 4 | 1 |
+| `ogs-pygame` | pygame-ce in Python: starter, checker, desktop and web builds | 4 | 1 |
+| `ogs-ebitengine` | Ebitengine in Go: starter, checker, desktop and browser builds | 4 | 1 |
+| `ogs-graphics` | rendering techniques and the forest showcase | 10 | 1 |
+| `ogs-systems` | physics, navigation, AI, procedural generation, saves, genres and more | 17 | 0 |
+| `ogs-assets` | generate textures, skies, LUTs, sounds, meshes; local AI; licence ledger | 7 | 1 |
 
 ## Start
 
 Open your game folder (or an empty one) in Claude Code:
 
 ```text
-/cgs-core:start
+/ogs-core:start
 ```
 
-`/cgs-core:init` adds `CLAUDE.md`, path rules, ignore files, design templates and an asset ledger
+`/ogs-core:init` adds `CLAUDE.md`, path rules, ignore files, design templates and an asset ledger
 to a project. It never overwrites existing files.
 
 ## How it works

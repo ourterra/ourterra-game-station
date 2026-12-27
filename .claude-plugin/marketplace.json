@@ -1,100 +1,100 @@
 {
-  "name": "claude-game-station",
+  "name": "ourterra-game-station",
   "owner": {
     "name": "ourterra"
   },
   "metadata": {
     "description": "112 skills, 33 agents and 21 tools: a modular game studio for Claude Code. Godot, Unity, Unreal Engine, the web, Defold, Roblox, LÖVE, Bevy, pygame and Ebitengine.",
-    "version": "0.4.0"
+    "version": "0.5.0"
   },
   "plugins": [
     {
-      "name": "cgs-core",
-      "source": "./plugins/cgs-core",
+      "name": "ogs-core",
+      "source": "./plugins/ogs-core",
       "description": "Workflow skills, safety hooks, a code reviewer and project templates. Install this first.",
       "category": "development"
     },
     {
-      "name": "cgs-team",
-      "source": "./plugins/cgs-team",
+      "name": "ogs-team",
+      "source": "./plugins/ogs-team",
       "description": "Optional: 20 studio roles as subagents and a team workflow.",
       "category": "development"
     },
     {
-      "name": "cgs-godot",
-      "source": "./plugins/cgs-godot",
+      "name": "ogs-godot",
+      "source": "./plugins/ogs-godot",
       "description": "Godot 4 specialist: setup, conventions, add-ons, tests, export.",
       "category": "development"
     },
     {
-      "name": "cgs-unity",
-      "source": "./plugins/cgs-unity",
+      "name": "ogs-unity",
+      "source": "./plugins/ogs-unity",
       "description": "Unity 6 specialist that works next to the official Unity plugin.",
       "category": "development"
     },
     {
-      "name": "cgs-unreal",
-      "source": "./plugins/cgs-unreal",
+      "name": "ogs-unreal",
+      "source": "./plugins/ogs-unreal",
       "description": "Unreal Engine 5 specialist that works next to Epic's Unreal MCP plugin.",
       "category": "development"
     },
     {
-      "name": "cgs-web",
-      "source": "./plugins/cgs-web",
+      "name": "ogs-web",
+      "source": "./plugins/ogs-web",
       "description": "Browser games with three.js, Phaser or PixiJS, including iOS and Android wrappers.",
       "category": "development"
     },
     {
-      "name": "cgs-roblox",
-      "source": "./plugins/cgs-roblox",
+      "name": "ogs-roblox",
+      "source": "./plugins/ogs-roblox",
       "description": "Roblox as Rojo projects: starter, client-server conventions, type checks, tests, publishing.",
       "category": "development"
     },
     {
-      "name": "cgs-defold",
-      "source": "./plugins/cgs-defold",
+      "name": "ogs-defold",
+      "source": "./plugins/ogs-defold",
       "description": "Defold: playable starter, conventions, project checker, bundles for web, desktop and phones.",
       "category": "development"
     },
     {
-      "name": "cgs-love",
-      "source": "./plugins/cgs-love",
+      "name": "ogs-love",
+      "source": "./plugins/ogs-love",
       "description": "LÖVE (Lua): playable starter, conventions, a checker that runs the game, packaging.",
       "category": "development"
     },
     {
-      "name": "cgs-bevy",
-      "source": "./plugins/cgs-bevy",
+      "name": "ogs-bevy",
+      "source": "./plugins/ogs-bevy",
       "description": "Bevy (Rust): playable starter with tests, ECS conventions, checker, desktop and web builds.",
       "category": "development"
     },
     {
-      "name": "cgs-pygame",
-      "source": "./plugins/cgs-pygame",
+      "name": "ogs-pygame",
+      "source": "./plugins/ogs-pygame",
       "description": "pygame-ce (Python): playable starter, conventions, headless checker, desktop and web builds.",
       "category": "development"
     },
     {
-      "name": "cgs-ebitengine",
-      "source": "./plugins/cgs-ebitengine",
+      "name": "ogs-ebitengine",
+      "source": "./plugins/ogs-ebitengine",
       "description": "Ebitengine (Go): playable starter, conventions, checker, desktop and browser builds.",
       "category": "development"
     },
     {
-      "name": "cgs-graphics",
-      "source": "./plugins/cgs-graphics",
+      "name": "ogs-graphics",
+      "source": "./plugins/ogs-graphics",
       "description": "Rendering techniques with quality tiers: forest, PBR, sky, rain, fog, grading, water, GI.",
       "category": "development"
     },
     {
-      "name": "cgs-systems",
-      "source": "./plugins/cgs-systems",
+      "name": "ogs-systems",
+      "source": "./plugins/ogs-systems",
       "description": "Gameplay systems: physics, navigation, terrain, voxels, VFX, animation, audio, UI, saves.",
       "category": "development"
     },
     {
-      "name": "cgs-assets",
-      "source": "./plugins/cgs-assets",
+      "name": "ogs-assets",
+      "source": "./plugins/ogs-assets",
       "description": "Generate your own textures, skies, LUTs, sounds and meshes, and keep a license ledger.",
       "category": "development"
     }

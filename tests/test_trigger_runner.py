@@ -20,7 +20,7 @@ def emit(event):
 emit({"type": "system", "subtype": "init"})
 if "rain" in query:
     emit({"type": "assistant", "message": {"content": [
-        {"type": "tool_use", "name": "Skill", "input": {"skill": "cgs-graphics:weather"}}]}})
+        {"type": "tool_use", "name": "Skill", "input": {"skill": "ogs-graphics:weather"}}]}})
 if "broken" in query:
     emit({"type": "result", "is_error": True, "result": "Not logged in"})
 else:
@@ -53,10 +53,10 @@ class TriggerRunnerTest(unittest.TestCase):
             cases = os.path.join(folder, "cases.json")
             with open(cases, "w", encoding="utf-8") as handle:
                 json.dump({"queries": [
-                    {"id": 1, "query": "make it rain 100% 'now'", "expect": "cgs-graphics:weather"},
+                    {"id": 1, "query": "make it rain 100% 'now'", "expect": "ogs-graphics:weather"},
                     {"id": 2, "query": "capital of France", "expect": None},
-                    {"id": 3, "query": "add fog", "expect": "cgs-graphics:fog"},
-                    {"id": 4, "query": "broken session", "expect": "cgs-bevy:test"},
+                    {"id": 3, "query": "add fog", "expect": "ogs-graphics:fog"},
+                    {"id": 4, "query": "broken session", "expect": "ogs-bevy:test"},
                 ]}, handle)
             out = os.path.join(folder, "out.json")
             run = subprocess.run([sys.executable, RUNNER, "--file", cases, "--claude", fake,
@@ -70,9 +70,9 @@ class TriggerRunnerTest(unittest.TestCase):
                 calls = [json.loads(line) for line in handle]
             self.assertEqual(calls[0]["query"], "make it rain 100% 'now'")
             self.assertIn("--strict-mcp-config", calls[0]["argv"])
-            self.assertEqual(calls[0]["plugins"][-1], "cgs-godot")
-            self.assertEqual(calls[3]["plugins"][-1], "cgs-bevy")
-            self.assertNotIn("cgs-godot", calls[3]["plugins"])
+            self.assertEqual(calls[0]["plugins"][-1], "ogs-godot")
+            self.assertEqual(calls[3]["plugins"][-1], "ogs-bevy")
+            self.assertNotIn("ogs-godot", calls[3]["plugins"])
 
     def test_every_listed_skill_has_a_query(self):
         with open(os.path.join(ROOT, "evals", "triggers.json"), encoding="utf-8") as handle:

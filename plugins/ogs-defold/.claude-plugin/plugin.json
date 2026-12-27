@@ -1,0 +1,9 @@
+{
+  "name": "ogs-defold",
+  "displayName": "Ourterra Game Station Defold",
+  "version": "0.5.0",
+  "description": "Defold games in Lua: playable starter, conventions, a project checker and bundles for web, desktop and phones.",
+  "author": { "name": "ourterra" },
+  "license": "MIT",
+  "keywords": ["defold", "lua", "game-development", "mobile"]
+}

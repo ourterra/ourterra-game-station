@@ -11,7 +11,7 @@ import uuid
 from support import remove_tree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECKER = os.path.join(ROOT, "plugins", "cgs-unity", "scripts", "check_project.py")
+CHECKER = os.path.join(ROOT, "plugins", "ogs-unity", "scripts", "check_project.py")
 
 MOVER = "using UnityEngine;\npublic class Mover : MonoBehaviour { }\n"
 

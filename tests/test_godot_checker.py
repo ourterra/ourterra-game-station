@@ -6,9 +6,9 @@ import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECKER = os.path.join(ROOT, "plugins", "cgs-godot", "scripts", "check_project.py")
+CHECKER = os.path.join(ROOT, "plugins", "ogs-godot", "scripts", "check_project.py")
 
-SPEC = importlib.util.spec_from_file_location("cgs_godot_check", CHECKER)
+SPEC = importlib.util.spec_from_file_location("ogs_godot_check", CHECKER)
 checker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(checker)
 

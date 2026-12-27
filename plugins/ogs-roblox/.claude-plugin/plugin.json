@@ -1,0 +1,16 @@
+{
+  "name": "ogs-roblox",
+  "displayName": "Ourterra Game Station Roblox",
+  "version": "0.5.0",
+  "description": "Roblox games as Rojo projects: playable starter, server-authority conventions, type checks against the Roblox API, tests and publishing.",
+  "author": {
+    "name": "ourterra"
+  },
+  "license": "MIT",
+  "keywords": [
+    "roblox",
+    "luau",
+    "rojo",
+    "game-development"
+  ]
+}

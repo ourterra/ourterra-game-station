@@ -4,21 +4,21 @@
 
 ```
 marketplace.json
- ├─ cgs-core      skills (workflow) · hooks · project templates · code-reviewer
- ├─ cgs-team      20 role agents · /cgs-team:team
- ├─ cgs-godot     ┐
- ├─ cgs-web       │
- ├─ cgs-unity     │ engine setup, conventions, tests, export/build, one specialist each
- ├─ cgs-unreal    │
- ├─ cgs-roblox    ├ Unity, Unreal and Roblox work next to the official vendor plugins
- ├─ cgs-defold    │ Roblox, Defold, LÖVE, Bevy, pygame and Ebitengine come with a starter and a checker
- ├─ cgs-love      │
- ├─ cgs-bevy      │
- ├─ cgs-pygame    │
- ├─ cgs-ebitengine┘
- ├─ cgs-graphics  rendering skills · rendering-engineer · forest showcase (three.js, Godot)
- ├─ cgs-systems   gameplay systems and genres
- └─ cgs-assets    generators · local AI (ComfyUI) · sources and licences · optimisation
+ ├─ ogs-core      skills (workflow) · hooks · project templates · code-reviewer
+ ├─ ogs-team      20 role agents · /ogs-team:team
+ ├─ ogs-godot     ┐
+ ├─ ogs-web       │
+ ├─ ogs-unity     │ engine setup, conventions, tests, export/build, one specialist each
+ ├─ ogs-unreal    │
+ ├─ ogs-roblox    ├ Unity, Unreal and Roblox work next to the official vendor plugins
+ ├─ ogs-defold    │ Roblox, Defold, LÖVE, Bevy, pygame and Ebitengine come with a starter and a checker
+ ├─ ogs-love      │
+ ├─ ogs-bevy      │
+ ├─ ogs-pygame    │
+ ├─ ogs-ebitengine┘
+ ├─ ogs-graphics  rendering skills · rendering-engineer · forest showcase (three.js, Godot)
+ ├─ ogs-systems   gameplay systems and genres
+ └─ ogs-assets    generators · local AI (ComfyUI) · sources and licences · optimisation
 ```
 
 The core works alone. Engine modules use the core's workflow. Graphics uses the asset generators

@@ -20,7 +20,7 @@ from unittest import mock
 from urllib.parse import parse_qs, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "plugins", "cgs-assets", "scripts"))
+sys.path.insert(0, os.path.join(ROOT, "plugins", "ogs-assets", "scripts"))
 
 import comfy  # noqa: E402
 
@@ -86,10 +86,10 @@ class Stub(BaseHTTPRequestHandler):
                 graph = self.graphs[-1]
                 if "SaveImage" in [n["class_type"] for n in graph.values()]:
                     count = graph["latent"]["inputs"]["batch_size"]
-                    output = {"images": [{"filename": f"image_{i}.png", "subfolder": "cgs", "type": "output"}
+                    output = {"images": [{"filename": f"image_{i}.png", "subfolder": "ogs", "type": "output"}
                                          for i in range(count)]}
                 else:
-                    output = {"audio": [{"filename": "a.flac", "subfolder": "cgs", "type": "output"}]}
+                    output = {"audio": [{"filename": "a.flac", "subfolder": "ogs", "type": "output"}]}
                 self.reply({prompt_id: {"status": {"status_str": "success", "completed": True},
                                         "outputs": {"save": output}}})
         elif path == "/api/queue":
