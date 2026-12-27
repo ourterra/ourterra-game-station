@@ -7,6 +7,8 @@ import sys
 import tempfile
 import unittest
 
+from support import remove_tree
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKER = os.path.join(ROOT, "plugins", "cgs-unreal", "scripts", "check_project.py")
 
@@ -30,7 +32,7 @@ def run(root):
 class UnrealChecker(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.root)
+        self.addCleanup(remove_tree, self.root)
         write(self.root, "Game.uproject", json.dumps({"FileVersion": 3, "EngineAssociation": "5.7"}))
         write(self.root, "Content/Maps/Level.umap", b"\xc1\x83\x2a\x9e")
         write(self.root, "Content/Props/SM_Crate.uasset", b"\xc1\x83\x2a\x9e" + b"\0" * 20000)
@@ -85,7 +87,7 @@ class UnrealChecker(unittest.TestCase):
 
     def test_not_a_project(self):
         empty = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, empty)
+        self.addCleanup(remove_tree, empty)
         self.assertEqual(run(empty)[0], 2)
 
 

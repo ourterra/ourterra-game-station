@@ -34,17 +34,22 @@ def read(path, limit=None):
         return handle.read(limit) if limit else handle.read()
 
 
+def relative(path, root):
+    """Project-relative path with forward slashes, the way Unity writes asset paths."""
+    return os.path.relpath(path, root).replace(os.sep, "/")
+
+
 def asset_entries(root, top):
     """Yield (relative_path, is_dir) for everything under top that Unity imports."""
     for folder, dirs, files in os.walk(os.path.join(root, top)):
         dirs[:] = sorted(d for d in dirs if not ignored_by_unity(d))
         for name in dirs:
-            yield os.path.relpath(os.path.join(folder, name), root), True
+            yield relative(os.path.join(folder, name), root), True
         # A folder plugin is one asset: nothing inside it has its own .meta.
         dirs[:] = [d for d in dirs if not d.lower().endswith(FOLDER_PLUGINS)]
         for name in sorted(files):
             if not ignored_by_unity(name):
-                yield os.path.relpath(os.path.join(folder, name), root), False
+                yield relative(os.path.join(folder, name), root), False
 
 
 def check_meta(root, report):
@@ -52,7 +57,7 @@ def check_meta(root, report):
     tops = ["Assets"]
     packages = os.path.join(root, "Packages")
     if os.path.isdir(packages):
-        tops += [os.path.join("Packages", d) for d in sorted(os.listdir(packages))
+        tops += [f"Packages/{d}" for d in sorted(os.listdir(packages))
                  if os.path.isdir(os.path.join(packages, d)) and not ignored_by_unity(d)]
     for top in tops:
         entries = list(asset_entries(root, top))
@@ -119,7 +124,7 @@ def check_scripts(root, report):
         text = read(os.path.join(root, path))
         editor_only = assembly_is_editor_only(root, path)
         if editor_only is None:
-            editor_only = "Editor" in path.split(os.sep)[1:-1]
+            editor_only = "Editor" in path.split("/")[1:-1]
         line = None if editor_only else unguarded_editor_using(text)
         if line:
             report["errors"].append(
@@ -189,10 +194,9 @@ def check_git(root, report, large_bytes):
         if is_dir or os.path.getsize(os.path.join(root, path)) < large_bytes:
             continue
         name = os.path.basename(path)
-        posix = path.replace(os.sep, "/")
-        if not any(fnmatch.fnmatch(name.lower(), p.lower()) or fnmatch.fnmatch(posix, p) for p in patterns):
+        if not any(fnmatch.fnmatch(name.lower(), p.lower()) or fnmatch.fnmatch(path, p) for p in patterns):
             size = os.path.getsize(os.path.join(root, path)) // (1024 * 1024)
-            report["warnings"].append(f"{posix} is {size} MB and not covered by Git LFS")
+            report["warnings"].append(f"{path} is {size} MB and not covered by Git LFS")
 
 
 def check(root, large_bytes=LARGE_BYTES):

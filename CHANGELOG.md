@@ -8,6 +8,12 @@
   about 4 900 words), each with engine fit, build order, starting values, traps, data model, tests
   to write first, prototype, playtest, art, accessibility and cost.
 
+### Fixed
+
+- The Unity checker prints asset paths with forward slashes on Windows too.
+- Tests can delete Git's read-only files on Windows.
+- CI: Python 3.9 runs on Ubuntu 24.04, newer pushes cancel older runs and every job has a time limit.
+
 ## 0.3.0 (2026-12-27, unreleased)
 
 ### Added

@@ -8,6 +8,8 @@ import tempfile
 import unittest
 import uuid
 
+from support import remove_tree
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKER = os.path.join(ROOT, "plugins", "cgs-unity", "scripts", "check_project.py")
 
@@ -52,7 +54,7 @@ def run(root, *extra):
 class UnityChecker(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.root)
+        self.addCleanup(remove_tree, self.root)
         make_project(self.root)
 
     def test_clean_project_passes(self):
@@ -129,7 +131,7 @@ class UnityChecker(unittest.TestCase):
 
     def test_not_a_project(self):
         empty = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, empty)
+        self.addCleanup(remove_tree, empty)
         code, _ = run(empty)
         self.assertEqual(code, 2)
 
