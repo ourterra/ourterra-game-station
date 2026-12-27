@@ -23,7 +23,8 @@ def find_go(explicit=None):
 
 def wasm_exec(go, root):
     """Path of wasm_exec.js in the Go installation (lib/wasm since Go 1.24)."""
-    result = subprocess.run([go, "env", "GOROOT"], cwd=root, capture_output=True, text=True, check=True)
+    result = subprocess.run([go, "env", "GOROOT"], cwd=root, capture_output=True, text=True, check=True,
+                            errors="replace")
     goroot = result.stdout.strip()
     for parts in (("lib", "wasm"), ("misc", "wasm")):
         path = os.path.join(goroot, *parts, "wasm_exec.js")
@@ -65,4 +66,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):  # Windows pipes default to a legacy code page
+        stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

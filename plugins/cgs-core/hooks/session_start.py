@@ -21,7 +21,8 @@ def read_input():
 
 def git(root, *args):
     try:
-        result = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, timeout=5)
+        result = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, timeout=5,
+                                encoding="utf-8", errors="replace")
     except (OSError, subprocess.TimeoutExpired):
         return None
     return result.stdout if result.returncode == 0 else None
@@ -72,6 +73,8 @@ def main():
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdin, sys.stdout, sys.stderr):  # Claude Code speaks UTF-8; Windows pipes may not
+        stream.reconfigure(encoding="utf-8", errors="replace")
     try:
         main()
     except Exception as error:  # a snapshot must never break a session

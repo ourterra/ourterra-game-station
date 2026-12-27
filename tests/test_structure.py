@@ -151,6 +151,20 @@ class Content(unittest.TestCase):
                             with self.subTest(file=os.path.relpath(path, ROOT), target=target):
                                 self.assertTrue(os.path.exists(os.path.join(plugin, target.rstrip("/"))))
 
+    def test_scripts_and_hooks_write_utf8(self):
+        # Windows pipes use a legacy code page: a path or name outside it would end the script.
+        for plugin in plugin_dirs():
+            for kind in ("scripts", "hooks"):
+                folder = os.path.join(plugin, kind)
+                for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+                    if not name.endswith(".py"):
+                        continue
+                    with open(os.path.join(folder, name), encoding="utf-8") as handle:
+                        text = handle.read()
+                    if 'if __name__ == "__main__":' in text:
+                        with self.subTest(script=os.path.relpath(os.path.join(folder, name), ROOT)):
+                            self.assertIn('stream.reconfigure(encoding="utf-8"', text)
+
     def test_no_placeholders(self):
         placeholder = re.compile(r"\b(TODO|FIXME|TBD|lorem ipsum)\b|<your[ _-]|add your (code|logic) here", re.I)
         for path in markdown_files():

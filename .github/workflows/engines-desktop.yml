@@ -10,6 +10,10 @@ on:
         type: choice
         default: both
         options: [both, windows, macos]
+      only:
+        description: Engines to check, space separated
+        type: string
+        default: godot pygame love defold bevy roblox ebitengine web
 
 permissions:
   contents: read
@@ -63,7 +67,9 @@ jobs:
           echo "GODOT_BIN=$(cygpath -w "$tools/godot/Godot_v4.8-stable_win64.exe")" >> "$GITHUB_ENV"
           echo "LOVE_BIN=$(cygpath -w "$tools/love/love-11.5-win64/lovec.exe")" >> "$GITHUB_ENV"
           cygpath -w "$tools/roblox" >> "$GITHUB_PATH"
-          /c/msys64/usr/bin/bash -lc "pacman -Sy --noconfirm --needed mingw-w64-ucrt-x86_64-luajit"
+          /c/msys64/usr/bin/bash -lc "pacman -Sy --noconfirm --needed mingw-w64-ucrt-x86_64-luajit mingw-w64-ucrt-x86_64-mesa"
+          # The runner has no graphics card: LÖVE gets Mesa's software OpenGL next to its executable.
+          cp /c/msys64/ucrt64/bin/opengl32.dll love/love-11.5-win64/
       - name: Install Godot, LÖVE, LuaJIT and the Roblox tools (macOS)
         if: runner.os == 'macOS'
         run: |
@@ -99,7 +105,9 @@ jobs:
       - name: Install Rust
         run: rustup toolchain install 1.97.1 --profile minimal && rustup default 1.97.1
       - name: Check the starters
+        env:
+          ENGINES: ${{ inputs.only }}
         run: |
-          # MSYS2 goes last on PATH: it is here only for luajit.
-          if [ "$RUNNER_OS" = "Windows" ]; then PATH="$PATH:/c/msys64/ucrt64/bin"; fi
-          BOB_JAR="$RUNNER_TEMP/bob.jar" python tests/engine_smoke.py godot pygame love defold bevy roblox ebitengine web
+          # MSYS2 goes last on PATH: it is here for luajit and Mesa's libraries.
+          if [ "$RUNNER_OS" = "Windows" ]; then export PATH="$PATH:/c/msys64/ucrt64/bin" GALLIUM_DRIVER=llvmpipe; fi
+          BOB_JAR="$RUNNER_TEMP/bob.jar" python tests/engine_smoke.py $ENGINES

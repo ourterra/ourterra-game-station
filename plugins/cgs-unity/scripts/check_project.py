@@ -164,7 +164,7 @@ def check_settings(root, report):
 def git(root, *args):
     if not shutil.which("git"):
         return None
-    result = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
+    result = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True, errors="replace")
     return result if result.returncode in (0, 1) else None
 
 
@@ -231,4 +231,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):  # Windows pipes default to a legacy code page
+        stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

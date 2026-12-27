@@ -2,6 +2,11 @@
 
 ## 0.4.0 (2026-12-27, unreleased)
 
+### Added
+
+- A workflow, started by hand, that runs the real-engine checks on Windows and macOS.
+- The Godot forest demo is part of the real-engine checks.
+
 ### Changed
 
 - Genre guides: one file per genre (74 files, about 35 000 words, before: five group files with
@@ -10,6 +15,10 @@
 
 ### Fixed
 
+- Windows with a non-Western language setting: the edit guard let secret files through when the
+  folder name had certain letters, and checkers stopped with an encoding error. All scripts and
+  hooks now read and write UTF-8.
+- The LÖVE checker says that OpenGL 2.1 is missing instead of reporting a hang.
 - The Unity checker prints asset paths with forward slashes on Windows too.
 - Tests can delete Git's read-only files on Windows.
 - CI: Python 3.9 runs on Ubuntu 24.04, newer pushes cancel older runs and every job has a time limit.

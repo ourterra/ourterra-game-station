@@ -100,6 +100,15 @@ def syntax_without_love(root, files, timeout):
     return errors, None
 
 
+NO_OPENGL = "run: this computer has no OpenGL 2.1 (a virtual machine, or no graphics driver)"
+
+
+def lacks_opengl(*outputs):
+    """True if LOVE said it cannot create its window. After a timeout the output may still be bytes."""
+    return any("support OpenGL 2.1" in (part.decode("utf-8", "replace") if isinstance(part, bytes) else part or "")
+               for part in outputs)
+
+
 def run_game(binary, root, frames, timeout):
     """Return (errors, note, reason it could not run)."""
     command = [binary]
@@ -117,7 +126,9 @@ def run_game(binary, root, frames, timeout):
         try:
             result = subprocess.run(command + [copy], capture_output=True, text=True, timeout=timeout, env=env,
                                     errors="replace")
-        except subprocess.TimeoutExpired:
+        except subprocess.TimeoutExpired as error:
+            if lacks_opengl(error.stdout, error.stderr):
+                return [], None, NO_OPENGL
             return [f"the game did not finish {frames} frames within {timeout} s (hang, or waiting for input)"], None, None
         except OSError as error:
             return [], None, f"run: LÖVE did not start: {error}"
@@ -130,6 +141,8 @@ def run_game(binary, root, frames, timeout):
         return [], f"the game ran {frames} frames without an error (looks not checked)", None
     if result.returncode == 0:
         return [], "the game quit on its own without an error", None
+    if lacks_opengl(result.stdout, result.stderr):
+        return [], None, NO_OPENGL
     tail = (result.stderr or result.stdout).strip().splitlines()[-4:]
     return [f"LÖVE stopped with exit code {result.returncode}: " + " | ".join(tail)], None, None
 
@@ -218,4 +231,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):  # Windows pipes default to a legacy code page
+        stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

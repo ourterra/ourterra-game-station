@@ -17,7 +17,7 @@ from cgs_project import clean, detect_engine  # noqa: E402
 def version_of(command, *args):
     """Return the first output line of a version command, or None."""
     try:
-        result = subprocess.run([command, *args], capture_output=True, text=True, timeout=30)
+        result = subprocess.run([command, *args], capture_output=True, text=True, timeout=30, errors="replace")
     except (OSError, subprocess.TimeoutExpired):
         return None
     output = (result.stdout or result.stderr).strip().splitlines()
@@ -152,4 +152,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):  # Windows pipes default to a legacy code page
+        stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

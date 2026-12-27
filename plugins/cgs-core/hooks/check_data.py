@@ -38,7 +38,7 @@ def problem_with(path):
         parser = shutil.which("gdparse")
         if parser:
             try:
-                result = subprocess.run([parser, path], capture_output=True, text=True, timeout=40)
+                result = subprocess.run([parser, path], capture_output=True, text=True, timeout=40, errors="replace")
             except (OSError, subprocess.TimeoutExpired):
                 return None
             if result.returncode != 0:
@@ -99,6 +99,8 @@ def main():
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdin, sys.stdout, sys.stderr):  # Claude Code speaks UTF-8; Windows pipes may not
+        stream.reconfigure(encoding="utf-8", errors="replace")
     try:
         sys.exit(main())
     except Exception as error:  # a checker bug must not disturb the session

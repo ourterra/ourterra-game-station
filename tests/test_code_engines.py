@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGINS = os.path.join(ROOT, "plugins")
@@ -159,6 +160,26 @@ class Love(Scratch):
         code, report = check("love", folder)
         self.assertEqual(code, 1)
         self.assertIn("nothing", "\n".join(report["errors"]))
+
+    def test_missing_opengl_is_not_reported_as_a_hang(self):
+        # LÖVE then waits in a message box: a Windows machine without a graphics driver.
+        folder = self.copy("love")
+        write(folder, "__main__.py", "import sys, time\n"
+              "print('drivers which support OpenGL 2.1', file=sys.stderr, flush=True)\n"
+              "time.sleep(60)\n")  # python <folder> stands in for love <folder>
+        spec = importlib.util.spec_from_file_location("cgs_love_check", script("love"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with mock.patch.dict(os.environ, {"DISPLAY": ":0"}):  # no xvfb: the stand-in needs no screen
+            result = module.run_game(sys.executable, folder, 10, 5)
+        self.assertEqual(result, ([], None, module.NO_OPENGL))
+
+    def test_output_survives_a_legacy_code_page(self):
+        folder = os.path.join(self.folder, "Игра")  # not printable in cp1252 (Western Windows)
+        os.mkdir(folder)
+        code, output = run(script("love"), "--target", folder, env=dict(os.environ, PYTHONIOENCODING="cp1252"))
+        self.assertEqual(code, 2, output)
+        self.assertNotIn("Traceback", output)
 
     def test_packaging(self):
         folder = self.copy("love")

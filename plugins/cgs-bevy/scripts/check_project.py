@@ -49,7 +49,8 @@ def rustc_version():
     if not rustc:
         return None
     try:
-        out = subprocess.run([rustc, "--version"], capture_output=True, text=True, timeout=120).stdout
+        out = subprocess.run([rustc, "--version"], capture_output=True, text=True, timeout=120,
+                             errors="replace").stdout
     except (OSError, subprocess.TimeoutExpired):
         return None
     match = re.search(r"rustc (\d+\.\d+\.\d+)", out)
@@ -173,4 +174,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):  # Windows pipes default to a legacy code page
+        stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

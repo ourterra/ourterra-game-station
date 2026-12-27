@@ -74,7 +74,7 @@ def installed(python):
             "        pass\n"
             "print(json.dumps(out))\n")
     try:
-        result = subprocess.run([python, "-c", code], capture_output=True, text=True, timeout=60)
+        result = subprocess.run([python, "-c", code], capture_output=True, text=True, timeout=60, errors="replace")
         return json.loads(result.stdout or "{}")
     except (OSError, ValueError, subprocess.TimeoutExpired):
         return None
@@ -259,4 +259,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):  # Windows pipes default to a legacy code page
+        stream.reconfigure(encoding="utf-8", errors="replace")
     sys.exit(main())

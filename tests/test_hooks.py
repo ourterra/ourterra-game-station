@@ -33,6 +33,14 @@ def run_hook(name, payload, env=None):
     return result.returncode, result.stdout, result.stderr
 
 
+def run_hook_utf8(name, payload, env):
+    """As Claude Code sends it: raw UTF-8 bytes, not \\u escapes."""
+    result = subprocess.run([BASH, os.path.join(HOOKS, "run.sh").replace(os.sep, "/"), name],
+                            input=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                            capture_output=True, timeout=60, env=env)
+    return result.returncode, result.stdout.decode("utf-8", "replace"), result.stderr.decode("utf-8", "replace")
+
+
 @unittest.skipUnless(BASH, "bash not available")
 class Hooks(unittest.TestCase):
     def setUp(self):
@@ -49,6 +57,18 @@ class Hooks(unittest.TestCase):
     def guard(self, path):
         code, _, err = run_hook("guard_edit", {"cwd": self.root, "tool_input": {"file_path": path}})
         return code, err
+
+    def test_hooks_work_where_pipes_use_a_legacy_code_page(self):
+        # Windows with a Russian locale reads pipes as cp1251, while Claude Code writes UTF-8.
+        folder = os.path.join(self.root, "Игра")
+        self.make("Игра/main.lua", "function love.draw() end\n")
+        self.make("Игра/conf.lua", 'function love.conf(t) t.version = "11.5" end\n')
+        env = dict(os.environ, PYTHONIOENCODING="cp1251")
+        secret = os.path.join(folder, ".env")
+        code, _, err = run_hook_utf8("guard_edit", {"cwd": folder, "tool_input": {"file_path": secret}}, env)
+        self.assertEqual(code, 2, err)
+        _, out, err = run_hook_utf8("session_start", {"cwd": folder}, env)
+        self.assertIn("LÖVE", out, err)
 
     def test_guard_blocks_secrets_binaries_and_engine_files(self):
         self.make("project.godot")
