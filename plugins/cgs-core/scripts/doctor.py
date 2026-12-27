@@ -69,6 +69,13 @@ def collect(target):
         "npm": version_of("npm", "--version"),
         "ffmpeg": version_of("ffmpeg", "-version"),
         "blender": version_of("blender", "--version"),
+        "cargo": version_of("cargo", "--version"),
+        "rustc": version_of("rustc", "--version"),
+        "java": version_of("java", "--version"),
+        "luajit": version_of("luajit", "-v"),
+        "love": version_of("love", "--version") or version_of("/Applications/love.app/Contents/MacOS/love", "--version"),
+        "pygame": version_of(sys.executable, "-c",
+                             "import importlib.metadata as m; print(m.version('pygame-ce'))"),
         "gdtoolkit (gdparse)": version_of("gdparse", "--version"),
     }
     godot = [f"{path}: {version_of(path, '--version') or 'did not start'}" for path in godot_binaries()]
@@ -98,9 +105,18 @@ def notes(report, target):
         result.append(f"Unity {version} from ProjectVersion.txt was not found in the Unity Hub folders.")
     if key == "unreal" and not report["unreal"]:
         result.append("No Unreal Engine installation found. Set UE_ROOT if it is in a custom folder.")
+    tools = report["tools"]
+    if key == "love" and not tools["love"]:
+        result.append("LÖVE was not found. Install it from love2d.org or set LOVE_BIN for the checker.")
+    if key == "bevy" and not tools["cargo"]:
+        result.append("Rust is required for this Bevy project (https://rustup.rs).")
+    if key == "defold" and not os.environ.get("BOB_JAR"):
+        result.append("BOB_JAR is not set: command line builds need bob.jar and Java 25.")
+    if key == "pygame" and not tools["pygame"]:
+        result.append("pygame-ce is not installed for this Python; the project's virtual environment may have it.")
     if key == "web" and not report["tools"]["node"]:
         result.append("Node.js is required for this web project.")
-    if key in ("unity", "unreal", "godot") and not report["tools"]["git-lfs"]:
+    if key in ("unity", "unreal", "godot", "defold") and not report["tools"]["git-lfs"]:
         result.append("Git LFS is not installed; large binary assets will bloat the repository.")
     return result
 

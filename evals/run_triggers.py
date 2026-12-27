@@ -1,17 +1,25 @@
 #!/usr/bin/env python3
 """Check which skill Claude picks for each query in triggers.json.
 
-Each query starts one short Claude Code session with all station plugins loaded from
-this repository, in an empty folder, in plan mode. The run stops at the first Skill
+Each query starts one short Claude Code session in an empty folder, in plan mode, with
+station plugins loaded from this repository. The run stops at the first station Skill
 call or at the end of the answer. This uses your account and costs usage, so it asks
 first (--yes skips the question).
 
-    python3 evals/run_triggers.py --limit 5
+A session gets the plugins a real project would have: the general ones plus one engine
+(the engine of the expected skill, otherwise --engine). Loading all plugins at once
+(--all) overfills the skill listing and measures something no user would install.
+Your own settings are left out (--my-settings keeps them), so other installed plugins
+do not compete.
+
+    python3 evals/run_triggers.py --limit 5        (macOS, Linux)
+    py -3 evals\\run_triggers.py --limit 5          (Windows)
 """
 import argparse
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -19,16 +27,16 @@ import threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+GENERAL = ["cgs-core", "cgs-team", "cgs-graphics", "cgs-systems", "cgs-assets"]
+ENGINES = ["cgs-godot", "cgs-web", "cgs-unity", "cgs-unreal", "cgs-pygame", "cgs-love", "cgs-defold", "cgs-bevy"]
 
 
-def plugin_args():
-    plugins = os.path.join(ROOT, "plugins")
-    args = []
-    for name in sorted(os.listdir(plugins)):
-        path = os.path.join(plugins, name)
-        if os.path.isdir(os.path.join(path, ".claude-plugin")):
-            args += ["--plugin-dir", path]
-    return args
+def profile(expect, engine, everything=False):
+    """The plugins one session loads."""
+    if everything:
+        return GENERAL + ENGINES
+    plugin = str(expect or "").split(":")[0]
+    return GENERAL + [plugin if plugin in ENGINES else engine]
 
 
 def first_skill(lines):
@@ -51,23 +59,49 @@ def first_skill(lines):
     return None, False
 
 
-def ask(claude, query, model, timeout):
-    command = [claude, "-p", query, "--output-format", "stream-json", "--verbose",
-               "--permission-mode", "plan", "--no-session-persistence"] + plugin_args()
+def stop(process):
+    """Kill the session together with everything it started."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(process.pid)], capture_output=True)
+    else:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except OSError:
+            pass
+    process.kill()
+
+
+def ask(claude, query, plugins, model, timeout, my_settings):
+    # The query goes through stdin: Windows .cmd launchers mangle quotes and % in arguments.
+    command = [claude, "-p", "--output-format", "stream-json", "--verbose", "--permission-mode", "plan",
+               "--no-session-persistence", "--strict-mcp-config"]
+    if not my_settings:
+        command += ["--setting-sources", "project,local"]
+    for name in plugins:
+        command += ["--plugin-dir", os.path.join(ROOT, "plugins", name)]
     if model:
         command += ["--model", model]
-    with tempfile.TemporaryDirectory() as folder:
-        process = subprocess.Popen(command, cwd=folder, stdout=subprocess.PIPE,
-                                   stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
-        timer = threading.Timer(timeout, process.kill)
+    folder = tempfile.mkdtemp(prefix="cgs-trigger-")
+    try:
+        process = subprocess.Popen(command, cwd=folder, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                   stderr=subprocess.DEVNULL, text=True, encoding="utf-8", errors="replace",
+                                   start_new_session=True)
+        timer = threading.Timer(timeout, stop, [process])
         timer.start()
         try:
+            try:
+                process.stdin.write(query)
+                process.stdin.close()
+            except OSError:
+                pass  # the program ended early; its output says why
             skill, finished = first_skill(process.stdout)
         finally:
             timer.cancel()
-            process.kill()
+            stop(process)
             process.stdout.close()
             process.wait()
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
     if not finished:
         raise RuntimeError("no result within %d seconds" % timeout)
     return skill
@@ -79,6 +113,10 @@ def main():
     parser.add_argument("--only", help="only queries whose expected skill contains this text")
     parser.add_argument("--limit", type=int, help="run at most this many queries")
     parser.add_argument("--model", help="model to use, as for claude --model")
+    parser.add_argument("--engine", default="cgs-godot", choices=ENGINES,
+                        help="engine plugin for queries that are not about an engine")
+    parser.add_argument("--all", action="store_true", help="load every plugin in every session")
+    parser.add_argument("--my-settings", action="store_true", help="keep your user settings and plugins")
     parser.add_argument("--timeout", type=int, default=180, help="seconds per query")
     parser.add_argument("--claude", default=shutil.which("claude") or "claude", help="Claude Code executable")
     parser.add_argument("--out", help="write the results as JSON to this file")
@@ -102,7 +140,8 @@ def main():
     results = []
     for item in queries:
         try:
-            got = ask(options.claude, item["query"], options.model, options.timeout)
+            got = ask(options.claude, item["query"], profile(item["expect"], options.engine, options.all),
+                      options.model, options.timeout, options.my_settings)
             status = "PASS" if got == item["expect"] else "FAIL"
         except (OSError, RuntimeError) as error:
             got, status = str(error), "ERROR"

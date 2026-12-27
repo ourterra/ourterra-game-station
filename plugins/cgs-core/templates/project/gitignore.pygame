@@ -1,0 +1,5 @@
+# Python and pygame
+__pycache__/
+.venv/
+venv/
+*.spec

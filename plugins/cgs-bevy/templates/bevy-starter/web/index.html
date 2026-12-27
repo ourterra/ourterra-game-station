@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gem Run</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #111; }
+      #frame { width: 100vw; height: 100vh; }
+      canvas { display: block; touch-action: none; }
+    </style>
+  </head>
+  <body>
+    <div id="frame"><canvas id="game"></canvas></div>
+    <script type="module">
+      import init from "./pkg/gem_run.js";
+      // Bevy leaves the event loop through an exception on the web; that one is expected.
+      init().catch((error) => {
+        if (!String(error).includes("Using exceptions for control flow")) throw error;
+      });
+    </script>
+  </body>
+</html>

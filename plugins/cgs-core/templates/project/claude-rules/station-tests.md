@@ -6,6 +6,8 @@ paths:
   - "**/*.test.*"
   - "**/*_test.gd"
   - "**/test_*.gd"
+  - "**/test_*.py"
+  - "**/test_*.lua"
 ---
 
 # Tests

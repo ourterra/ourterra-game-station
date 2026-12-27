@@ -8,7 +8,7 @@ argument-hint: "[scope]"
 
 Scope: $ARGUMENTS
 
-1. Find the existing setup (GUT or gdUnit4, Unity Test Framework, Unreal Automation, Vitest, Playwright) and its command in `CLAUDE.md`. If none exists, propose one via the engine plugin's test skill.
+1. Find the existing setup (GUT or gdUnit4, Unity Test Framework, Unreal Automation, Vitest, Playwright, `cargo test`, `unittest`, plain `luajit` test files) and its command in `CLAUDE.md`. If none exists, propose one via the engine plugin's test skill.
 2. Test rules and formulas as plain code first; scene tests for wiring; play-mode or browser tests for the critical path.
 3. For a bug: write the failing test, watch it fail, fix, watch it pass.
 4. Make tests deterministic: seeded randomness, fixed time step, no dependence on frame rate or network.

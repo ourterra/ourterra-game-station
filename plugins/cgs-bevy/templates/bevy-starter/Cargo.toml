@@ -1,0 +1,23 @@
+[package]
+name = "gem_run"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+
+[dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["2d"] }
+
+# Keep your code fast to rebuild and the engine fast to run.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Smaller files for the browser: cargo build --profile wasm-release
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo" # keeps the feature list wasm-bindgen reads

@@ -8,7 +8,7 @@ argument-hint: "[idea or question]"
 
 Input: $ARGUMENTS
 
-1. Look at the current folder without changing anything. Detect the engine: `project.godot` (Godot), `ProjectSettings/ProjectVersion.txt` (Unity), `*.uproject` (Unreal), `package.json` with `three` or `phaser` (web).
+1. Look at the current folder without changing anything. Detect the engine: `project.godot` (Godot), `ProjectSettings/ProjectVersion.txt` (Unity), `*.uproject` (Unreal), `game.project` (Defold), `main.lua` using `love.` (LÖVE), `Cargo.toml` with `bevy` (Bevy), `pygame` in requirements (pygame), `package.json` with `three` or `phaser` (web).
 2. Pick the matching path and say which one you picked.
 
 | Situation | Path |
@@ -20,10 +20,10 @@ Input: $ARGUMENTS
 | A class or a learner | `/cgs-core:teach` |
 
 3. Ask only what you cannot see, at most three questions, with concrete options:
-   - Which engine? If undecided, recommend: Godot for 2D, small 3D and learning; web (three.js or Phaser) for instant sharing; Unity for broad mobile and asset ecosystem; Unreal for high-end 3D on desktop.
+   - Which engine? If undecided, recommend: Godot for 2D, small 3D and learning; web (three.js or Phaser) for instant sharing; Unity for broad mobile and asset ecosystem; Unreal for high-end 3D on desktop. Also covered: Defold (small mobile and web games), LÖVE (2D in Lua), pygame (learning Python), Bevy (Rust).
    - Which platforms first?
    - Own game, teaching or open source release?
-4. Check that the engine plugin is installed (`cgs-godot`, `cgs-unity`, `cgs-unreal`, `cgs-web`). If not, give the command: `/plugin install cgs-<engine>@claude-game-station`. For looks add `cgs-graphics`, for mechanics `cgs-systems`, for own assets `cgs-assets`.
+4. Check that the engine plugin is installed (`cgs-godot`, `cgs-unity`, `cgs-unreal`, `cgs-web`, `cgs-defold`, `cgs-love`, `cgs-bevy`, `cgs-pygame`). If not, give the command: `/plugin install cgs-<engine>@claude-game-station`. Install only the engine in use, because every installed skill takes room in the context. For looks add `cgs-graphics`, for mechanics `cgs-systems`, for own assets `cgs-assets`.
 5. If tools may be missing, offer `/cgs-core:doctor`.
 
 Keep the first answer short. Do not start building until the person has chosen.

@@ -12,6 +12,8 @@ allowed-tools: Read, Glob, Grep
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_project.py" --target .
 ```
 
+On Windows use `py -3` instead of `python3`.
+
 It imports the project (writes Godot's normal cache), loads all scripts, scenes and resources, compiles shaders, and reports missing files, passwords in export presets and effects a target renderer cannot draw. Set `GODOT_BIN` or pass `--godot PATH` if Godot is not found. Report `NOT CHECKED` lines as not checked, never as passed.
 
 ## 2. Run the game briefly

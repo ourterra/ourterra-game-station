@@ -1,7 +1,7 @@
 {
   "name": "cgs-unity",
   "displayName": "Game Station Unity",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Unity 6 setup, conventions, an offline project checker, tests and builds, next to the official Unity plugin.",
   "author": { "name": "ourterra" },
   "license": "MIT",

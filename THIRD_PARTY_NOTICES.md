@@ -26,6 +26,13 @@ you download yourself; each keeps its own licence. Check the licence of the exac
 | Capacitor | MIT |
 | Unity official plugin (`Unity-Technologies/unity-agent-plugin`) | Unity Companion License |
 | Unreal Engine skills plugin for Claude Code (Epic Games) | MIT; the engine itself has its own EULA |
+| pygame-ce | LGPL-2.1 |
+| pygbag | MIT |
+| PyInstaller | GPL-2.0-or-later with an exception for the programs it builds |
+| LÖVE and love.js | zlib (LÖVE), MIT (love.js) |
+| Defold | Defold License (based on Apache-2.0; the engine itself may not be sold) |
+| Bevy | MIT or Apache-2.0 |
+| ComfyUI | GPL-3.0 |
 
 Godot, Unity and Unreal Engine are used under their own terms. Asset sources and AI models named
 in `cgs-assets` have their own terms; record every asset in the project's `assets/ledger.csv`.

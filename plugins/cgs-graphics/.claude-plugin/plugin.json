@@ -1,7 +1,7 @@
 {
   "name": "cgs-graphics",
   "displayName": "Game Station Graphics",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rendering techniques with tested templates: forests, PBR, HDR skies, rain, water, fog and colour grading for Godot, three.js, Unity and Unreal.",
   "author": { "name": "ourterra" },
   "license": "MIT",

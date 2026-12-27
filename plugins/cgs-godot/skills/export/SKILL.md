@@ -31,7 +31,7 @@ The preset name must match `export_presets.cfg`. The output folder must exist. U
 
 ## Test the result
 
-- Web: `python3 -m http.server -d build/web` and open `http://localhost:8000`. Test Safari on a real iPhone if phones are a target; keep the download small.
+- Web: `python3 -m http.server -d build/web` (Windows: `py -3 -m http.server -d build/web`) and open `http://localhost:8000`. Test Safari on a real iPhone if phones are a target; keep the download small.
 - Phones: install on a real device and watch the frame rate and heat for ten minutes.
 - Store rules change: `cgs-core:release` lists current requirements and where to re-check them.
 

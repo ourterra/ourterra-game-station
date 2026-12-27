@@ -15,4 +15,4 @@ Symptom: $ARGUMENTS
 5. Typical wins: instancing and batching, LODs and visibility ranges, culling, texture compression and mipmaps, fewer shadow casters, smaller effect buffers, pooling, spreading work over frames.
 6. Report a before/after table with the quality cost, and what remains unmeasured.
 
-The quality tiers in `cgs-graphics:quality-tiers` say which effect to turn down first.
+Turn effects down in the order of the fallbacks noted in `docs/render-plan.md` (`cgs-graphics:render-plan`).

@@ -1,0 +1,7 @@
+.internal/
+build/
+bundle/
+.editor_settings
+*.png.meta
+*.keystore
+*.pass.txt

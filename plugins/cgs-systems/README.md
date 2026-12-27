@@ -1,7 +1,7 @@
 # Game Station Systems
 
 Engine-neutral guidance for the systems most games need, with the matching tool in Godot 4,
-Unity 6, Unreal Engine 5 and the web.
+Unity 6, Unreal Engine 5 and the web. For Defold, LÖVE, Bevy and pygame the same principles apply; their engine plugins hold the specifics.
 
 | Skill | For |
 |---|---|
@@ -21,7 +21,7 @@ Unity 6, Unreal Engine 5 and the web.
 | `feel` | camera, shake, hit pause, forgiveness |
 | `2d` | sprites, tilemaps, pixel art, parallax |
 | `dialogue` | Ink, Yarn Spinner, Dialogic, branching |
-| `genres` | checklists per genre |
+| `genres` | 74 genre guides with art direction |
 
 ## Install
 

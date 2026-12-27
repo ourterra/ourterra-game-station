@@ -3,6 +3,5 @@ __pycache__/
 node_modules/
 dist/
 .godot/
-*.import
 .DS_Store
 Thumbs.db

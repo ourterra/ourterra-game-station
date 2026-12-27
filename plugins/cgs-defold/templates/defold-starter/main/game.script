@@ -1,0 +1,126 @@
+-- Gem Run: collect as many gems as you can before the time runs out.
+-- Self-test options: --config=gemrun.autoplay=1 --config=gemrun.frames=600
+local rules = require("main.rules")
+
+local STEP = 1 / 60
+local PLAYER_TINT = vmath.vector4(0.35, 0.75, 1.0, 1.0)
+local GEM_TINT = vmath.vector4(1.0, 0.8, 0.25, 1.0)
+local SPRITE_SIZE = 32
+
+local function make_square(size, tint)
+	local scale = size / SPRITE_SIZE
+	local id = factory.create("#squares", vmath.vector3(), nil, nil, vmath.vector3(scale, scale, 1))
+	go.set(msg.url(nil, id, "sprite"), "tint", tint)
+	return id
+end
+
+local function place(self)
+	local round = self.round
+	go.set_position(vmath.vector3(round.x, round.y, 0.2), self.player)
+	for i, gem in ipairs(round.gems) do
+		go.set_position(vmath.vector3(gem.x, gem.y, 0.1), self.gems[i])
+	end
+	local text
+	if round:finished() then
+		text = ("Time! You got %d gems. Enter, tap or A to play again."):format(round.score)
+	else
+		text = ("Gems %d   Time %d"):format(round.score, math.ceil(round.time_left))
+	end
+	if text ~= self.text then
+		self.text = text
+		go.set("hud#label", "text", text)
+	end
+end
+
+-- Screen pixels to arena units for the fixed-fit projection set in init.
+local function to_arena(self, screen_x, screen_y)
+	local width, height = window.get_size()
+	local config = self.round.config
+	local scale = math.min(width / config.width, height / config.height)
+	return (screen_x - (width - config.width * scale) / 2) / scale,
+		(screen_y - (height - config.height * scale) / 2) / scale
+end
+
+local function intent(self)
+	if self.autoplay then
+		return rules.autopilot(self.round)
+	end
+	local keys = self.keys
+	local dx = (keys.right or 0) - (keys.left or 0) + self.stick.x
+	local dy = (keys.up or 0) - (keys.down or 0) + self.stick.y
+	if self.pointer then
+		local ox, oy = self.pointer.x - self.round.x, self.pointer.y - self.round.y
+		local distance = math.sqrt(ox * ox + oy * oy)
+		if distance > 8 then
+			dx, dy = ox / distance, oy / distance
+		end
+	end
+	return dx, dy
+end
+
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	msg.post("@render:", "use_fixed_fit_projection", { near = -1, far = 1 })
+	msg.post("@render:", "clear_color", { color = vmath.vector4(0.09, 0.11, 0.16, 1) })
+	self.autoplay = sys.get_config_int("gemrun.autoplay", 0) == 1
+	self.frames = sys.get_config_int("gemrun.frames", 0)
+	self.round = rules.new_round()
+	self.keys = {}
+	self.stick = vmath.vector3()
+	self.lag = 0
+	self.frame = 0
+	self.player = make_square(self.round.config.player_size, PLAYER_TINT)
+	self.gems = {}
+	for i = 1, self.round.config.gem_count do
+		self.gems[i] = make_square(self.round.config.gem_size, GEM_TINT)
+	end
+	place(self)
+end
+
+function update(self, dt)
+	if self.frames > 0 then
+		dt = STEP -- fixed time in self-tests
+	end
+	self.lag = math.min(self.lag + dt, 0.25)
+	while self.lag >= STEP do
+		self.round:step(STEP, intent(self))
+		self.lag = self.lag - STEP
+	end
+	place(self)
+	self.frame = self.frame + 1
+	if self.frames > 0 and self.frame == self.frames then
+		print(("GEMRUN done: score %d, frames %d"):format(self.round.score, self.frame))
+		sys.exit(0)
+	end
+end
+
+local STICK = { pad_left = { "x", -1 }, pad_right = { "x", 1 }, pad_down = { "y", -1 }, pad_up = { "y", 1 } }
+
+function on_input(self, action_id, action)
+	if action_id == hash("touch") then
+		if action.released then
+			self.pointer = nil
+		else
+			local x, y = to_arena(self, action.screen_x, action.screen_y)
+			self.pointer = vmath.vector3(x, y, 0)
+		end
+		if action.pressed and self.round:finished() then
+			self.round:restart()
+		end
+	elseif action_id == hash("again") then
+		if action.pressed and self.round:finished() then
+			self.round:restart()
+		end
+	else
+		for _, name in ipairs({ "left", "right", "up", "down" }) do
+			if action_id == hash(name) then
+				self.keys[name] = action.released and 0 or 1
+			end
+		end
+		for name, axis in pairs(STICK) do
+			if action_id == hash(name) then
+				self.stick[axis[1]] = action.released and 0 or axis[2] * (action.value or 1)
+			end
+		end
+	end
+end

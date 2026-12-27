@@ -1,0 +1,9 @@
+{
+  "name": "cgs-bevy",
+  "displayName": "Game Station Bevy",
+  "version": "0.2.0",
+  "description": "Bevy games in Rust: playable starter with tests, ECS conventions, a project checker and desktop and web builds.",
+  "author": { "name": "ourterra" },
+  "license": "MIT",
+  "keywords": ["bevy", "rust", "ecs", "wasm", "game-development"]
+}

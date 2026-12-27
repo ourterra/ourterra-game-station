@@ -10,11 +10,11 @@ Generators that create game assets on your own computer, so a new project has te
 | `meshes` | Spruce, pine, rock, fern and grass GLB files with LODs for instancing |
 | `optimize` | glTF-Transform workflow for size, draw calls and LODs |
 | `sources` | CC0 and other sources, redistribution limits, character animation |
-| `ai-generation` | Local models with licenses and hardware needs (run with `/cgs-assets:ai-generation`) |
+| `ai-generation` | Images, seamless PBR textures, music and sound effects with local AI through ComfyUI |
 
 Agent: `asset-producer`.
 
-Requirements: Python 3.9+, `pip install numpy pillow`. Generators record each file in `assets/ledger.csv` when the project has one (`/cgs-core:init` creates it).
+Requirements: Python 3.9+, `pip install numpy pillow`; `ai-generation` also needs ComfyUI and the model files you choose to download. Generators record each file in `assets/ledger.csv` when the project has one (`/cgs-core:init` creates it).
 
 The procedural assets are good for prototypes, learning and stylised games. They do not replace an artist for hero assets or characters.
 

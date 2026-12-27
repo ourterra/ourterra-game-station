@@ -13,6 +13,8 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gen_sky.py" --preset storm --out assets/s
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gen_lut.py" storm --out assets/lut
 ```
 
+On Windows use `py -3` instead of `python3`.
+
 ## Sky
 
 Writes an equirectangular `.hdr`, a tone-mapped preview and a `.json` with `sun_direction` and colours. Presets: `storm`, `sunset`, `clear`, `overcast`. Options: `--azimuth`, `--elevation`, `--seed`, `--width` (4096 for close-up reflections).

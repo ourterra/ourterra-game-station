@@ -22,6 +22,8 @@ For one feature or one bug use `/cgs-core:implement` or `/cgs-core:bug` instead.
 python3 "${CLAUDE_SKILL_DIR}/scripts/journal.py" init --goal "..." --budget 8
 ```
 
+On Windows use `py -3` instead of `python3`.
+
 ## Each pass
 1. Play the current build the way a new player would: real inputs, late and wrong ones too. Web builds: `cgs-web:playtest`. Godot: run the scene and capture screenshots and logs.
 2. Write down the weakest moment with evidence.

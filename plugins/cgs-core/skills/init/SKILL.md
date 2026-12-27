@@ -1,7 +1,7 @@
 ---
 name: init
 description: Install station rules, safety settings and templates into this game folder.
-argument-hint: "[godot|unity|unreal|web]"
+argument-hint: "[godot|unity|unreal|web|defold|love|bevy|pygame]"
 disable-model-invocation: true
 ---
 
@@ -25,4 +25,4 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/init_project.py" --engine <engine> --targ
    - If `git` is not initialized, propose `git init`. For binary assets propose `git lfs install` when Git LFS is available.
    - Offer `/cgs-core:brief` if `design/brief.md` is still the empty template.
 
-If `python3` is not available, try `python`. If neither exists, say so and list the template folder `${CLAUDE_PLUGIN_ROOT}/templates/project` for manual copying.
+On Windows use `py -3` or `python` instead of `python3`. If neither exists, say so and list the template folder `${CLAUDE_PLUGIN_ROOT}/templates/project` for manual copying.

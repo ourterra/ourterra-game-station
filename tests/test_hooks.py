@@ -8,7 +8,22 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOOKS = os.path.join(ROOT, "plugins", "cgs-core", "hooks")
-BASH = shutil.which("bash")
+
+
+def find_bash():
+    """On Windows use Git's bash, as Claude Code does: the bash on PATH may be WSL's."""
+    if os.name != "nt":
+        return shutil.which("bash")
+    git = shutil.which("git")
+    folder = os.path.dirname(os.path.dirname(git)) if git else ""
+    for base in (folder, os.path.dirname(folder)):
+        candidate = os.path.join(base, "bin", "bash.exe")
+        if base and os.path.isfile(candidate):
+            return candidate
+    return None
+
+
+BASH = find_bash()
 
 
 def run_hook(name, payload, env=None):
@@ -47,6 +62,26 @@ class Hooks(unittest.TestCase):
         self.assertEqual(self.guard(os.path.join(self.root, "Unity/Assets/A.cs.meta"))[0], 2)
         self.make("UE/Game.uproject", "{}")
         self.assertEqual(self.guard(os.path.join(self.root, "UE/Intermediate/x.txt"))[0], 2)
+
+    def test_guard_blocks_defold_and_cargo_build_output_and_passwords(self):
+        self.make("Defold/game.project", "[project]\ntitle = X\n")
+        self.make("Rust/Cargo.toml", "[package]\nname = 'x'\n")
+        for path in ("Defold/build/default/main.luac", "Defold/.internal/lib.zip", "Defold/bundle/js-web/index.html",
+                     "Rust/target/debug/notes.rs", "keys/android.pass", "keys/release.pass.txt"):
+            self.assertEqual(self.guard(os.path.join(self.root, path))[0], 2, path)
+        for path in ("Defold/main/player.script", "Rust/src/main.rs", "docs/passwords.md"):
+            self.assertEqual(self.guard(os.path.join(self.root, path))[0], 0, path)
+
+    @unittest.skipUnless(shutil.which("luajit") or shutil.which("luac5.1") or shutil.which("luac"),
+                         "no Lua compiler")
+    def test_data_check_reports_broken_lua_and_defold_scripts(self):
+        for name in ("main.lua", "player.script", "hud.gui_script"):
+            broken = self.make(name, "function update(dt)\n  if dt then\nend\n")
+            code, _, err = run_hook("check_data", {"tool_input": {"file_path": broken}})
+            self.assertEqual(code, 2, name)
+            self.assertIn("Lua syntax error", err)
+        good = self.make("ok.lua", "local t = {}\nfunction t.f(a) return a + 1 end\nreturn t\n")
+        self.assertEqual(run_hook("check_data", {"tool_input": {"file_path": good}})[0], 0)
 
     def test_guard_allows_normal_source_and_examples(self):
         self.make("project.godot")

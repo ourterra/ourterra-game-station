@@ -1,4 +1,4 @@
-"""After an edit, check that JSON, Python and GDScript files still parse (exit 2 reports)."""
+"""After an edit, check that JSON, Python, GDScript and Lua files still parse (exit 2 reports)."""
 import json
 import os
 import shutil
@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 MAX_BYTES = 5 * 1024 * 1024
+LUA_FILES = (".lua", ".script", ".gui_script", ".render_script")
 JSON_WITH_COMMENTS = ("tsconfig", "jsconfig", "devcontainer")
 
 
@@ -42,6 +43,23 @@ def problem_with(path):
                 return None
             if result.returncode != 0:
                 return "GDScript parse error (gdparse):\n" + (result.stderr or result.stdout)[-1500:]
+    elif lower.endswith(LUA_FILES):
+        return lua_problem(path)
+    return None
+
+
+def lua_problem(path):
+    """LOVE and Defold run LuaJIT or Lua 5.1: use that compiler when it is installed."""
+    luajit, luac = shutil.which("luajit"), shutil.which("luac5.1") or shutil.which("luac")
+    if not luajit and not luac:
+        return None
+    command = [luajit, "-bl", path] if luajit else [luac, "-p", path]
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=40, errors="replace")
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if result.returncode != 0:
+        return "Lua syntax error:\n" + result.stderr.strip()[:600]
     return None
 
 

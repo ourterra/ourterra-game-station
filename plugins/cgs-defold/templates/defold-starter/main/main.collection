@@ -1,0 +1,27 @@
+name: "main"
+scale_along_z: 0
+embedded_instances {
+  id: "game"
+  data: "components {\n"
+  "  id: \"script\"\n"
+  "  component: \"/main/game.script\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"squares\"\n"
+  "  component: \"/main/square.factory\"\n"
+  "}\n"
+  ""
+}
+embedded_instances {
+  id: "hud"
+  data: "components {\n"
+  "  id: \"label\"\n"
+  "  component: \"/main/hud.label\"\n"
+  "}\n"
+  ""
+  position {
+    x: 400.0
+    y: 576.0
+    z: 0.5
+  }
+}

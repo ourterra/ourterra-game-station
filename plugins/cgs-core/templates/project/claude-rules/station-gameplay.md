@@ -5,6 +5,9 @@ paths:
   - "Assets/**/*.cs"
   - "Source/**"
   - "**/*.gd"
+  - "game/**"
+  - "**/*.lua"
+  - "**/*.script"
 ---
 
 # Gameplay code

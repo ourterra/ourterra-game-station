@@ -1,10 +1,12 @@
 # CLAUDE GAME STATION
 
 A game studio for Claude Code: workflow skills, role agents, safety hooks, project templates and
-examples for **Godot 4**, **browser games** (three.js, Phaser), **Unity 6** and **Unreal Engine 5**.
+playable starters for **Godot 4**, **browser games** (three.js, Phaser), **Unity 6**, **Unreal Engine 5**,
+**Defold**, **LÖVE**, **Bevy** and **pygame**.
 
 > Unofficial community project. Not affiliated with or endorsed by Anthropic, the Godot
-> Foundation, Unity Technologies or Epic Games. All product names belong to their owners.
+> Foundation, Unity Technologies, Epic Games, the Defold Foundation, or the LÖVE, Bevy and pygame
+> projects. All product names belong to their owners.
 
 ## What you get
 
@@ -16,6 +18,10 @@ examples for **Godot 4**, **browser games** (three.js, Phaser), **Unity 6** and 
   and tell Claude what kind of project it is in.
 - **Your own art without downloads**: generators for textures, storm skies, colour-grading LUTs,
   sounds and low-poly meshes, plus an asset licence ledger.
+- **Local AI on request**: images, seamless PBR textures, music and sound effects through
+  ComfyUI on your computer, with the model licences shown before anything is downloaded.
+- **Genre guides**: 74 genres with core loop, must-have systems, traps, first prototype and art
+  direction.
 - **A rendering showcase**: the same rainy forest in three.js and Godot (instancing, PBR, HDR sky,
   wet surfaces, rain, volumetric mist, refraction, caustics, film LUT).
 
@@ -43,7 +49,7 @@ Or add it straight from GitHub (needs Git access to the repository):
 ```
 
 Then install the modules you need. Every plugin adds its skill descriptions to the context, so
-install only what the project uses.
+install only what the project uses, and normally one engine plugin (up to three fit comfortably).
 
 | Plugin | For | Skills | Agents |
 |---|---|---|---|
@@ -53,9 +59,13 @@ install only what the project uses.
 | `cgs-web` | browser games, mobile wrappers, publishing, play-testing | 5 | 1 |
 | `cgs-unity` | Unity 6, next to Unity's official plugin | 5 | 1 |
 | `cgs-unreal` | Unreal Engine 5, next to Epic's Unreal MCP plugin | 5 | 1 |
+| `cgs-defold` | Defold: starter, checker, bundles with bob | 4 | 1 |
+| `cgs-love` | LÖVE in Lua: starter, checker, packaging | 4 | 1 |
+| `cgs-bevy` | Bevy in Rust: starter, checker, desktop and web builds | 4 | 1 |
+| `cgs-pygame` | pygame-ce in Python: starter, checker, desktop and web builds | 4 | 1 |
 | `cgs-graphics` | rendering techniques and the forest showcase | 10 | 1 |
 | `cgs-systems` | physics, navigation, AI, procedural generation, saves, genres and more | 17 | 0 |
-| `cgs-assets` | generate textures, skies, LUTs, sounds, meshes; licence ledger | 7 | 1 |
+| `cgs-assets` | generate textures, skies, LUTs, sounds, meshes; local AI; licence ledger | 7 | 1 |
 
 ## Start
 
@@ -79,22 +89,29 @@ to a project. It never overwrites existing files.
 
 ## What is tested, and what is not
 
-Tested:
+Tested (on Linux):
 
-- automated tests for the repository structure, the hooks, the project checkers and the trigger
-  runner, on Python 3.9 and 3.13 (the structure test needs PyYAML:
+- automated tests for the repository structure, the hooks, the project checkers, the trigger
+  runner and the ComfyUI client, on Python 3.9 and 3.13 (test packages:
   `python3 -m pip install -r tests/requirements.txt`);
-- the asset generators on Python 3.9;
+- the pygame, LÖVE, Defold and Bevy starters run with the real engines
+  (`tests/engine_smoke.py`);
+- in Chrome: the Bevy web build follows mouse and touch on a 2x screen, and the LÖVE web page
+  fits phone screens and follows touch;
+- the asset generators on Python 3.9; the ComfyUI workflows were accepted by ComfyUI 0.50.0
+  and the image and audio download paths run, with empty stand-in model files;
 - code examples compiled: GDScript and Godot shaders with Godot 4.8, C# with the .NET SDK (Unity
   C# for syntax only), JavaScript with Node;
-- `claude plugin validate --strict` passes for every plugin, and all nine load together;
+- `claude plugin validate --strict` passes for every plugin, and all 13 load together;
 - the web templates run in headless Chrome; the Godot forest renders with the Forward+ and
   Compatibility renderers, and its web export runs in headless Chrome with reduced vegetation
   (all on software rendering, which is too slow for the full web scene).
 
-Not tested: frame rates on real devices; iOS, Android, macOS and Windows builds; Unity and Unreal
-inside their editors; Unreal C++ compilation; whether Claude picks the intended skill for a request
-(a trigger evaluation is included, but has not been run).
+Not tested: anything on macOS or Windows; frame rates on real devices; builds on phones;
+Unity and Unreal inside their editors; Unreal C++ compilation; generation with real AI models;
+whether Claude picks the intended skill for a request (a trigger evaluation is included, but has
+not been run: `python3 evals/run_triggers.py --limit 5`, on Windows
+`py -3 evals\run_triggers.py --limit 5`; it uses your account). The CI workflow has not run yet.
 
 ## Documentation
 

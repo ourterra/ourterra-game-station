@@ -1,0 +1,11 @@
+size {
+  x: 800.0
+  y: 32.0
+}
+text: "Gem Run"
+font: "/builtins/fonts/default.font"
+material: "/builtins/fonts/label-df.material"
+scale {
+  x: 1.6
+  y: 1.6
+}

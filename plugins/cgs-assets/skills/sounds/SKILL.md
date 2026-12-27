@@ -12,6 +12,8 @@ Arguments: $ARGUMENTS
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gen_audio.py" all --out assets/audio
 ```
 
+On Windows use `py -3` instead of `python3`.
+
 16-bit mono WAV at 44.1 kHz. Loops: `rain`, `wind` (files end in `_loop`). One-shots: `thunder`, `step_mud`, `step_leaves`, `pickup`, `coin`, `jump`, `hit`, `explosion`, `ui_click`, `ui_confirm`.
 
 - `--variants 3` writes several takes of each one-shot; play a random one and vary pitch by a few percent so footsteps do not sound mechanical.

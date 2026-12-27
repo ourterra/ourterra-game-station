@@ -14,6 +14,8 @@ Runs without the editor and changes nothing:
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/check_project.py" .
 ```
 
+On Windows use `py -3` instead of `python3`.
+
 Exit code 0: no errors. 1: errors. 2: not a Unity project.
 
 | Finding | Fix |

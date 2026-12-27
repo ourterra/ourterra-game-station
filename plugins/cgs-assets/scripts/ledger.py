@@ -17,7 +17,7 @@ def find_project_root(start):
         folder = parent
 
 
-def record(files, source, notes=""):
+def record(files, source, notes="", license_name="own (generated)"):
     """Add or replace ledger rows for files (paths). Silently does nothing without a ledger."""
     if not files:
         return None
@@ -30,7 +30,7 @@ def record(files, source, notes=""):
     paths = [os.path.relpath(os.path.abspath(f), root).replace(os.sep, "/") for f in files]
     rows = [row for row in rows if row.get("path") not in paths]
     for path in paths:
-        rows.append({"path": path, "source": source, "author": "this project", "license": "own (generated)",
+        rows.append({"path": path, "source": source, "author": "this project", "license": license_name,
                      "url": "", "notes": notes})
     with open(ledger, "w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=FIELDS, extrasaction="ignore", lineterminator="\n")

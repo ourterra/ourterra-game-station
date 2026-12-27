@@ -14,6 +14,8 @@ Arguments: $ARGUMENTS
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/license_audit.py" --root . 
 ```
 
+On Windows use `py -3` instead of `python3`.
+
 Add `--write-credits` to create `CREDITS.md` from the ledger.
 
 2. Fix findings with the person: add missing ledger rows (never invent a source or license; ask), remove or replace assets that cannot be redistributed, note required attribution.

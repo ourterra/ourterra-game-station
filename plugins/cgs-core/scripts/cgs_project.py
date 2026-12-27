@@ -4,6 +4,8 @@ import os
 import re
 
 WEB_LIBRARIES = ("three", "phaser", "pixi.js", "@babylonjs/core")
+PYGAME = re.compile(r"""^\s*["']?pygame(?:-ce)?\b""", re.M | re.I)
+BEVY = re.compile(r"""^\s*bevy\s*(?:=|\.)|^\[(?:workspace\.)?dependencies\.bevy\]""", re.M)
 
 
 def read_text(path, limit=200000):
@@ -22,7 +24,7 @@ def clean(text, limit=120):
 def detect_engine(root):
     """Return (key, version, label) for the engine in root, or None.
 
-    key is one of godot, unity, unreal, web.
+    key is one of godot, unity, unreal, defold, love, bevy, pygame, web.
     """
     godot = os.path.join(root, "project.godot")
     if os.path.isfile(godot):
@@ -34,6 +36,8 @@ def detect_engine(root):
         match = re.search(r"m_EditorVersion:\s*(\S+)", read_text(unity))
         version = clean(match.group(1), 40) if match else ""
         return "unity", version, "Unity " + (version or "(version unknown)")
+    if os.path.isfile(os.path.join(root, "game.project")):
+        return "defold", "", "Defold"
     try:
         names = sorted(os.listdir(root))
     except OSError:
@@ -46,6 +50,29 @@ def detect_engine(root):
             except (json.JSONDecodeError, AttributeError):
                 version = ""
             return "unreal", version, "Unreal Engine " + (version or "(version unknown)")
+    return detect_code_engine(root)
+
+
+def detect_code_engine(root):
+    """Engines without a project file of their own: recognised by their code and dependencies."""
+    main_lua = os.path.join(root, "main.lua")
+    conf_lua = os.path.join(root, "conf.lua")
+    if os.path.isfile(main_lua) and re.search(r"\blove\.", read_text(main_lua) + read_text(conf_lua)):
+        match = re.search(r"""\bt\.version\s*=\s*["'](\d+\.\d+)""", read_text(conf_lua))
+        version = match.group(1) if match else ""
+        return "love", version, "LÖVE " + (version or "(version unknown)")
+    cargo = read_text(os.path.join(root, "Cargo.toml"))
+    if BEVY.search(cargo):
+        match = re.search(r"""bevy\s*=\s*(?:\{[^}]*?version\s*=\s*)?["']([0-9][0-9.]*)""", cargo)
+        version = match.group(1) if match else ""
+        return "bevy", version, "Bevy " + (version or "(version unknown)")
+    declared = read_text(os.path.join(root, "requirements.txt")) + "\n" + "\n".join(
+        re.findall(r"""["'](pygame(?:-ce)?[^"']*)["']""", read_text(os.path.join(root, "pyproject.toml")), re.I))
+    if PYGAME.search(declared) or re.search(r"(?m)^\s*(?:import|from)\s+pygame\b",
+                                            read_text(os.path.join(root, "main.py"))):
+        match = re.search(r"""pygame(?:-ce)?\s*(?:==|>=|~=)\s*([0-9][0-9.]*)""", declared, re.I)
+        version = match.group(1) if match else ""
+        return "pygame", version, "pygame " + (version or "(version unknown)")
     package = os.path.join(root, "package.json")
     if os.path.isfile(package):
         try:

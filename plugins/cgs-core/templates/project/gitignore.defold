@@ -1,0 +1,7 @@
+# Defold
+.internal/
+build/
+bundle/
+.editor_settings
+*.pass
+*.pass.txt

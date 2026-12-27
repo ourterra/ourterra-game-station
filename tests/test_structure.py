@@ -15,8 +15,11 @@ except ImportError as error:  # reported as skipped, never as passed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGINS = os.path.join(ROOT, "plugins")
-# All names plus descriptions that Claude Code lists to the model stay under this size.
+# Skill names plus descriptions that Claude Code lists to the model stay under this size for a project
+# that installs every general plugin and up to three engine plugins.
 LISTING_BUDGET = 8000
+ENGINE_PLUGINS = tuple(f"cgs-{name}" for name in ("godot", "unity", "unreal", "web", "defold", "love", "bevy",
+                                                  "pygame"))
 DESCRIPTION_LIMIT = 120
 
 
@@ -100,12 +103,15 @@ class Frontmatter(unittest.TestCase):
                 self.assertTrue(body.strip())
 
     def test_listing_budget(self):
-        total = 0
+        sizes = {}
         for plugin, name, path in skills():
             meta, _ = frontmatter(path)
             if meta and not meta.get("disable-model-invocation"):
-                total += len(f"{plugin}:{name}") + len(meta["description"])
-        self.assertLess(total, LISTING_BUDGET, f"listed skills use {total} characters")
+                sizes[plugin] = sizes.get(plugin, 0) + len(f"{plugin}:{name}") + len(meta["description"])
+        general = sum(size for plugin, size in sizes.items() if plugin not in ENGINE_PLUGINS)
+        engines = sorted((sizes.get(plugin, 0) for plugin in ENGINE_PLUGINS), reverse=True)
+        total = general + sum(engines[:3])
+        self.assertLess(total, LISTING_BUDGET, f"general plugins and three engines use {total} characters")
 
 
 class Content(unittest.TestCase):
@@ -117,6 +123,18 @@ class Content(unittest.TestCase):
             for target in link.findall(text):
                 with self.subTest(file=os.path.relpath(path, ROOT), link=target):
                     self.assertTrue(os.path.exists(os.path.join(os.path.dirname(path), target)))
+
+    def test_skill_and_agent_references_exist(self):
+        known = {f"{p}:{n}" for p, n, _ in skills()} | {f"{p}:{n}" for p, n, _ in agents()}
+        reference = re.compile(r"\bcgs-[a-z]+:[a-z0-9][a-z0-9-]*")
+        folders = [ROOT] + [os.path.join(ROOT, name) for name in ("docs", "evals")]
+        paths = list(markdown_files()) + [os.path.join(folder, name) for folder in folders
+                                          for name in sorted(os.listdir(folder)) if name.endswith((".md", ".json"))]
+        for path in paths:
+            with open(path, encoding="utf-8") as handle:
+                for target in reference.findall(handle.read()):
+                    with self.subTest(file=os.path.relpath(path, ROOT), reference=target):
+                        self.assertIn(target, known)
 
     def test_plugin_root_paths_exist(self):
         reference = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+[\w/])")

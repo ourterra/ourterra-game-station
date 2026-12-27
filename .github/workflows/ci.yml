@@ -11,12 +11,15 @@ permissions:
 
 jobs:
   tests:
-    # macOS runners cost more minutes on private repositories.
+    # Against a private repository's free quota, Windows minutes count twice and macOS minutes ten times.
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python: ["3.9", "3.13"]
+        include:
+          - os: macos-latest
+            python: "3.13"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -26,9 +29,39 @@ jobs:
       - name: Install test dependencies
         shell: bash
         run: python -m pip install -r tests/requirements.txt
+      - name: Install pygame (needs Python 3.11 or newer)
+        if: matrix.python != '3.9'
+        shell: bash
+        run: python -m pip install pygame-ce==2.5.9
       - name: Run tests
         shell: bash
         run: python -m unittest discover -s tests -v
+
+  engines:
+    # Real engines on the code starters: nothing may be skipped.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Install LÖVE, Lua and the libraries Bevy needs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y love luajit xvfb g++ pkg-config libx11-dev libasound2-dev libudev-dev \
+            libxkbcommon-x11-0 libwayland-dev libxkbcommon-dev
+      - name: Install pygame
+        run: python -m pip install pygame-ce==2.5.9
+      - name: Download the Defold builder
+        run: curl --fail --location --retry 3 -o "$RUNNER_TEMP/bob.jar" https://github.com/defold/defold/releases/download/1.14.2/bob.jar
+      - name: Install Rust
+        run: rustup toolchain install 1.97.1 --profile minimal && rustup default 1.97.1
+      - name: Check the starters
+        run: BOB_JAR="$RUNNER_TEMP/bob.jar" python tests/engine_smoke.py pygame love defold bevy
 
   snippets:
     runs-on: ubuntu-latest

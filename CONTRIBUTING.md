@@ -37,6 +37,13 @@ GODOT_BIN=/path/to/godot GODOT_NUPKGS=/path/to/GodotSharp/Tools/nupkgs python3 t
 
 Groups without a tool are reported as skipped, not as passed.
 
+Run the code starters with their real engines (LÖVE, `BOB_JAR` and Java 25 for Defold, Rust for
+Bevy, pygame-ce on Python 3.11+):
+
+```bash
+python3 tests/engine_smoke.py pygame love defold bevy
+```
+
 Validate the plugins:
 
 ```bash

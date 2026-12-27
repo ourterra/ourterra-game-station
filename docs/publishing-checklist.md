@@ -12,7 +12,7 @@
 
 3. **Licence.** Keep `LICENSE` and `THIRD_PARTY_NOTICES.md` up to date. Replace the copyright
    holder if you publish under another name.
-4. **Test on the three systems.** Let CI run on Ubuntu, Windows and macOS.
+4. **Test on the three systems.** Let CI run on Ubuntu, Windows and macOS, and try the engines you care about by hand.
 5. **Run the trigger evaluation** (`evals/`) and fix descriptions that attract the wrong requests.
 6. **Try a clean install** on a machine without your settings:
    `/plugin marketplace add <owner>/<repo>`, then install each plugin.

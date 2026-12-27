@@ -12,7 +12,7 @@ Arguments: $ARGUMENTS
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gen_textures.py" all --out assets/textures --size 1024
 ```
 
-Needs Python 3.9+ with numpy and Pillow (`pip install numpy pillow`). On Windows use `python` instead of `python3`.
+Needs Python 3.9+ with numpy and Pillow (`pip install numpy pillow`). On Windows use `py -3` instead of `python3`.
 
 | Output | Content |
 |---|---|

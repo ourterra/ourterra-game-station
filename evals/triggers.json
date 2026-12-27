@@ -1,420 +1,106 @@
 {
  "note": "expect null means no cgs skill should be used",
  "queries": [
-  {
-   "id": 1,
-   "query": "I need a stormy sky HDR for my scene and I don't want to download anything.",
-   "expect": "cgs-assets:lighting-assets"
-  },
-  {
-   "id": 2,
-   "query": "Make me a few low-poly pine trees with level of detail for mass placement.",
-   "expect": "cgs-assets:meshes"
-  },
-  {
-   "id": 3,
-   "query": "My glTF models make the web build 80 MB. Make them smaller.",
-   "expect": "cgs-assets:optimize"
-  },
-  {
-   "id": 4,
-   "query": "I need footstep and rain sound effects for my game.",
-   "expect": "cgs-assets:sounds"
-  },
-  {
-   "id": 5,
-   "query": "Where can I get free music and 3D characters that I may use commercially?",
-   "expect": "cgs-assets:sources"
-  },
-  {
-   "id": 6,
-   "query": "Create a tileable mud texture with normal and roughness maps.",
-   "expect": "cgs-assets:textures"
-  },
-  {
-   "id": 7,
-   "query": "Can colour-blind players and people who play without sound enjoy my game?",
-   "expect": "cgs-core:accessibility"
-  },
-  {
-   "id": 8,
-   "query": "Before I add inventory and quests, how should the code be structured?",
-   "expect": "cgs-core:architecture"
-  },
-  {
-   "id": 9,
-   "query": "Help me define a consistent visual style for the whole game.",
-   "expect": "cgs-core:art-bible"
-  },
-  {
-   "id": 10,
-   "query": "The fire sword is far stronger than everything else. Tune the numbers.",
-   "expect": "cgs-core:balance"
-  },
-  {
-   "id": 11,
-   "query": "I have an idea about a lighthouse keeper game. Help me shape it.",
-   "expect": "cgs-core:brief"
-  },
-  {
-   "id": 12,
-   "query": "The player falls through the floor after loading a save. Fix it.",
-   "expect": "cgs-core:bug"
-  },
-  {
-   "id": 13,
-   "query": "Let's work out the rules for a crafting system.",
-   "expect": "cgs-core:design"
-  },
-  {
-   "id": 14,
-   "query": "Check which game tools are installed on this computer.",
-   "expect": "cgs-core:doctor"
-  },
-  {
-   "id": 15,
-   "query": "Implement the double jump from our plan.",
-   "expect": "cgs-core:implement"
-  },
-  {
-   "id": 16,
-   "query": "Plan the first dungeon level: pacing and layout.",
-   "expect": "cgs-core:level"
-  },
-  {
-   "id": 17,
-   "query": "Are all assets in my project allowed to be used in a commercial release?",
-   "expect": "cgs-core:licenses"
-  },
-  {
-   "id": 18,
-   "query": "Add German and Spanish to the game.",
-   "expect": "cgs-core:localize"
-  },
-  {
-   "id": 19,
-   "query": "Make me a small snake game and keep improving it until it is good.",
-   "expect": "cgs-core:loop"
-  },
-  {
-   "id": 20,
-   "query": "Write the backstory of the village and its characters.",
-   "expect": "cgs-core:narrative"
-  },
-  {
-   "id": 21,
-   "query": "The game drops to 20 fps on my phone in the forest area.",
-   "expect": "cgs-core:perf"
-  },
-  {
-   "id": 22,
-   "query": "Split the next two weeks of work into milestones.",
-   "expect": "cgs-core:plan"
-  },
-  {
-   "id": 23,
-   "query": "Five students will try my game tomorrow. What should I watch and ask?",
-   "expect": "cgs-core:playtest"
-  },
-  {
-   "id": 24,
-   "query": "My game saves player names and sends scores to a server. What must I declare?",
-   "expect": "cgs-core:privacy"
-  },
-  {
-   "id": 25,
-   "query": "Does grappling feel fun? Build a quick throwaway to find out.",
-   "expect": "cgs-core:prototype"
-  },
-  {
-   "id": 26,
-   "query": "I want to put version 1.0 on Steam.",
-   "expect": "cgs-core:release"
-  },
-  {
-   "id": 27,
-   "query": "Look over my last changes before I continue.",
-   "expect": "cgs-core:review"
-  },
-  {
-   "id": 28,
-   "query": "Could someone cheat by editing my save files or find secrets in the build?",
-   "expect": "cgs-core:security"
-  },
-  {
-   "id": 29,
-   "query": "I want to make games with you. Where do we begin?",
-   "expect": "cgs-core:start"
-  },
-  {
-   "id": 30,
-   "query": "Where are we with the project and what should we do next?",
-   "expect": "cgs-core:status"
-  },
-  {
-   "id": 31,
-   "query": "Prepare a 90-minute lesson on game loops for adult beginners.",
-   "expect": "cgs-core:teach"
-  },
-  {
-   "id": 32,
-   "query": "Run the tests of the project.",
-   "expect": "cgs-core:test"
-  },
-  {
-   "id": 33,
-   "query": "Design the pause menu and the HUD for touch screens.",
-   "expect": "cgs-core:ux"
-  },
-  {
-   "id": 34,
-   "query": "Which Godot add-on should I use for large sculpted terrain?",
-   "expect": "cgs-godot:addons"
-  },
-  {
-   "id": 35,
-   "query": "Write a GDScript player controller following best practices.",
-   "expect": "cgs-godot:conventions"
-  },
-  {
-   "id": 36,
-   "query": "Build my Godot game for Android and the web.",
-   "expect": "cgs-godot:export"
-  },
-  {
-   "id": 37,
-   "query": "Set up a new Godot 4 project for a 3D game.",
-   "expect": "cgs-godot:setup"
-  },
-  {
-   "id": 38,
-   "query": "Check my Godot project for script errors without opening the editor.",
-   "expect": "cgs-godot:test"
-  },
-  {
-   "id": 39,
-   "query": "Add morning mist with light shafts between the trees.",
-   "expect": "cgs-graphics:fog"
-  },
-  {
-   "id": 40,
-   "query": "Render thousands of trees without killing the frame rate.",
-   "expect": "cgs-graphics:forest"
-  },
-  {
-   "id": 41,
-   "query": "Give the game a cinematic colour look.",
-   "expect": "cgs-graphics:grading"
-  },
-  {
-   "id": 42,
-   "query": "The shadows look hard and the scene looks flat. Improve the sun and sky light.",
-   "expect": "cgs-graphics:lighting"
-  },
-  {
-   "id": 43,
-   "query": "Make the leather bag and the tree bark look realistic with PBR.",
-   "expect": "cgs-graphics:materials"
-  },
-  {
-   "id": 44,
-   "query": "Which graphics effects can I afford on an iPhone 12?",
-   "expect": "cgs-graphics:render-plan"
-  },
-  {
-   "id": 45,
-   "query": "Write a dissolve shader for when enemies die.",
-   "expect": "cgs-graphics:shaders"
-  },
-  {
-   "id": 46,
-   "query": "Make a shallow creek where you can see the stones under the water.",
-   "expect": "cgs-graphics:water"
-  },
-  {
-   "id": 47,
-   "query": "It should rain, puddles should form and lightning should flash.",
-   "expect": "cgs-graphics:weather"
-  },
-  {
-   "id": 48,
-   "query": "My pixel art looks blurry and tiles bleed at the edges.",
-   "expect": "cgs-systems:2d"
-  },
-  {
-   "id": 49,
-   "query": "Guards should patrol, hear noises and search for the player.",
-   "expect": "cgs-systems:ai"
-  },
-  {
-   "id": 50,
-   "query": "Blend walk and run animations and keep the feet on the ground.",
-   "expect": "cgs-systems:animation"
-  },
-  {
-   "id": 51,
-   "query": "Music should get more intense when enemies are near.",
-   "expect": "cgs-systems:audio"
-  },
-  {
-   "id": 52,
-   "query": "I need branching conversations with choices that are remembered.",
-   "expect": "cgs-systems:dialogue"
-  },
-  {
-   "id": 53,
-   "query": "Hitting an enemy feels weak. Make it punchy.",
-   "expect": "cgs-systems:feel"
-  },
-  {
-   "id": 54,
-   "query": "What does a roguelike need in its first version?",
-   "expect": "cgs-systems:genres"
-  },
-  {
-   "id": 55,
-   "query": "Let players rebind keys and use a gamepad.",
-   "expect": "cgs-systems:input"
-  },
-  {
-   "id": 56,
-   "query": "Add online co-op for four players.",
-   "expect": "cgs-systems:multiplayer"
-  },
-  {
-   "id": 57,
-   "query": "Enemies get stuck on walls when walking to the player.",
-   "expect": "cgs-systems:navigation"
-  },
-  {
-   "id": 58,
-   "query": "My bullets cause garbage collection stutter. Which pattern helps?",
-   "expect": "cgs-systems:patterns"
-  },
-  {
-   "id": 59,
-   "query": "Fast projectiles pass through thin walls.",
-   "expect": "cgs-systems:physics"
-  },
-  {
-   "id": 60,
-   "query": "Generate random dungeons that are always solvable.",
-   "expect": "cgs-systems:procgen"
-  },
-  {
-   "id": 61,
-   "query": "Old save games break after my update.",
-   "expect": "cgs-systems:saves"
-  },
-  {
-   "id": 62,
-   "query": "I need a big open landscape with hills that loads in chunks.",
-   "expect": "cgs-systems:terrain"
-  },
-  {
-   "id": 63,
-   "query": "The menu is cut off by the notch on phones.",
-   "expect": "cgs-systems:ui"
-  },
-  {
-   "id": 64,
-   "query": "Add sparks and smoke to explosions.",
-   "expect": "cgs-systems:vfx"
-  },
-  {
-   "id": 65,
-   "query": "Unity shows missing references after a merge. Find the cause.",
-   "expect": "cgs-unity:check"
-  },
-  {
-   "id": 66,
-   "query": "Write a C# health component for my Unity game.",
-   "expect": "cgs-unity:conventions"
-  },
-  {
-   "id": 67,
-   "query": "Start a new Unity 6 project with Git set up properly.",
-   "expect": "cgs-unity:setup"
-  },
-  {
-   "id": 68,
-   "query": "Run my Unity play mode tests from the terminal.",
-   "expect": "cgs-unity:test"
-  },
-  {
-   "id": 69,
-   "query": "My Unreal repository is huge and Git is slow. What is wrong?",
-   "expect": "cgs-unreal:check"
-  },
-  {
-   "id": 70,
-   "query": "Create an Unreal actor component in C++ for health.",
-   "expect": "cgs-unreal:conventions"
-  },
-  {
-   "id": 71,
-   "query": "Set up Unreal Engine 5 so you can control the editor.",
-   "expect": "cgs-unreal:setup"
-  },
-  {
-   "id": 72,
-   "query": "Run the automation tests of my Unreal project.",
-   "expect": "cgs-unreal:test"
-  },
-  {
-   "id": 73,
-   "query": "Write the game loop for my browser game.",
-   "expect": "cgs-web:conventions"
-  },
-  {
-   "id": 74,
-   "query": "Turn my browser game into an iPhone app.",
-   "expect": "cgs-web:mobile"
-  },
-  {
-   "id": 75,
-   "query": "Check that my web game works on a phone screen without errors.",
-   "expect": "cgs-web:playtest"
-  },
-  {
-   "id": 76,
-   "query": "Upload my HTML5 game to itch.io.",
-   "expect": "cgs-web:publish"
-  },
-  {
-   "id": 77,
-   "query": "Start a new 3D browser game with three.js.",
-   "expect": "cgs-web:setup"
-  },
-  {
-   "id": 78,
-   "query": "What is the capital of Australia?",
-   "expect": null
-  },
-  {
-   "id": 79,
-   "query": "Summarise this email for me: the meeting moves to Friday.",
-   "expect": null
-  },
-  {
-   "id": 80,
-   "query": "Translate 'good morning' into French.",
-   "expect": null
-  },
-  {
-   "id": 81,
-   "query": "Fix the CSS of my company website header.",
-   "expect": null
-  },
-  {
-   "id": 82,
-   "query": "Write a SQL query for monthly sales totals.",
-   "expect": null
-  },
-  {
-   "id": 83,
-   "query": "What is 17 times 23?",
-   "expect": null
-  }
+  {"id": 1, "query": "Use a local AI model on my own computer to paint concept art of a harbour town.", "expect": "cgs-assets:ai-generation"},
+  {"id": 2, "query": "Can AI compose a calm background music track for my game, without any cloud service?", "expect": "cgs-assets:ai-generation"},
+  {"id": 3, "query": "I need a stormy sky HDR for my scene and I don't want to download anything.", "expect": "cgs-assets:lighting-assets"},
+  {"id": 4, "query": "Make me a few low-poly pine trees with level of detail for mass placement.", "expect": "cgs-assets:meshes"},
+  {"id": 5, "query": "My glTF models make the web build 80 MB. Make them smaller.", "expect": "cgs-assets:optimize"},
+  {"id": 6, "query": "I need footstep and rain sound effects for my game.", "expect": "cgs-assets:sounds"},
+  {"id": 7, "query": "Where can I get free music and 3D characters that I may use commercially?", "expect": "cgs-assets:sources"},
+  {"id": 8, "query": "Create a tileable mud texture with normal and roughness maps.", "expect": "cgs-assets:textures"},
+  {"id": 9, "query": "Write a Bevy system that moves enemies toward the player.", "expect": "cgs-bevy:conventions"},
+  {"id": 10, "query": "Build my Bevy game for WebAssembly so it runs in the browser.", "expect": "cgs-bevy:export"},
+  {"id": 11, "query": "Start a new game in Rust with the Bevy engine.", "expect": "cgs-bevy:setup"},
+  {"id": 12, "query": "Run the checks and tests for my Bevy project.", "expect": "cgs-bevy:test"},
+  {"id": 13, "query": "Can colour-blind players and people who play without sound enjoy my game?", "expect": "cgs-core:accessibility"},
+  {"id": 14, "query": "Before I add inventory and quests, how should the code be structured?", "expect": "cgs-core:architecture"},
+  {"id": 15, "query": "Help me define a consistent visual style for the whole game.", "expect": "cgs-core:art-bible"},
+  {"id": 16, "query": "The fire sword is far stronger than everything else. Tune the numbers.", "expect": "cgs-core:balance"},
+  {"id": 17, "query": "I have an idea about a lighthouse keeper game. Help me shape it.", "expect": "cgs-core:brief"},
+  {"id": 18, "query": "The player falls through the floor after loading a save. Fix it.", "expect": "cgs-core:bug"},
+  {"id": 19, "query": "Let's work out the rules for a crafting system.", "expect": "cgs-core:design"},
+  {"id": 20, "query": "Check which game tools are installed on this computer.", "expect": "cgs-core:doctor"},
+  {"id": 21, "query": "Implement the double jump from our plan.", "expect": "cgs-core:implement"},
+  {"id": 22, "query": "Plan the first dungeon level: pacing and layout.", "expect": "cgs-core:level"},
+  {"id": 23, "query": "Are all assets in my project allowed to be used in a commercial release?", "expect": "cgs-core:licenses"},
+  {"id": 24, "query": "Add German and Spanish to the game.", "expect": "cgs-core:localize"},
+  {"id": 25, "query": "Make me a small snake game and keep improving it until it is good.", "expect": "cgs-core:loop"},
+  {"id": 26, "query": "Write the backstory of the village and its characters.", "expect": "cgs-core:narrative"},
+  {"id": 27, "query": "The game drops to 20 fps on my phone in the forest area.", "expect": "cgs-core:perf"},
+  {"id": 28, "query": "Split the next two weeks of work into milestones.", "expect": "cgs-core:plan"},
+  {"id": 29, "query": "Five students will try my game tomorrow. What should I watch and ask?", "expect": "cgs-core:playtest"},
+  {"id": 30, "query": "My game saves player names and sends scores to a server. What must I declare?", "expect": "cgs-core:privacy"},
+  {"id": 31, "query": "Does grappling feel fun? Build a quick throwaway to find out.", "expect": "cgs-core:prototype"},
+  {"id": 32, "query": "I want to put version 1.0 on Steam.", "expect": "cgs-core:release"},
+  {"id": 33, "query": "Look over my last changes before I continue.", "expect": "cgs-core:review"},
+  {"id": 34, "query": "Could someone cheat by editing my save files or find secrets in the build?", "expect": "cgs-core:security"},
+  {"id": 35, "query": "I want to make games with you. Where do we begin?", "expect": "cgs-core:start"},
+  {"id": 36, "query": "Where are we with the project and what should we do next?", "expect": "cgs-core:status"},
+  {"id": 37, "query": "Prepare a 90-minute lesson on game loops for adult beginners.", "expect": "cgs-core:teach"},
+  {"id": 38, "query": "Run the tests of the project.", "expect": "cgs-core:test"},
+  {"id": 39, "query": "Design the pause menu and the HUD for touch screens.", "expect": "cgs-core:ux"},
+  {"id": 40, "query": "Write a Defold script that sends a message when the hero picks up a coin.", "expect": "cgs-defold:conventions"},
+  {"id": 41, "query": "Bundle my Defold game for HTML5 and Android.", "expect": "cgs-defold:export"},
+  {"id": 42, "query": "Set up a new Defold project for a mobile puzzle game.", "expect": "cgs-defold:setup"},
+  {"id": 43, "query": "Verify that my Defold project has no broken references and builds.", "expect": "cgs-defold:test"},
+  {"id": 44, "query": "Which Godot add-on should I use for large sculpted terrain?", "expect": "cgs-godot:addons"},
+  {"id": 45, "query": "Write a GDScript player controller following best practices.", "expect": "cgs-godot:conventions"},
+  {"id": 46, "query": "Build my Godot game for Android and the web.", "expect": "cgs-godot:export"},
+  {"id": 47, "query": "Set up a new Godot 4 project for a 3D game.", "expect": "cgs-godot:setup"},
+  {"id": 48, "query": "Check my Godot project for script errors without opening the editor.", "expect": "cgs-godot:test"},
+  {"id": 49, "query": "Add morning mist with light shafts between the trees.", "expect": "cgs-graphics:fog"},
+  {"id": 50, "query": "Render thousands of trees without killing the frame rate.", "expect": "cgs-graphics:forest"},
+  {"id": 51, "query": "Give the game a cinematic colour look.", "expect": "cgs-graphics:grading"},
+  {"id": 52, "query": "The shadows look hard and the scene looks flat. Improve the sun and sky light.", "expect": "cgs-graphics:lighting"},
+  {"id": 53, "query": "Make the leather bag and the tree bark look realistic with PBR.", "expect": "cgs-graphics:materials"},
+  {"id": 54, "query": "Which graphics effects can I afford on an iPhone 12?", "expect": "cgs-graphics:render-plan"},
+  {"id": 55, "query": "Write a dissolve shader for when enemies die.", "expect": "cgs-graphics:shaders"},
+  {"id": 56, "query": "Make a shallow creek where you can see the stones under the water.", "expect": "cgs-graphics:water"},
+  {"id": 57, "query": "It should rain, puddles should form and lightning should flash.", "expect": "cgs-graphics:weather"},
+  {"id": 58, "query": "Review the Lua code of my LÖVE game for common mistakes.", "expect": "cgs-love:conventions"},
+  {"id": 59, "query": "Package my LÖVE game so friends on Windows and Mac can play it.", "expect": "cgs-love:export"},
+  {"id": 60, "query": "Start a new LÖVE 2D game in Lua for me.", "expect": "cgs-love:setup"},
+  {"id": 61, "query": "My love2d game crashes sometimes. Run the project checks on it.", "expect": "cgs-love:test"},
+  {"id": 62, "query": "Write the player movement class for my pygame project.", "expect": "cgs-pygame:conventions"},
+  {"id": 63, "query": "Turn my pygame game into a Windows exe and a browser version.", "expect": "cgs-pygame:export"},
+  {"id": 64, "query": "I want to start a new game in Python with pygame.", "expect": "cgs-pygame:setup"},
+  {"id": 65, "query": "Does my pygame game still start and run without errors? Check it.", "expect": "cgs-pygame:test"},
+  {"id": 66, "query": "My pixel art looks blurry and tiles bleed at the edges.", "expect": "cgs-systems:2d"},
+  {"id": 67, "query": "Guards should patrol, hear noises and search for the player.", "expect": "cgs-systems:ai"},
+  {"id": 68, "query": "Blend walk and run animations and keep the feet on the ground.", "expect": "cgs-systems:animation"},
+  {"id": 69, "query": "Music should get more intense when enemies are near.", "expect": "cgs-systems:audio"},
+  {"id": 70, "query": "I need branching conversations with choices that are remembered.", "expect": "cgs-systems:dialogue"},
+  {"id": 71, "query": "Hitting an enemy feels weak. Make it punchy.", "expect": "cgs-systems:feel"},
+  {"id": 72, "query": "What does a roguelike need in its first version?", "expect": "cgs-systems:genres"},
+  {"id": 73, "query": "Let players rebind keys and use a gamepad.", "expect": "cgs-systems:input"},
+  {"id": 74, "query": "Add online co-op for four players.", "expect": "cgs-systems:multiplayer"},
+  {"id": 75, "query": "Enemies get stuck on walls when walking to the player.", "expect": "cgs-systems:navigation"},
+  {"id": 76, "query": "My bullets cause garbage collection stutter. Which pattern helps?", "expect": "cgs-systems:patterns"},
+  {"id": 77, "query": "Fast projectiles pass through thin walls.", "expect": "cgs-systems:physics"},
+  {"id": 78, "query": "Generate random dungeons that are always solvable.", "expect": "cgs-systems:procgen"},
+  {"id": 79, "query": "Old save games break after my update.", "expect": "cgs-systems:saves"},
+  {"id": 80, "query": "I need a big open landscape with hills that loads in chunks.", "expect": "cgs-systems:terrain"},
+  {"id": 81, "query": "The menu is cut off by the notch on phones.", "expect": "cgs-systems:ui"},
+  {"id": 82, "query": "Add sparks and smoke to explosions.", "expect": "cgs-systems:vfx"},
+  {"id": 83, "query": "Unity shows missing references after a merge. Find the cause.", "expect": "cgs-unity:check"},
+  {"id": 84, "query": "Write a C# health component for my Unity game.", "expect": "cgs-unity:conventions"},
+  {"id": 85, "query": "Start a new Unity 6 project with Git set up properly.", "expect": "cgs-unity:setup"},
+  {"id": 86, "query": "Run my Unity play mode tests from the terminal.", "expect": "cgs-unity:test"},
+  {"id": 87, "query": "My Unreal repository is huge and Git is slow. What is wrong?", "expect": "cgs-unreal:check"},
+  {"id": 88, "query": "Create an Unreal actor component in C++ for health.", "expect": "cgs-unreal:conventions"},
+  {"id": 89, "query": "Set up Unreal Engine 5 so you can control the editor.", "expect": "cgs-unreal:setup"},
+  {"id": 90, "query": "Run the automation tests of my Unreal project.", "expect": "cgs-unreal:test"},
+  {"id": 91, "query": "Write the game loop for my browser game.", "expect": "cgs-web:conventions"},
+  {"id": 92, "query": "Turn my browser game into an iPhone app.", "expect": "cgs-web:mobile"},
+  {"id": 93, "query": "Check that my web game works on a phone screen without errors.", "expect": "cgs-web:playtest"},
+  {"id": 94, "query": "Upload my HTML5 game to itch.io.", "expect": "cgs-web:publish"},
+  {"id": 95, "query": "Start a new 3D browser game with three.js.", "expect": "cgs-web:setup"},
+  {"id": 96, "query": "What is the capital of Australia?", "expect": null},
+  {"id": 97, "query": "Summarise this email for me: the meeting moves to Friday.", "expect": null},
+  {"id": 98, "query": "Translate 'good morning' into French.", "expect": null},
+  {"id": 99, "query": "Fix the CSS of my company website header.", "expect": null},
+  {"id": 100, "query": "Write a SQL query for monthly sales totals.", "expect": null},
+  {"id": 101, "query": "What is 17 times 23?", "expect": null}
  ]
 }

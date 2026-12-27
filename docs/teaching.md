@@ -21,7 +21,7 @@ predict what a change will do, and keeps each step small.
 
 | Session | Goal | Skills | Learners produce |
 |---|---|---|---|
-| 1 | Idea on one page | `cgs-core:brief`, `cgs-core:genres` | brief with a core loop and a cut list |
+| 1 | Idea on one page | `cgs-core:brief`, `cgs-systems:genres` | brief with a core loop and a cut list |
 | 2 | Moving character | `cgs-web:setup`, `cgs-core:implement` | playable prototype on laptop and phone |
 | 3 | One rule that makes it a game | `cgs-core:design`, `cgs-core:test` | design note and a passing test |
 | 4 | Feel and fairness | `cgs-systems:feel`, `cgs-core:playtest` | play-test notes from a classmate |

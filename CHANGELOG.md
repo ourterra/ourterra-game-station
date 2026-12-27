@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.2.0 (2026-12-27, unreleased)
+
+### Added
+
+- Engine modules for Defold, LÖVE, Bevy and pygame-ce: playable starters with tests, a project
+  checker, an engine specialist and export skills.
+- Local AI generation with ComfyUI (`cgs-assets:ai-generation`): images, seamless PBR textures,
+  music and sound effects; missing models are named with size and licence.
+- 74 genre guides with art direction (before: 31 short checklists).
+- Real-engine smoke check for the code starters (`tests/engine_smoke.py`) and a CI job for it.
+- LÖVE: `package.py --fit-web` makes the love.js page fit phone screens.
+- Windows: the skills name `py -3` where they run Python.
+
+### Changed
+
+- The trigger evaluation sends queries through stdin, stops the whole process tree and loads the
+  plugins a project would have; it also runs on Windows.
+- Hooks: build folders of Defold and Cargo and password files are protected; Lua files are
+  checked after edits.
+
+### Fixed
+
+- Broken references between skills; a test now catches them.
+- The hooks accept paths with backslashes.
+
 ## 0.1.0 (2026-12-27, unreleased)
 
 First version.

@@ -6,9 +6,9 @@ import sys
 
 BINARY = {".uasset", ".umap", ".blend", ".fbx", ".glb", ".png", ".jpg", ".jpeg", ".webp", ".tga",
           ".exr", ".hdr", ".psd", ".wav", ".ogg", ".mp3", ".flac", ".ttf", ".otf", ".unitypackage",
-          ".apk", ".aab", ".ipa"}
+          ".apk", ".aab", ".ipa", ".love"}
 SECRET_PATTERNS = ["*.keystore", "*.jks", "*.p12", "*.pfx", "*.p8", "*.mobileprovision", "*.pem",
-                   "key.properties", "export_credentials.cfg", ".env", ".env.*", "*.env"]
+                   "key.properties", "export_credentials.cfg", "*.pass", "*.pass.txt", ".env", ".env.*", "*.env"]
 SECRET_ALLOWED = ["*.example", "*.sample", "*.template"]
 
 
@@ -44,6 +44,14 @@ def is_unreal(folder):
         return False
 
 
+def is_defold(folder):
+    return os.path.isfile(os.path.join(folder, "game.project"))
+
+
+def is_cargo(folder):
+    return os.path.isfile(os.path.join(folder, "Cargo.toml"))
+
+
 def inside(path, root, *folders):
     relative = os.path.relpath(path, root).replace(os.sep, "/")
     return any(relative == folder or relative.startswith(folder + "/") for folder in folders)
@@ -74,6 +82,12 @@ def reason_to_block(path):
     unreal = find_root(path, is_unreal)
     if unreal and inside(path, unreal, "Binaries", "Intermediate", "Saved", "DerivedDataCache"):
         return f"{name} is inside an Unreal generated folder. Change the source or config instead."
+    defold = find_root(path, is_defold)
+    if defold and inside(path, defold, ".internal", "build", "bundle"):
+        return f"{name} is inside a Defold build folder that is regenerated. Change the source instead."
+    cargo = find_root(path, is_cargo)
+    if cargo and inside(path, cargo, "target"):
+        return f"{name} is inside Cargo's target folder, which is regenerated. Change the source instead."
     return None
 
 
