@@ -6,6 +6,15 @@ A game studio for Claude Code: workflow skills, role agents, safety hooks, proje
 playable starters for **Godot 4**, **browser games** (three.js, Phaser, PixiJS), **Unity 6**,
 **Unreal Engine 5**, **Roblox**, **Defold**, **LÖVE**, **Bevy**, **pygame** and **Ebitengine**.
 
+![A rainy forest with wet ground, mist and storm clouds, running in a browser](docs/images/forest.jpg)
+
+*The three.js showcase, captured in Chrome. Its textures, models, sky and sounds come from the
+station's own generators.*
+
+> **Beta.** The automated checks run on Linux, Windows and macOS, but no complete game has been made
+> with the station yet. Please report what breaks in the
+> [issues](https://github.com/ourterra/ourterra-game-station/issues).
+
 > Unofficial community project. Not affiliated with or endorsed by Anthropic, the Godot
 > Foundation, Unity Technologies, Epic Games, Roblox Corporation, the Defold Foundation, or the
 > PixiJS, LÖVE, Bevy, pygame and Ebitengine projects. All product names belong to their owners.
@@ -31,24 +40,17 @@ playable starters for **Godot 4**, **browser games** (three.js, Phaser, PixiJS),
 
 You need Claude Code, Git, Python 3.9 or newer and `bash` (on Windows: Git for Windows).
 
-From a clone (works for a private repository):
-
-```bash
-git clone https://github.com/ourterra/ourterra-game-station.git
-```
-
-Then inside Claude Code, started in the folder that contains the clone:
-
-```text
-/plugin marketplace add ./ourterra-game-station
-/plugin install ogs-core@ourterra-game-station
-```
-
-Or add it straight from GitHub (needs Git access to the repository):
+In Claude Code:
 
 ```text
 /plugin marketplace add ourterra/ourterra-game-station
+/plugin install ogs-core@ourterra-game-station
+/reload-plugins
 ```
+
+For cloud sessions, also from a phone: open <https://claude.ai/customize/plugins>, add the marketplace
+from the repository `https://github.com/ourterra/ourterra-game-station`, turn on the plugins and start
+a new session.
 
 Then install the modules you need. Every plugin adds its skill descriptions to the context, so
 install only what the project uses, and normally one engine plugin (up to three fit comfortably).
@@ -82,6 +84,10 @@ Open your game folder (or an empty one) in Claude Code:
 `/ogs-core:init` adds `CLAUDE.md`, path rules, ignore files, design templates and an asset ledger
 to a project. It never overwrites existing files.
 
+![Two starters: a platform game in Phaser and a 3D game in three.js](docs/images/starters.jpg)
+
+*Starters look plain on purpose: controls and scoring work, the art is yours.*
+
 ## How it works
 
 - Question, options, your decision, draft, your approval. Nothing is published or uploaded
@@ -104,7 +110,8 @@ CI runs on every push to `main`:
   and PixiJS starters are built and played in Chrome;
 - code examples compiled: GDScript and Godot shaders with Godot 4.8, C# with the .NET SDK (Unity
   C# for syntax only), JavaScript with Node;
-- `claude plugin validate --strict` for every plugin.
+- `claude plugin validate --strict` for every plugin;
+- security checks of the files and workflows (`tests/test_security.py`).
 
 The workflow "Engines on Windows and macOS", started by hand, runs the same real-engine checks on
 GitHub's Windows and Apple Silicon macOS machines. All of them have passed on both. The Windows
@@ -137,7 +144,8 @@ uses your account).
 | [docs/coverage.md](docs/coverage.md) | comparison with similar projects, including where they are ahead |
 | [docs/compatibility.md](docs/compatibility.md) | engine versions, platforms, what was verified |
 | [docs/teaching.md](docs/teaching.md) | using the station in courses |
-| [docs/publishing-checklist.md](docs/publishing-checklist.md) | steps before making it public |
+| [docs/release-checklist.md](docs/release-checklist.md) | steps before a new version |
+| [SECURITY.md](SECURITY.md) | what runs on your computer, how to report a problem |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | how to change and test the station |
 
 ## Licence

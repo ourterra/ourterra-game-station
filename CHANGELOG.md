@@ -1,12 +1,21 @@
 # Changelog
 
-## 0.5.0 (2026-12-27, unreleased)
+## 0.5.0 (2026-12-27)
+
+The first public version.
+
+### Added
+
+- `SECURITY.md`, and tests that refuse hidden characters, commands embedded in skills, downloads piped
+  into a shell and workflows with more rights than reading.
+- Pictures in the README.
 
 ### Changed
 
 - The project is now called Ourterra Game Station. Its marketplace is `ourterra-game-station` and
   every plugin name starts with `ogs-` instead of `cgs-`, so commands read `/ogs-core:start`.
   Remove the old marketplace and add this one; game projects themselves need no change.
+- The workflows use actions pinned to exact commits and do not keep the repository token.
 
 ## 0.4.0 (2026-12-27, unreleased)
 
