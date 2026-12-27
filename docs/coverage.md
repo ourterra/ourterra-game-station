@@ -20,7 +20,7 @@ with a model; no side-by-side model evaluation has been run.
 | Rendering showcase | none | none | rainy forest in three.js and Godot |
 | Accessibility, localisation, privacy, licences | yes | no dedicated skills | dedicated skills |
 | Trigger evaluation | skill test workflow | with recorded results | query set and runner included, not yet run |
-| Automated tests and CI | specs and a rubric | CI on three systems, examples executed | tests, real-engine checks, compiled examples; CI not yet run |
+| Automated tests and CI | specs and a rubric | CI on three systems, examples executed | tests on three systems, real-engine checks (Windows and macOS started by hand), compiled examples |
 
 ## Where the others are ahead
 
@@ -28,7 +28,8 @@ with a model; no side-by-side model evaluation has been run.
   35 000, with more detail per genre) and a status line. It is a complete template you can read in
   one folder.
 - **awesome-gamedev-agent-skills** has finer per-engine skills (16 for Godot and 8 for Roblox,
-  against 5 and 4 here), has measured skill triggering, and runs its examples in CI.
+  against 5 and 4 here), has measured skill triggering, and runs its examples in CI, where the
+  station compiles its own and runs the starters.
 
 Both can be used next to the station. Many skills with similar descriptions compete for attention,
 so enable only what a project needs.

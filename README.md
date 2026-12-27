@@ -91,32 +91,41 @@ to a project. It never overwrites existing files.
 
 ## What is tested, and what is not
 
-Tested (on Linux):
+CI runs on every push to `main`:
 
 - automated tests for the repository structure, the hooks, the project checkers, the trigger
-  runner and the ComfyUI client, on Python 3.9 and 3.13 (test packages:
-  `python3 -m pip install -r tests/requirements.txt`);
-- the pygame, LÖVE, Defold, Bevy and Ebitengine starters run with the real engines, the
-  Roblox starter is built with Rojo, type-checked against the Roblox API and its rules tested
-  with Lune, and the Phaser, three.js and PixiJS starters are built and played in Chrome
-  (`tests/engine_smoke.py`);
-- in Chrome: the Bevy web build follows mouse and touch on a 2x screen, the LÖVE web page
-  fits phone screens and follows touch, and the Ebitengine browser build follows keys and touch;
-- the asset generators on Python 3.9; the ComfyUI workflows were accepted by ComfyUI 0.50.0
-  and the image and audio download paths run, with empty stand-in model files;
+  runner and the ComfyUI client: Python 3.9 and 3.13 on Linux and Windows, 3.13 on macOS
+  (test packages: `python3 -m pip install -r tests/requirements.txt`);
+- the real engines on Linux (`tests/engine_smoke.py`): the Godot forest demo loads; the pygame,
+  LÖVE, Defold, Bevy and Ebitengine starters pass their checkers; the Roblox starter is built with
+  Rojo, type-checked against the Roblox API and its rules tested with Lune; the Phaser, three.js
+  and PixiJS starters are built and played in Chrome;
 - code examples compiled: GDScript and Godot shaders with Godot 4.8, C# with the .NET SDK (Unity
   C# for syntax only), JavaScript with Node;
-- `claude plugin validate --strict` passes for every plugin, and all 15 load together;
+- `claude plugin validate --strict` for every plugin.
+
+The workflow "Engines on Windows and macOS", started by hand, runs the same real-engine checks on
+GitHub's Windows and Apple Silicon macOS machines. All of them have passed on both. The Windows
+machine has no graphics card, so LÖVE runs there with Mesa's software OpenGL.
+
+Checked by hand on Linux:
+
+- in Chrome: the Bevy web build follows mouse and touch on a 2x screen, the LÖVE web page fits
+  phone screens and follows touch, and the Ebitengine browser build follows keys and touch;
+- the asset generators on Python 3.9; the ComfyUI workflows were accepted by ComfyUI 0.50.0 and
+  the image and audio download paths run, with empty stand-in model files;
+- all 15 plugins load together;
 - the web templates run in headless Chrome; the Godot forest renders with the Forward+ and
   Compatibility renderers, and its web export runs in headless Chrome with reduced vegetation
   (all on software rendering, which is too slow for the full web scene).
 
-Not tested: anything on macOS or Windows; frame rates on real devices; builds on phones;
-the Roblox starter inside Roblox Studio (and installing its tools with Rokit); Unity and Unreal
-inside their editors; Unreal C++ compilation; generation with real AI models;
-whether Claude picks the intended skill for a request (a trigger evaluation is included, but has
-not been run: `python3 evals/run_triggers.py --limit 5`, on Windows
-`py -3 evals\run_triggers.py --limit 5`; it uses your account). The CI workflow has not run yet.
+Not tested: a physical Mac or Windows PC; the plugins inside Claude Code on macOS or Windows; how
+the games look and how fast they run on real devices; builds on phones; the Roblox starter inside
+Roblox Studio (and installing its tools with Rokit); Unity and Unreal inside their editors; Unreal
+C++ compilation; generation with real AI models; whether Claude picks the intended skill for a
+request (a trigger evaluation is included, but has not been run:
+`python3 evals/run_triggers.py --limit 5`, on Windows `py -3 evals\run_triggers.py --limit 5`; it
+uses your account).
 
 ## Documentation
 
