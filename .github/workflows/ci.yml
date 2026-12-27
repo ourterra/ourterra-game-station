@@ -96,12 +96,17 @@ jobs:
           echo "ROBLOX_DEFINITIONS=$RUNNER_TEMP/rbx/globalTypes.d.luau" >> "$GITHUB_ENV"
       - name: Install pygame
         run: python -m pip install pygame-ce==2.5.9
+      - name: Download Godot
+        run: |
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          echo "GODOT_BIN=$RUNNER_TEMP/godot/Godot_v4.8-stable_linux.x86_64" >> "$GITHUB_ENV"
       - name: Download the Defold builder
         run: curl --fail --location --retry 3 -o "$RUNNER_TEMP/bob.jar" https://github.com/defold/defold/releases/download/1.14.2/bob.jar
       - name: Install Rust
         run: rustup toolchain install 1.97.1 --profile minimal && rustup default 1.97.1
       - name: Check the starters
-        run: BOB_JAR="$RUNNER_TEMP/bob.jar" python tests/engine_smoke.py pygame love defold bevy roblox ebitengine web
+        run: BOB_JAR="$RUNNER_TEMP/bob.jar" python tests/engine_smoke.py godot pygame love defold bevy roblox ebitengine web
 
   snippets:
     runs-on: ubuntu-latest

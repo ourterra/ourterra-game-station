@@ -4,10 +4,11 @@
 Unlike the unit tests, nothing may be skipped here: a check that did not run is a failure,
 except the gaps listed in EXPECTED_GAPS.
 
-    python3 tests/engine_smoke.py pygame love defold bevy roblox ebitengine web
+    python3 tests/engine_smoke.py godot pygame love defold bevy roblox ebitengine web
 
-pygame runs on this Python (3.11+ with pygame-ce); LÖVE needs love (plus xvfb-run without a
-screen); Defold needs BOB_JAR and Java 25; Bevy needs the Rust version in its Cargo.toml;
+Godot needs a 4.5+ binary (GODOT_BIN) and is checked on the forest demo; pygame runs on this
+Python (3.11+ with pygame-ce); LÖVE needs love or LOVE_BIN (plus xvfb-run on Linux without a
+screen) and luajit; Defold needs BOB_JAR and Java 25; Bevy needs the Rust version in its Cargo.toml;
 Roblox needs rojo, luau-lsp and lune on PATH (ROBLOX_DEFINITIONS may name the type file);
 Ebitengine needs Go and network access to fetch modules; Ebitengine and web need Node,
 with Playwright found through PLAYWRIGHT_PATH for the browser playtests.
@@ -24,6 +25,7 @@ PLAYTEST = os.path.join(ROOT, "plugins", "cgs-web", "scripts", "playtest.mjs")
 DEFINITIONS = os.environ.get("ROBLOX_DEFINITIONS")
 # engine: (extra checker arguments, Lua unit tests of the starter)
 ENGINES = {
+    "godot": ([], None),
     "pygame": (["--python", sys.executable], None),
     "love": ([], "tests/test_rules.lua"),
     "defold": ([], "tests/test_rules.lua"),
@@ -34,6 +36,8 @@ ENGINES = {
 # Parts that need software a test machine cannot run.
 EXPECTED_GAPS = {"roblox": ("run: play it in Roblox Studio",)}
 WEB_STARTERS = ("phaser", "three", "pixi")
+# engines whose project to check is not templates/<engine>-starter of their own plugin
+PROJECTS = {"godot": ("cgs-graphics", "godot-forest")}
 
 
 def shell(command, cwd, timeout=900):
@@ -83,8 +87,9 @@ def smoke(engine, folder):
     args, lua_tests = ENGINES[engine]
     plugin = os.path.join(ROOT, "plugins", f"cgs-{engine}")
     target = os.path.join(folder, engine)
-    shutil.copytree(os.path.join(plugin, "templates", f"{engine}-starter"), target,
-                    ignore=shutil.ignore_patterns("__pycache__", "target"))
+    owner, name = PROJECTS.get(engine, (f"cgs-{engine}", f"{engine}-starter"))
+    shutil.copytree(os.path.join(ROOT, "plugins", owner, "templates", name), target,
+                    ignore=shutil.ignore_patterns("__pycache__", "target", ".godot"))
     if engine == "ebitengine":
         problems = shell(["go", "mod", "tidy"], target, timeout=1800)
         if problems:
@@ -117,7 +122,8 @@ def main(names):
         print(f"usage: engine_smoke.py {' '.join(known)}")
         return 2
     failed = 0
-    with tempfile.TemporaryDirectory() as folder:
+    # on Windows a build tool may still hold a file: a failed cleanup must not fail the checks
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         for engine in names:
             print(f"== {engine}", flush=True)
             problems = smoke(engine, folder)
