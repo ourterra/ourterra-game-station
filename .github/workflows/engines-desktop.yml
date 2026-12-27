@@ -63,7 +63,7 @@ jobs:
           echo "GODOT_BIN=$(cygpath -w "$tools/godot/Godot_v4.8-stable_win64.exe")" >> "$GITHUB_ENV"
           echo "LOVE_BIN=$(cygpath -w "$tools/love/love-11.5-win64/lovec.exe")" >> "$GITHUB_ENV"
           cygpath -w "$tools/roblox" >> "$GITHUB_PATH"
-          /c/msys64/usr/bin/bash -lc "pacman -Sy --noconfirm --needed mingw-w64-x86_64-luajit"
+          /c/msys64/usr/bin/bash -lc "pacman -Sy --noconfirm --needed mingw-w64-ucrt-x86_64-luajit"
       - name: Install Godot, LÖVE, LuaJIT and the Roblox tools (macOS)
         if: runner.os == 'macOS'
         run: |
@@ -101,5 +101,5 @@ jobs:
       - name: Check the starters
         run: |
           # MSYS2 goes last on PATH: it is here only for luajit.
-          if [ "$RUNNER_OS" = "Windows" ]; then PATH="$PATH:/c/msys64/mingw64/bin"; fi
+          if [ "$RUNNER_OS" = "Windows" ]; then PATH="$PATH:/c/msys64/ucrt64/bin"; fi
           BOB_JAR="$RUNNER_TEMP/bob.jar" python tests/engine_smoke.py godot pygame love defold bevy roblox ebitengine web
