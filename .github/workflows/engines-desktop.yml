@@ -4,6 +4,12 @@ name: Engines on Windows and macOS
 # macOS minutes cost about ten times more than Linux minutes.
 on:
   workflow_dispatch:
+    inputs:
+      os:
+        description: Which system to check
+        type: choice
+        default: both
+        options: [both, windows, macos]
 
 permissions:
   contents: read
@@ -14,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: ${{ fromJSON(inputs.os == 'windows' && '["windows-latest"]' || inputs.os == 'macos' && '["macos-latest"]' || '["windows-latest", "macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     env:
@@ -50,9 +56,10 @@ jobs:
           get rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-windows-x86_64.zip
           get JohnnyMorganz/luau-lsp/releases/download/1.71.0/luau-lsp-win64.zip
           get lune-org/lune/releases/download/v0.11.2/lune-0.11.2-windows-x86_64.zip
-          unzip -q Godot_*.zip -d godot
-          unzip -q love-*.zip -d love
-          for archive in rojo-*.zip luau-lsp-*.zip lune-*.zip; do unzip -oq "$archive" -d roblox; done
+          unpack() { 7z x -y -bd "-o$2" "$1" > /dev/null; }
+          unpack Godot_*.zip godot
+          unpack love-*.zip love
+          for archive in rojo-*.zip luau-lsp-*.zip lune-*.zip; do unpack "$archive" roblox; done
           echo "GODOT_BIN=$(cygpath -w "$tools/godot/Godot_v4.8-stable_win64.exe")" >> "$GITHUB_ENV"
           echo "LOVE_BIN=$(cygpath -w "$tools/love/love-11.5-win64/lovec.exe")" >> "$GITHUB_ENV"
           cygpath -w "$tools/roblox" >> "$GITHUB_PATH"
