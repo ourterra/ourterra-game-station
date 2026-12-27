@@ -96,7 +96,7 @@ func _choose_tier() -> void:
 	var method := RenderingServer.get_current_rendering_method()
 	tier_name = quality_override if quality_override != "" else str(args.get("quality", ""))
 	if not TIERS.has(tier_name):
-		tier_name = "low" if method == "gl_compatibility" or OS.has_feature("mobile") else "high"
+		tier_name = "low" if method == "gl_compatibility" or OS.has_feature("mobile") else "medium"
 	tier = (TIERS[tier_name] as Dictionary).duplicate()
 	if method != "forward_plus":  # volumetric fog, SSR and SDFGI need Forward+
 		tier["volumetric"] = false

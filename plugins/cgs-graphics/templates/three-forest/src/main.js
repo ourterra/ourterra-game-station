@@ -25,7 +25,7 @@ const TIERS = {
 
 const params = new URLSearchParams(location.search);
 const phone = matchMedia('(pointer: coarse)').matches;
-const tierName = TIERS[params.get('quality')] ? params.get('quality') : phone ? 'low' : 'high';
+const tierName = TIERS[params.get('quality')] ? params.get('quality') : phone ? 'low' : 'medium';
 const tier = TIERS[tierName];
 const still = params.has('still');
 const off = new Set((params.get('off') ?? '').split(',').filter(Boolean));

@@ -51,6 +51,7 @@ screenshots and tests).
 
 ## Quality tiers
 
+Computers start in `medium`; try `high` with `Q` or `?quality=high` on a strong GPU.
 `low` is chosen on touch screens: fewer instances, no ray-marched fog (distance fog
 instead), no refraction, no multisampling. `medium` and `high` add them step by step.
 The tiers were checked in a software renderer only; measure the frame rate on your own

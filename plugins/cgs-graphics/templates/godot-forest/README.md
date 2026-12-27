@@ -40,7 +40,8 @@ quits, for tests; give the reflection probe at least 8 frames).
 | medium | Forward+ | volumetric fog and mist, SSAO, SSR, PCSS shadows, MSAA 4x |
 | high | Forward+ | SDFGI global illumination, denser forest, larger shadow atlas |
 
-Without Forward+ the advanced effects switch off automatically.
+Computers start in `medium`; try `high` with `Q` or `--quality=high` on a strong GPU. Phones and
+Compatibility builds start in `low`. Without Forward+ the advanced effects switch off automatically.
 
 ## Web export
 
@@ -59,7 +60,7 @@ change the sky. The export leaves out files the scene does not use. Smaller text
 
 ## Limits
 
-- The tiers were checked with software rendering only. Measure the frame rate on your
-  target devices before relying on them.
+- The tiers were checked with software rendering only, and `high` was too slow there to
+  produce a picture. Measure the frame rate on your target devices before relying on them.
 - The mist is a `FogVolume`, which exists in Forward+ only.
 - The reflection probe is captured once; moving objects do not appear in reflections.
