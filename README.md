@@ -1,5 +1,7 @@
 # CLAUDE GAME STATION
 
+**112 skills · 33 agents · 21 command-line tools · 74 genre guides · 10 engines and platforms · 15 plugins**
+
 A game studio for Claude Code: workflow skills, role agents, safety hooks, project templates and
 playable starters for **Godot 4**, **browser games** (three.js, Phaser, PixiJS), **Unity 6**,
 **Unreal Engine 5**, **Roblox**, **Defold**, **LÖVE**, **Bevy**, **pygame** and **Ebitengine**.

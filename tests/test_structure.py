@@ -2,6 +2,7 @@
 
 Run with: python3 -m unittest discover -s tests
 """
+import glob
 import json
 import os
 import re
@@ -164,6 +165,22 @@ class Content(unittest.TestCase):
                     if 'if __name__ == "__main__":' in text:
                         with self.subTest(script=os.path.relpath(os.path.join(folder, name), ROOT)):
                             self.assertIn('stream.reconfigure(encoding="utf-8"', text)
+
+    def test_readme_counts_match_the_files(self):
+        def count(pattern):
+            return len(glob.glob(os.path.join(ROOT, "plugins", "*", pattern)))
+
+        tools = count(os.path.join("scripts", "*.mjs"))
+        for path in glob.glob(os.path.join(ROOT, "plugins", "*", "scripts", "*.py")):
+            with open(path, encoding="utf-8") as handle:
+                tools += "__main__" in handle.read()
+        skills, agents = count(os.path.join("skills", "*", "SKILL.md")), count(os.path.join("agents", "*.md"))
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as handle:
+            readme = handle.read()
+        self.assertIn(f"{skills} skills · {agents} agents · {tools} command-line tools", readme)
+        self.assertIn(f"{len(plugin_dirs())} plugins**", readme)
+        with open(os.path.join(ROOT, ".claude-plugin", "marketplace.json"), encoding="utf-8") as handle:
+            self.assertIn(f"{skills} skills, {agents} agents and {tools} tools", handle.read())
 
     def test_no_placeholders(self):
         placeholder = re.compile(r"\b(TODO|FIXME|TBD|lorem ipsum)\b|<your[ _-]|add your (code|logic) here", re.I)
