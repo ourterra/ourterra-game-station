@@ -101,6 +101,15 @@
   {"id": 98, "query": "Translate 'good morning' into French.", "expect": null},
   {"id": 99, "query": "Fix the CSS of my company website header.", "expect": null},
   {"id": 100, "query": "Write a SQL query for monthly sales totals.", "expect": null},
-  {"id": 101, "query": "What is 17 times 23?", "expect": null}
+  {"id": 101, "query": "What is 17 times 23?", "expect": null},
+  {"id": 102, "query": "Start a Roblox game that my students can play together.", "expect": "cgs-roblox:setup"},
+  {"id": 103, "query": "Players in my Roblox game give themselves coins. How should the code prevent that?", "expect": "cgs-roblox:conventions"},
+  {"id": 104, "query": "Check my Roblox project for wrong API calls and run its tests.", "expect": "cgs-roblox:test"},
+  {"id": 105, "query": "Publish my Roblox experience so that younger players can join.", "expect": "cgs-roblox:publish"},
+  {"id": 106, "query": "I want to make a small 2D game in Go.", "expect": "cgs-ebitengine:setup"},
+  {"id": 107, "query": "Build my Ebitengine game for Windows and the browser.", "expect": "cgs-ebitengine:export"},
+  {"id": 108, "query": "Why does my Ebitengine game stutter when I create images in Draw?", "expect": "cgs-ebitengine:conventions"},
+  {"id": 109, "query": "Set up a fast 2D browser game with PixiJS.", "expect": "cgs-web:setup"},
+  {"id": 110, "query": "Run the tests and builds of my Ebitengine game and tell me what was not checked.", "expect": "cgs-ebitengine:test"}
  ]
 }

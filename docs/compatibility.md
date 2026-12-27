@@ -6,11 +6,14 @@ Checked on 27 December 2026 on Linux (x86-64, no GPU).
 
 | Tool | Version used | How far it was checked |
 |---|---|---|
-| Claude Code | 2.1.358 | all 13 plugins validate and load; the session hook runs |
+| Claude Code | 2.1.358 | all 15 plugins validate and load; the session hook runs |
 | Python | 3.9, 3.11, 3.13 | tests on 3.9 and 3.13; generators on 3.9; pygame needs 3.11+ |
 | Godot | 4.8 stable | code compiled; forest rendered with Forward+ and Compatibility (software); web export run in Chrome with reduced vegetation |
 | three.js / Vite | 0.188.0 / 8.4 | web templates built and run in headless Chrome |
 | Phaser | 4.3.0 | starter built and run in headless Chrome |
+| PixiJS | 8.24.0 | starter rule tests; built and played in headless Chrome at desktop and phone size |
+| Rojo, luau-lsp, Lune | 7.8.1, 1.71.0, 0.11.2 | Roblox starter built, type-checked and tested; not played in Studio; Rokit install not run |
+| Go, Ebitengine | 1.27.5, 2.10.7 | tests; builds for Windows, macOS, Linux and browser; run under a virtual screen; browser build played in Chrome |
 | pygame-ce | 2.5.9 | starter run without a screen, tests, desktop package; web build (pygbag) not verified |
 | LÖVE | 11.5 | starter run under a virtual screen, tests, `.love` and desktop packaging; love.js page with keyboard, and fitted to phone screens with touch |
 | Defold | 1.14.2 | starter built with bob for web, Linux, Windows, macOS, Android; web and Linux runs |
@@ -40,6 +43,12 @@ Linux has been tested. The included CI workflow covers all three; it has not run
 | iOS, iPadOS | bundle, Mac and signing | build the LÖVE app, Xcode | not covered | not covered |
 | Android | bundle | love-android | not covered | not covered |
 | macOS, Windows | bundle | package script | build on each system | PyInstaller on each system |
+
+| Target | Ebitengine | Roblox |
+|---|---|---|
+| Browser | WebAssembly | not available: games run in the Roblox app |
+| iOS, iPadOS, Android | ebitenmobile, not checked | Roblox app |
+| macOS, Windows | one file per system | Roblox app |
 
 "Build" and "export" describe the routes the skills explain. No app for a phone or desktop was
 built and run on a device during development.

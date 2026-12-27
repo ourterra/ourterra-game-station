@@ -1,12 +1,12 @@
 # CLAUDE GAME STATION
 
 A game studio for Claude Code: workflow skills, role agents, safety hooks, project templates and
-playable starters for **Godot 4**, **browser games** (three.js, Phaser), **Unity 6**, **Unreal Engine 5**,
-**Defold**, **LÖVE**, **Bevy** and **pygame**.
+playable starters for **Godot 4**, **browser games** (three.js, Phaser, PixiJS), **Unity 6**,
+**Unreal Engine 5**, **Roblox**, **Defold**, **LÖVE**, **Bevy**, **pygame** and **Ebitengine**.
 
 > Unofficial community project. Not affiliated with or endorsed by Anthropic, the Godot
-> Foundation, Unity Technologies, Epic Games, the Defold Foundation, or the LÖVE, Bevy and pygame
-> projects. All product names belong to their owners.
+> Foundation, Unity Technologies, Epic Games, Roblox Corporation, the Defold Foundation, or the
+> PixiJS, LÖVE, Bevy, pygame and Ebitengine projects. All product names belong to their owners.
 
 ## What you get
 
@@ -56,13 +56,15 @@ install only what the project uses, and normally one engine plugin (up to three 
 | `cgs-core` | the workflow, hooks, project templates (install first) | 33 | 1 |
 | `cgs-team` | 20 studio roles and a team workflow | 1 | 20 |
 | `cgs-godot` | Godot 4: setup, conventions, add-ons, tests, export | 5 | 1 |
-| `cgs-web` | browser games, mobile wrappers, publishing, play-testing | 5 | 1 |
+| `cgs-web` | browser games with three.js, Phaser or PixiJS; mobile wrappers, publishing, play-testing | 5 | 1 |
 | `cgs-unity` | Unity 6, next to Unity's official plugin | 5 | 1 |
 | `cgs-unreal` | Unreal Engine 5, next to Epic's Unreal MCP plugin | 5 | 1 |
+| `cgs-roblox` | Roblox as Rojo projects: starter, type and test checks, publishing | 4 | 1 |
 | `cgs-defold` | Defold: starter, checker, bundles with bob | 4 | 1 |
 | `cgs-love` | LÖVE in Lua: starter, checker, packaging | 4 | 1 |
 | `cgs-bevy` | Bevy in Rust: starter, checker, desktop and web builds | 4 | 1 |
 | `cgs-pygame` | pygame-ce in Python: starter, checker, desktop and web builds | 4 | 1 |
+| `cgs-ebitengine` | Ebitengine in Go: starter, checker, desktop and browser builds | 4 | 1 |
 | `cgs-graphics` | rendering techniques and the forest showcase | 10 | 1 |
 | `cgs-systems` | physics, navigation, AI, procedural generation, saves, genres and more | 17 | 0 |
 | `cgs-assets` | generate textures, skies, LUTs, sounds, meshes; local AI; licence ledger | 7 | 1 |
@@ -94,21 +96,24 @@ Tested (on Linux):
 - automated tests for the repository structure, the hooks, the project checkers, the trigger
   runner and the ComfyUI client, on Python 3.9 and 3.13 (test packages:
   `python3 -m pip install -r tests/requirements.txt`);
-- the pygame, LÖVE, Defold and Bevy starters run with the real engines
+- the pygame, LÖVE, Defold, Bevy and Ebitengine starters run with the real engines, the
+  Roblox starter is built with Rojo, type-checked against the Roblox API and its rules tested
+  with Lune, and the Phaser, three.js and PixiJS starters are built and played in Chrome
   (`tests/engine_smoke.py`);
-- in Chrome: the Bevy web build follows mouse and touch on a 2x screen, and the LÖVE web page
-  fits phone screens and follows touch;
+- in Chrome: the Bevy web build follows mouse and touch on a 2x screen, the LÖVE web page
+  fits phone screens and follows touch, and the Ebitengine browser build follows keys and touch;
 - the asset generators on Python 3.9; the ComfyUI workflows were accepted by ComfyUI 0.50.0
   and the image and audio download paths run, with empty stand-in model files;
 - code examples compiled: GDScript and Godot shaders with Godot 4.8, C# with the .NET SDK (Unity
   C# for syntax only), JavaScript with Node;
-- `claude plugin validate --strict` passes for every plugin, and all 13 load together;
+- `claude plugin validate --strict` passes for every plugin, and all 15 load together;
 - the web templates run in headless Chrome; the Godot forest renders with the Forward+ and
   Compatibility renderers, and its web export runs in headless Chrome with reduced vegetation
   (all on software rendering, which is too slow for the full web scene).
 
 Not tested: anything on macOS or Windows; frame rates on real devices; builds on phones;
-Unity and Unreal inside their editors; Unreal C++ compilation; generation with real AI models;
+the Roblox starter inside Roblox Studio (and installing its tools with Rokit); Unity and Unreal
+inside their editors; Unreal C++ compilation; generation with real AI models;
 whether Claude picks the intended skill for a request (a trigger evaluation is included, but has
 not been run: `python3 evals/run_triggers.py --limit 5`, on Windows
 `py -3 evals\run_triggers.py --limit 5`; it uses your account). The CI workflow has not run yet.

@@ -1,4 +1,4 @@
-"""After an edit, check that JSON, Python, GDScript and Lua files still parse (exit 2 reports)."""
+"""After an edit, check that JSON, Python, GDScript, Lua, Luau and Go files still parse (exit 2 reports)."""
 import json
 import os
 import shutil
@@ -45,6 +45,24 @@ def problem_with(path):
                 return "GDScript parse error (gdparse):\n" + (result.stderr or result.stdout)[-1500:]
     elif lower.endswith(LUA_FILES):
         return lua_problem(path)
+    elif lower.endswith(".luau"):
+        return compiler_problem(["luau-compile", "--null", path], "Luau syntax error")
+    elif lower.endswith(".go"):
+        return compiler_problem(["gofmt", "-e", "-l", path], "Go syntax error")
+    return None
+
+
+def compiler_problem(command, label):
+    """Run a compiler front end if it is installed; no tool means no check."""
+    tool = shutil.which(command[0])
+    if not tool:
+        return None
+    try:
+        result = subprocess.run([tool, *command[1:]], capture_output=True, text=True, timeout=40, errors="replace")
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if result.returncode != 0:
+        return label + ":\n" + (result.stderr or result.stdout).strip()[:600]
     return None
 
 

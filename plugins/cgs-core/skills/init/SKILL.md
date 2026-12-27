@@ -1,7 +1,7 @@
 ---
 name: init
 description: Install station rules, safety settings and templates into this game folder.
-argument-hint: "[godot|unity|unreal|web|defold|love|bevy|pygame]"
+argument-hint: "[godot|unity|unreal|web|defold|roblox|love|bevy|pygame|ebitengine]"
 disable-model-invocation: true
 ---
 

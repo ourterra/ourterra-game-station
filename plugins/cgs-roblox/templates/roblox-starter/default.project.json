@@ -1,0 +1,44 @@
+{
+  "name": "gem-run",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "src/server" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/client" }
+      }
+    },
+    "Workspace": {
+      "Arena": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Size": [128, 4, 128],
+          "Position": [0, -2, 0],
+          "Color": [0.16, 0.36, 0.26],
+          "Material": "Grass"
+        }
+      },
+      "Spawn": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "Size": [8, 1, 8],
+          "Position": [0, 0.5, 0],
+          "Color": [0.93, 0.69, 0.33]
+        }
+      }
+    },
+    "Lighting": {
+      "$properties": {
+        "ClockTime": 15.5,
+        "Brightness": 2
+      }
+    }
+  }
+}

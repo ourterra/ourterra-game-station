@@ -31,6 +31,15 @@ description: Browser game architecture, performance and mobile pitfalls. Use whe
 - Removed: `PCFSoftShadowMap` (use `PCFShadowMap`), `SSAOPass`, `SAOPass`, `GTAOPass`, `SSRPass`, `Water2`, `Refractor`, `TAARenderPass`, `GammaCorrectionShader` (use `OutputPass`).
 - Looks and effects: `cgs-graphics` skills.
 
+## PixiJS 8
+
+- `await app.init(...)` before using `app.canvas` or `app.stage`; v7 code (`new Application({...})`, `beginFill`) no longer works.
+- Draw shapes once and turn them into textures (`app.renderer.generateTexture`); sprites from one texture or sheet are batched.
+- Change `text` only when it differs: every change redraws the text texture.
+- Pointer input needs `eventMode = 'static'` and a `hitArea`; `world.toLocal(event.global)` gives game coordinates.
+- Destroy removed objects (`destroy({ children: true })`) and cache large static layers.
+- Official skills: `pixijs/pixijs-skills`.
+
 ## Testability
 
 Expose `window.__game = { state: () => ({...}) }` with positions, score and mode, so the playtest can prove that input does something.

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Gem Run</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f14; }
+      #game { width: 100vw; height: 100dvh; touch-action: none; }
+      #rotate {
+        display: none; position: fixed; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom));
+        color: #e8f1ff; font: 500 15px system-ui, sans-serif; text-align: center; pointer-events: none;
+      }
+      @media (orientation: portrait) and (pointer: coarse) { #rotate { display: block; } }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="rotate">Turn your phone sideways for a bigger view.</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

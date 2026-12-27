@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gem Run</title>
+  <style>html, body { margin: 0; height: 100%; background: #171c29; overflow: hidden; touch-action: none; }</style>
+</head>
+<body>
+  <script src="wasm_exec.js"></script>
+  <script>
+    const go = new Go();
+    WebAssembly.instantiateStreaming(fetch("game.wasm"), go.importObject)
+      .then((result) => go.run(result.instance))
+      .catch((error) => {
+        console.error(error);
+        document.body.textContent = "The game could not start: " + error.message;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Roblox (Rojo)
+build.rbxlx
+build.rbxl
+*.rbxl.lock
+*.rbxlx.lock
+sourcemap.json
+globalTypes.d.luau

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0 (2026-12-27, unreleased)
+
+### Added
+
+- Roblox module (`cgs-roblox`): a multiplayer Rojo starter with server authority and saved best
+  scores, conventions, a checker (Rojo build, type check against the Roblox API, Lune tests) and
+  publishing steps with the current access rules; works next to Roblox's official Studio plugin.
+- Ebitengine module (`cgs-ebitengine`): a Go starter with rule tests and a self-playing mode, a
+  checker (vet, tests, builds for Windows, macOS, Linux and the browser, a run), a browser build
+  script and export notes.
+- PixiJS starter in `cgs-web`, with rule tests; the setup skill points to the official PixiJS skills.
+- The real-tool smoke check also covers Roblox, Ebitengine and the three web starters.
+
+### Changed
+
+- Project detection, `init`, `doctor` and the hooks know Roblox and Ebitengine projects; edited Luau
+  and Go files are syntax-checked when the compilers are installed; Roblox place files and `.wasm`
+  files are protected.
+
 ## 0.2.0 (2026-12-27, unreleased)
 
 ### Added

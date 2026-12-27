@@ -1,7 +1,7 @@
 {
   "name": "cgs-godot",
   "displayName": "Game Station Godot",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Godot 4 setup, conventions, add-ons, headless project checks and exports to web, desktop, iOS and Android.",
   "author": { "name": "ourterra" },
   "license": "MIT",

@@ -6,6 +6,7 @@ import re
 WEB_LIBRARIES = ("three", "phaser", "pixi.js", "@babylonjs/core")
 PYGAME = re.compile(r"""^\s*["']?pygame(?:-ce)?\b""", re.M | re.I)
 BEVY = re.compile(r"""^\s*bevy\s*(?:=|\.)|^\[(?:workspace\.)?dependencies\.bevy\]""", re.M)
+EBITENGINE = re.compile(r"""^\s*(?:require\s+)?github\.com/hajimehoshi/ebiten/v2\s+v([0-9][0-9.]*)""", re.M)
 
 
 def read_text(path, limit=200000):
@@ -24,7 +25,7 @@ def clean(text, limit=120):
 def detect_engine(root):
     """Return (key, version, label) for the engine in root, or None.
 
-    key is one of godot, unity, unreal, defold, love, bevy, pygame, web.
+    key is one of godot, unity, unreal, defold, roblox, love, bevy, pygame, ebitengine, web.
     """
     godot = os.path.join(root, "project.godot")
     if os.path.isfile(godot):
@@ -50,7 +51,18 @@ def detect_engine(root):
             except (json.JSONDecodeError, AttributeError):
                 version = ""
             return "unreal", version, "Unreal Engine " + (version or "(version unknown)")
+    if is_roblox_place(root):
+        return "roblox", "", "Roblox (Rojo)"
     return detect_code_engine(root)
+
+
+def is_roblox_place(root):
+    """A Rojo project that describes a whole place; model and library projects do not count."""
+    try:
+        data = json.loads(read_text(os.path.join(root, "default.project.json")))
+        return data["tree"]["$className"] == "DataModel"
+    except (json.JSONDecodeError, KeyError, TypeError):
+        return False
 
 
 def detect_code_engine(root):
@@ -73,6 +85,9 @@ def detect_code_engine(root):
         match = re.search(r"""pygame(?:-ce)?\s*(?:==|>=|~=)\s*([0-9][0-9.]*)""", declared, re.I)
         version = match.group(1) if match else ""
         return "pygame", version, "pygame " + (version or "(version unknown)")
+    ebitengine = EBITENGINE.search(read_text(os.path.join(root, "go.mod")))
+    if ebitengine:
+        return "ebitengine", ebitengine.group(1), "Ebitengine " + ebitengine.group(1)
     package = os.path.join(root, "package.json")
     if os.path.isfile(package):
         try:

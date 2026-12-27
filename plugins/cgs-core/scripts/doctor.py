@@ -72,6 +72,8 @@ def collect(target):
         "cargo": version_of("cargo", "--version"),
         "rustc": version_of("rustc", "--version"),
         "java": version_of("java", "--version"),
+        "go": version_of("go", "version") or version_of("/usr/local/go/bin/go", "version"),
+        "rojo": version_of("rojo", "--version") or version_of(os.path.expanduser("~/.rokit/bin/rojo"), "--version"),
         "luajit": version_of("luajit", "-v"),
         "love": version_of("love", "--version") or version_of("/Applications/love.app/Contents/MacOS/love", "--version"),
         "pygame": version_of(sys.executable, "-c",
@@ -114,6 +116,10 @@ def notes(report, target):
         result.append("BOB_JAR is not set: command line builds need bob.jar and Java 25.")
     if key == "pygame" and not tools["pygame"]:
         result.append("pygame-ce is not installed for this Python; the project's virtual environment may have it.")
+    if key == "roblox" and not tools["rojo"]:
+        result.append("Rojo was not found. Install Rokit, then run `rokit install` in the project.")
+    if key == "ebitengine" and not tools["go"]:
+        result.append("Go 1.25 or newer is required for this Ebitengine project (https://go.dev/dl/).")
     if key == "web" and not report["tools"]["node"]:
         result.append("Node.js is required for this web project.")
     if key in ("unity", "unreal", "godot", "defold") and not report["tools"]["git-lfs"]:

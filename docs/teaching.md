@@ -12,6 +12,12 @@
 - Organisations that build services for minors have extra duties:
   [guidelines](https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors).
 
+## Roblox with students
+
+Letting others play a Roblox game needs an age check that processes a face scan or an ID document
+(see `cgs-roblox:publish`). Keep school projects private or test them in Studio, and ask the data
+protection officer before students create or verify accounts.
+
 ## The teaching skill
 
 `/cgs-core:teach` turns the work into lessons: it explains before it builds, asks the learner to

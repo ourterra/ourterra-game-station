@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Run the checker of each code engine with the real engine on a copy of its starter.
+"""Run each engine's checker with the real tools on a copy of its starter.
 
-Unlike the unit tests, nothing may be skipped here: a check that did not run is a failure.
+Unlike the unit tests, nothing may be skipped here: a check that did not run is a failure,
+except the gaps listed in EXPECTED_GAPS.
 
-    python3 tests/engine_smoke.py pygame love defold bevy
+    python3 tests/engine_smoke.py pygame love defold bevy roblox ebitengine web
 
 pygame runs on this Python (3.11+ with pygame-ce); LÖVE needs love (plus xvfb-run without a
-screen); Defold needs BOB_JAR and Java 25; Bevy needs the Rust version in its Cargo.toml.
+screen); Defold needs BOB_JAR and Java 25; Bevy needs the Rust version in its Cargo.toml;
+Roblox needs rojo, luau-lsp and lune on PATH (ROBLOX_DEFINITIONS may name the type file);
+Ebitengine needs Go and network access to fetch modules; Ebitengine and web need Node,
+with Playwright found through PLAYWRIGHT_PATH for the browser playtests.
 """
 import json
 import os
@@ -16,22 +20,75 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLAYTEST = os.path.join(ROOT, "plugins", "cgs-web", "scripts", "playtest.mjs")
+DEFINITIONS = os.environ.get("ROBLOX_DEFINITIONS")
 # engine: (extra checker arguments, Lua unit tests of the starter)
 ENGINES = {
     "pygame": (["--python", sys.executable], None),
     "love": ([], "tests/test_rules.lua"),
     "defold": ([], "tests/test_rules.lua"),
     "bevy": (["--test", "--timeout", "5400"], None),  # the first build compiles the whole engine
+    "roblox": (["--definitions", DEFINITIONS] if DEFINITIONS else [], None),
+    "ebitengine": (["--timeout", "1800"], None),
 }
+# Parts that need software a test machine cannot run.
+EXPECTED_GAPS = {"roblox": ("run: play it in Roblox Studio",)}
+WEB_STARTERS = ("phaser", "three", "pixi")
+
+
+def shell(command, cwd, timeout=900):
+    """Run a command and return a list with one problem if it fails."""
+    command = [shutil.which(command[0]) or command[0], *command[1:]]
+    try:
+        result = subprocess.run(command, cwd=cwd, capture_output=True, text=True, errors="replace", timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return [f"{' '.join(command[:3])}: {error}"]
+    name = " ".join(os.path.basename(part) for part in command[:3])
+    print(f"  {name}: exit {result.returncode}")
+    if result.returncode != 0:
+        return [f"{name}: {(result.stdout + result.stderr).strip()[-1500:]}"]
+    for line in result.stdout.splitlines():
+        if line.startswith(("desktop:", "phone:")):
+            print(f"    {line}")
+    return []
+
+
+def playtest(folder, dist):
+    return shell(["node", PLAYTEST, "--dir", dist, "--keys", "ArrowRight:900", "--expect-change",
+                  "--out", os.path.join(folder, "playtest")], folder)
+
+
+def web(folder):
+    """Build every web starter and play it in a browser."""
+    problems = []
+    for name in WEB_STARTERS:
+        target = os.path.join(folder, name)
+        shutil.copytree(os.path.join(ROOT, "plugins", "cgs-web", "templates", f"{name}-starter"), target,
+                        ignore=shutil.ignore_patterns("node_modules", "dist"))
+        steps = [["npm", "install", "--no-audit", "--no-fund"], ["npm", "run", "build"]]
+        if os.path.isdir(os.path.join(target, "tests")):
+            steps.append(["npm", "test"])
+        found = []
+        for step in steps:
+            found = found or shell(step, target)
+        found = found or playtest(target, "dist")
+        problems += [f"{name}: {problem}" for problem in found]
+    return problems
 
 
 def smoke(engine, folder):
     """Return the list of problems for one engine."""
+    if engine == "web":
+        return web(folder)
     args, lua_tests = ENGINES[engine]
     plugin = os.path.join(ROOT, "plugins", f"cgs-{engine}")
     target = os.path.join(folder, engine)
     shutil.copytree(os.path.join(plugin, "templates", f"{engine}-starter"), target,
                     ignore=shutil.ignore_patterns("__pycache__", "target"))
+    if engine == "ebitengine":
+        problems = shell(["go", "mod", "tidy"], target, timeout=1800)
+        if problems:
+            return problems
     command = [sys.executable, os.path.join(plugin, "scripts", "check_project.py"), "--target", target, "--json", *args]
     result = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=4 * 3600)
     try:
@@ -40,21 +97,24 @@ def smoke(engine, folder):
         return [f"the checker printed no report: {result.stdout}{result.stderr}"]
     for line in report.get("info", []):
         print(f"  {line}")
+    gaps = EXPECTED_GAPS.get(engine, ())
     problems = [f"ERROR {line}" for line in report["errors"]]
     problems += [f"WARNING {line}" for line in report["warnings"]]
-    problems += [f"NOT CHECKED {line}" for line in report["not_checked"]]
+    problems += [f"NOT CHECKED {line}" for line in report["not_checked"] if not line.startswith(gaps)]
     if lua_tests:
-        run = subprocess.run(["luajit", lua_tests], cwd=target, capture_output=True, text=True, timeout=600)
-        print(f"  {lua_tests}: exit {run.returncode}")
-        if run.returncode != 0:
-            problems.append(f"{lua_tests}: {run.stdout}{run.stderr}")
+        problems += shell(["luajit", lua_tests], target, timeout=600)
+    if engine == "ebitengine" and not problems:
+        build = os.path.join(plugin, "scripts", "build_web.py")
+        problems = shell([sys.executable, build, "--target", target], target, timeout=1800)
+        problems = problems or playtest(target, os.path.join("dist", "web"))
     return problems
 
 
 def main(names):
-    unknown = [name for name in names if name not in ENGINES]
+    known = (*ENGINES, "web")
+    unknown = [name for name in names if name not in known]
     if unknown or not names:
-        print(f"usage: engine_smoke.py {' '.join(ENGINES)}")
+        print(f"usage: engine_smoke.py {' '.join(known)}")
         return 2
     failed = 0
     with tempfile.TemporaryDirectory() as folder:

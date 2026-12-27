@@ -1,4 +1,4 @@
-"""pygame, LÖVE, Defold and Bevy: detection, checkers on the starters and on broken copies, packaging."""
+"""pygame, LÖVE, Defold, Bevy, Roblox, Ebitengine and PixiJS: detection, checkers on starters and broken copies."""
 import fnmatch
 import importlib.util
 import json
@@ -62,15 +62,18 @@ class Scratch(unittest.TestCase):
 
 class Detection(Scratch):
     def test_every_starter_is_recognised(self):
-        for engine in ("pygame", "love", "defold", "bevy"):
+        for engine in ("pygame", "love", "defold", "bevy", "roblox", "ebitengine"):
             with self.subTest(engine=engine):
                 found = detect_engine(starter(engine))
                 self.assertIsNotNone(found)
                 self.assertEqual(found[0], engine)
+        pixi = detect_engine(os.path.join(PLUGINS, "cgs-web", "templates", "pixi-starter"))
+        self.assertEqual((pixi[0], pixi[2]), ("web", "Web (pixi.js)"))
 
     def test_similar_projects_are_not_taken_for_games(self):
         for name, text in (("main.lua", 'print("hello")\n'), ("Cargo.toml", '[dependencies]\nserde = "1"\n'),
-                           ("requirements.txt", "flask\n")):
+                           ("requirements.txt", "flask\n"), ("go.mod", "module x\n\nrequire github.com/spf13/cobra v1.9.1\n"),
+                           ("default.project.json", '{"name": "lib", "tree": {"$path": "src"}}')):
             with self.subTest(file=name):
                 folder = os.path.join(self.folder, name.replace(".", "_"))
                 write(folder, name, text)
@@ -78,7 +81,8 @@ class Detection(Scratch):
 
     def test_init_adds_the_engine_ignore_lines(self):
         init = os.path.join(PLUGINS, "cgs-core", "scripts", "init_project.py")
-        for engine, line in (("pygame", ".venv/"), ("love", "*.love"), ("defold", "*.pass.txt"), ("bevy", "target/")):
+        for engine, line in (("pygame", ".venv/"), ("love", "*.love"), ("defold", "*.pass.txt"), ("bevy", "target/"),
+                             ("roblox", "build.rbxlx"), ("ebitengine", "dist/")):
             with self.subTest(engine=engine):
                 target = os.path.join(self.folder, engine)
                 os.makedirs(target)
@@ -233,6 +237,86 @@ class Bevy(Scratch):
     def test_not_a_bevy_project(self):
         write(self.folder, "Cargo.toml", '[package]\nname = "g"\n\n[dependencies]\nserde = "1"\n')
         self.assertEqual(check("bevy", self.folder, "--no-build")[0], 2)
+
+
+NO_TOOLS = ("--rojo", "missing", "--luau-lsp", "missing", "--lune", "missing")
+ROBLOX_TOOLS = all(shutil.which(name) for name in ("rojo", "luau-lsp", "lune"))
+
+
+class Roblox(Scratch):
+    def test_starter_layout_is_clean_and_missing_tools_are_reported(self):
+        code, report = check("roblox", self.copy("roblox"), *NO_TOOLS)
+        self.assertEqual((code, report["errors"], report["warnings"]), (0, [], []))
+        text = "\n".join(report["not_checked"])
+        for expected in ("rojo is not installed", "lune is not installed", "Roblox Studio"):
+            self.assertIn(expected, text)
+
+    def test_missing_folder_and_unmapped_script_are_reported(self):
+        folder = self.copy("roblox")
+        shutil.rmtree(os.path.join(folder, "src", "client"))
+        write(folder, "src/tools/Extra.luau", "return {}\n")
+        code, report = check("roblox", folder, *NO_TOOLS)
+        self.assertEqual(code, 1)
+        self.assertIn("src/client", "\n".join(report["errors"]))
+        self.assertIn("src/tools/Extra.luau", "\n".join(report["warnings"]))
+
+    def test_scripts_outside_strict_mode_are_warned_about(self):
+        folder = self.copy("roblox")
+        os.remove(os.path.join(folder, ".luaurc"))
+        write(folder, "src/server/Loose.server.luau", "print('hi')\n")
+        _, report = check("roblox", folder, *NO_TOOLS)
+        self.assertIn("src/server/Loose.server.luau", "\n".join(report["warnings"]))
+
+    def test_not_a_place_project(self):
+        write(self.folder, "default.project.json", '{"name": "lib", "tree": {"$path": "src"}}')
+        self.assertEqual(check("roblox", self.folder, *NO_TOOLS)[0], 2)
+
+    @unittest.skipUnless(ROBLOX_TOOLS, "rojo, luau-lsp or lune is not installed")
+    def test_starter_passes_and_an_invented_api_call_fails(self):
+        folder = self.copy("roblox")
+        definitions = os.environ.get("ROBLOX_DEFINITIONS")
+        args = ("--definitions", definitions) if definitions else ()
+        code, report = check("roblox", folder, *args)
+        self.assertEqual((code, report["errors"]), (0, []), report)
+        if definitions:
+            write(folder, "src/server/Bad.server.luau", "game:GetService('Players'):GetPlayerFromCharater(nil)\n")
+            code, report = check("roblox", folder, *args)
+            self.assertEqual(code, 1, report)
+            self.assertIn("GetPlayerFromCharater", "\n".join(report["errors"]))
+
+
+def go_command():
+    return shutil.which("go") or ("/usr/local/go/bin/go" if os.path.isfile("/usr/local/go/bin/go") else None)
+
+
+class Ebitengine(Scratch):
+    def test_not_an_ebitengine_project(self):
+        write(self.folder, "go.mod", "module x\n")
+        self.assertEqual(check("ebitengine", self.folder)[0], 2)
+        code, output = run(script("ebitengine", "build_web.py"), "--target", self.folder)
+        self.assertEqual(code, 2, output)
+
+    def test_missing_go_is_reported_not_passed(self):
+        code, report = check("ebitengine", self.copy("ebitengine"), "--go", "missing")
+        self.assertEqual((code, report["errors"]), (0, []))
+        self.assertIn("Go is not installed", "\n".join(report["not_checked"]))
+
+    @unittest.skipUnless(go_command(), "Go is not installed")
+    def test_rules_pass_without_downloading_anything(self):
+        folder = self.copy("ebitengine")
+        env = dict(os.environ, GOPROXY="off", GOFLAGS="", GOTOOLCHAIN="local")
+        result = subprocess.run([go_command(), "test", "./game"], cwd=folder, capture_output=True, text=True,
+                                timeout=600, env=env)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+class Pixi(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "Node is not installed")
+    def test_rules(self):
+        folder = os.path.join(PLUGINS, "cgs-web", "templates", "pixi-starter")
+        result = subprocess.run([shutil.which("node"), "--test", "tests/rules.test.js"], cwd=folder,
+                                capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == "__main__":

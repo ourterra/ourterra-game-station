@@ -83,6 +83,28 @@ class Hooks(unittest.TestCase):
         good = self.make("ok.lua", "local t = {}\nfunction t.f(a) return a + 1 end\nreturn t\n")
         self.assertEqual(run_hook("check_data", {"tool_input": {"file_path": good}})[0], 0)
 
+    def test_guard_blocks_roblox_place_files_and_wasm(self):
+        for path in ("build.rbxlx", "map.rbxl", "model.rbxm", "dist/web/game.wasm"):
+            self.assertEqual(self.guard(os.path.join(self.root, path))[0], 2, path)
+        for path in ("src/server/Main.server.luau", "default.project.json", "main.go"):
+            self.assertEqual(self.guard(os.path.join(self.root, path))[0], 0, path)
+
+    @unittest.skipUnless(shutil.which("gofmt"), "gofmt is not installed")
+    def test_data_check_reports_broken_go(self):
+        broken = self.make("bad.go", "package a\n\nfunc f( {\n")
+        code, _, err = run_hook("check_data", {"tool_input": {"file_path": broken}})
+        self.assertEqual(code, 2)
+        self.assertIn("Go syntax error", err)
+        good = self.make("good.go", "package a\n\nfunc f() {}\n")
+        self.assertEqual(run_hook("check_data", {"tool_input": {"file_path": good}})[0], 0)
+
+    @unittest.skipUnless(shutil.which("luau-compile"), "luau-compile is not installed")
+    def test_data_check_reports_broken_luau(self):
+        broken = self.make("bad.luau", "local x = (\n")
+        code, _, err = run_hook("check_data", {"tool_input": {"file_path": broken}})
+        self.assertEqual(code, 2)
+        self.assertIn("Luau syntax error", err)
+
     def test_guard_allows_normal_source_and_examples(self):
         self.make("project.godot")
         for path in ("scripts/player.gd", ".env.example", "README.md", "Library/notes.md"):

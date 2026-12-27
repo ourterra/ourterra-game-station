@@ -13,9 +13,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cgs_project import detect_engine  # noqa: E402
 
 TEMPLATES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "templates", "project")
-ENGINES = ("godot", "unity", "unreal", "web", "defold", "love", "bevy", "pygame", "none")
+ENGINES = ("godot", "unity", "unreal", "web", "defold", "love", "bevy", "pygame", "roblox", "ebitengine", "none")
 ENGINE_NAMES = {"godot": "Godot 4", "unity": "Unity", "unreal": "Unreal Engine 5", "web": "Web",
-                "defold": "Defold", "love": "LÖVE", "bevy": "Bevy", "pygame": "pygame", "none": "not decided"}
+                "defold": "Defold", "love": "LÖVE", "bevy": "Bevy", "pygame": "pygame", "roblox": "Roblox",
+                "ebitengine": "Ebitengine", "none": "not decided"}
 BLOCK_START = "# >>> CLAUDE GAME STATION"
 BLOCK_END = "# <<< CLAUDE GAME STATION"
 NOT_SET = "not set yet"

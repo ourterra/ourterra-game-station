@@ -1,7 +1,7 @@
 {
   "name": "cgs-defold",
   "displayName": "Game Station Defold",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Defold games in Lua: playable starter, conventions, a project checker and bundles for web, desktop and phones.",
   "author": { "name": "ourterra" },
   "license": "MIT",

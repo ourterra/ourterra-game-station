@@ -3,13 +3,18 @@
 This repository contains no copied third-party code, art or audio. The skills refer to tools that
 you download yourself; each keeps its own licence. Check the licence of the exact version you use.
 
-## Packages installed by the web and showcase templates
+## Packages installed by the templates
 
 | Package | Licence |
 |---|---|
 | three | MIT |
 | phaser | MIT |
+| pixi.js | MIT |
 | vite | MIT |
+| github.com/hajimehoshi/ebiten/v2 (Ebitengine starter) | Apache-2.0 |
+| golang.org/x/image, including the Go fonts the starter draws text with | BSD-3-Clause |
+
+Games built from the Ebitengine starter contain these; ship their licence notices with the game.
 
 ## Tools and add-ons the skills refer to
 
@@ -26,6 +31,11 @@ you download yourself; each keeps its own licence. Check the licence of the exac
 | Capacitor | MIT |
 | Unity official plugin (`Unity-Technologies/unity-agent-plugin`) | Unity Companion License |
 | Unreal Engine skills plugin for Claude Code (Epic Games) | MIT; the engine itself has its own EULA |
+| Official PixiJS skills (`pixijs/pixijs-skills`) | MIT |
+| Roblox Studio plugin (`Roblox/roblox-studio-agent-plugin`) | MIT; Roblox Studio has its own terms |
+| Rojo, Lune | MPL-2.0 |
+| Rokit, luau-lsp (its Roblox type definitions are downloaded by the user) | MIT |
+| Go | BSD-3-Clause |
 | pygame-ce | LGPL-2.1 |
 | pygbag | MIT |
 | PyInstaller | GPL-2.0-or-later with an exception for the programs it builds |

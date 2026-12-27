@@ -6,7 +6,7 @@ import sys
 
 BINARY = {".uasset", ".umap", ".blend", ".fbx", ".glb", ".png", ".jpg", ".jpeg", ".webp", ".tga",
           ".exr", ".hdr", ".psd", ".wav", ".ogg", ".mp3", ".flac", ".ttf", ".otf", ".unitypackage",
-          ".apk", ".aab", ".ipa", ".love"}
+          ".apk", ".aab", ".ipa", ".love", ".rbxl", ".rbxm", ".rbxlx", ".rbxmx", ".wasm"}
 SECRET_PATTERNS = ["*.keystore", "*.jks", "*.p12", "*.pfx", "*.p8", "*.mobileprovision", "*.pem",
                    "key.properties", "export_credentials.cfg", "*.pass", "*.pass.txt", ".env", ".env.*", "*.env"]
 SECRET_ALLOWED = ["*.example", "*.sample", "*.template"]

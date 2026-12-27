@@ -19,7 +19,7 @@ PLUGINS = os.path.join(ROOT, "plugins")
 # that installs every general plugin and up to three engine plugins.
 LISTING_BUDGET = 8000
 ENGINE_PLUGINS = tuple(f"cgs-{name}" for name in ("godot", "unity", "unreal", "web", "defold", "love", "bevy",
-                                                  "pygame"))
+                                                  "pygame", "roblox", "ebitengine"))
 DESCRIPTION_LIMIT = 120
 
 

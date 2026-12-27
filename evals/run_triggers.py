@@ -28,7 +28,8 @@ import threading
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 GENERAL = ["cgs-core", "cgs-team", "cgs-graphics", "cgs-systems", "cgs-assets"]
-ENGINES = ["cgs-godot", "cgs-web", "cgs-unity", "cgs-unreal", "cgs-pygame", "cgs-love", "cgs-defold", "cgs-bevy"]
+ENGINES = ["cgs-godot", "cgs-web", "cgs-unity", "cgs-unreal", "cgs-pygame", "cgs-love", "cgs-defold", "cgs-bevy",
+           "cgs-roblox", "cgs-ebitengine"]
 
 
 def profile(expect, engine, everything=False):
