@@ -6,8 +6,8 @@ except the gaps listed in EXPECTED_GAPS.
 
     python3 tests/engine_smoke.py godot pygame love defold bevy roblox ebitengine web
 
-Godot needs a 4.8 binary (GODOT_BIN) and is checked on its starter and the forest demo; pygame runs on this
-Python (3.11+ with pygame-ce); LÖVE needs love or LOVE_BIN (plus xvfb-run on Linux without a
+Godot needs a 4.8 binary (GODOT_BIN), numpy and Pillow, and is checked on its starter and on the forest and
+street demos with freshly generated assets; pygame runs on this Python (3.11+ with pygame-ce); LÖVE needs love or LOVE_BIN (plus xvfb-run on Linux without a
 screen) and luajit; Defold needs BOB_JAR and Java 25; Bevy needs the Rust version in its Cargo.toml;
 Roblox needs rojo, luau-lsp and lune on PATH (ROBLOX_DEFINITIONS may name the type file);
 Ebitengine needs Go and network access to fetch modules; Ebitengine and web need Node,
@@ -15,6 +15,7 @@ with Playwright found through PLAYWRIGHT_PATH for the browser playtests.
 """
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -37,7 +38,11 @@ ENGINES = {
 EXPECTED_GAPS = {"roblox": ("run: play it in Roblox Studio",)}
 WEB_STARTERS = ("phaser", "three", "pixi")
 # more projects for an engine's checker: (plugin, template, extra checker arguments)
-MORE_PROJECTS = {"godot": [("ogs-graphics", "godot-forest", [])]}
+MORE_PROJECTS = {"godot": [("ogs-graphics", "godot-forest", ["--run", "60"]),
+                           ("ogs-assets", "godot-street", ["--run", "60"])]}
+# the generators run at small sizes here
+SMALL = {"gen_textures.py": ["--size", "128"], "gen_meshes.py": ["--texture-size", "128"],
+         "gen_flipbooks.py": ["--frame", "64"], "gen_sky.py": ["--width", "256"]}
 
 
 def shell(command, cwd, timeout=900):
@@ -87,6 +92,18 @@ def copy_template(plugin, name, folder):
     return target
 
 
+def make_assets(target):
+    """Run the generator commands from a template's README, so they are tested as well."""
+    problems = []
+    with open(os.path.join(target, "README.md"), encoding="utf-8") as handle:
+        lines = [line for line in handle if line.startswith('python3 "$ASSETS/')]
+    for line in lines:
+        name, *arguments = shlex.split(line.replace("$ASSETS/", ""))[1:]
+        script = os.path.join(ROOT, "plugins", "ogs-assets", "scripts", name)
+        problems += shell([sys.executable, script, *arguments, *SMALL.get(name, [])], target)
+    return problems
+
+
 def run_checker(engine, plugin, target, args):
     """Run an engine's checker on a project and return its complaints."""
     command = [sys.executable, os.path.join(plugin, "scripts", "check_project.py"), "--target", target, "--json", *args]
@@ -116,8 +133,9 @@ def smoke(engine, folder):
             return problems
     problems = run_checker(engine, plugin, target, args)
     for owner, name, more_args in MORE_PROJECTS.get(engine, []):
-        problems += [f"{name}: {line}" for line in
-                     run_checker(engine, plugin, copy_template(owner, name, folder), more_args)]
+        project = copy_template(owner, name, folder)
+        found = make_assets(project) or run_checker(engine, plugin, project, more_args)
+        problems += [f"{name}: {line}" for line in found]
     if lua_tests:
         problems += shell(["luajit", lua_tests], target, timeout=600)
     if engine == "ebitengine" and not problems:

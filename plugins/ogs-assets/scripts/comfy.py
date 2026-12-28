@@ -441,7 +441,8 @@ def make_tileable(array):
 def pbr_maps(albedo, directx=False):
     """Estimate height, normal and ORM maps from a colour image (values 0..1)."""
     import numpy as np
-    from gen_textures import box_blur, normal_map, occlusion
+    from gen_textures import normal_map
+    from ogs_surface import box_blur, occlusion
 
     luminance = albedo[..., :3] @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
     width = luminance.shape[1]

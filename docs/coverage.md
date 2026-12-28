@@ -16,7 +16,7 @@ with a model; no side-by-side model evaluation has been run.
 | Safety hooks | yes (18 scripts) | none | yes (session, edit guard, data check) |
 | Engines | Godot, Unity, Unreal, web | 12: Godot, Unity, Unreal, Bevy, Phaser, three.js, PixiJS, Defold, LÖVE, pygame, Roblox, Ebitengine | the same 12; Phaser, three.js and PixiJS share one web module |
 | Genre guidance | 69 genre sheets, about 49 000 words, with art direction | 9 genre skills | 74 guides, about 35 000 words, with art direction |
-| Asset generation | none | guidance | procedural generators and local AI (ComfyUI) |
+| Asset generation | none | guidance | procedural generators (surfaces, effects, plants, props, skies, sounds) and local AI (ComfyUI) |
 | Rendering showcase | none | none | rainy forest in three.js and Godot |
 | Accessibility, localisation, privacy, licences | yes | no dedicated skills | dedicated skills |
 | Trigger evaluation | skill test workflow | with recorded results | query set and runner included, not yet run |

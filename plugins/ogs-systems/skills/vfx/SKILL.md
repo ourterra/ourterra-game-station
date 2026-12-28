@@ -24,7 +24,9 @@ Budget:
 - Overdraw is the cost, not the particle count: small quads, trimmed to the shape, short
   lifetimes, few large transparent layers.
 - Pool and reuse emitters; warm them up so the first shot does not stutter.
-- Flipbook textures give more detail than more particles.
+- Flipbook textures give more detail than more particles. `ogs-assets:textures` generates smoke,
+  fire, explosion, dust and sparks; [references/flipbooks.md](references/flipbooks.md) plays them in
+  Godot, three.js and other engines.
 - Scale by quality tier; the effect must still read with half the particles.
 
 Accessibility: no more than three flashes per second, and offer a "reduce flashing" and a
