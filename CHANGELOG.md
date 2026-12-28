@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- First measurements on a phone, in `docs/compatibility.md`.
+
 ## 0.6.0 (2026-12-28)
 
 ### Added

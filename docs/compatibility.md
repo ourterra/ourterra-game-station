@@ -28,8 +28,23 @@ The tables were checked on 27 and 28 December 2026 on Linux (x86-64, no GPU).
 The scripts and hooks are written for macOS, Windows (with Git for Windows) and Linux. CI runs the
 automated tests on Linux and Windows and the real-engine checks on Linux with every change. The tests
 on macOS and the engine checks on Windows and macOS are started by hand, because GitHub often has no
-free macOS machine; all of them have passed on GitHub's Windows and Apple Silicon macOS machines. A physical Mac or Windows PC, and the plugins inside Claude Code on these systems, have not
-been tested.
+free macOS machine; all of them have passed on GitHub's Windows and Apple Silicon macOS machines. A
+physical Mac or Windows PC, and the plugins inside Claude Code on these systems, have not been tested.
+
+## Measured on a phone
+
+Recorded on 28 December 2026 with the panel of the starters (`perf.js`), 20 seconds each, on one iPhone
+with three device pixels per CSS pixel, in the web view of the Claude app (WebKit). The browser does not
+tell the model.
+
+| Scene | Pixels drawn | Average | 99 % of frames within | Worst frame | Draw calls | Triangles |
+|---|---|---|---|---|---|---|
+| Godot starter, web export, medium quality (the default on phones) | 1146 x 1812, the 3D part at 85 % of that in each direction | 59.6 fps | 31 ms | 40 ms | up to 165 | up to 76 000 |
+| three.js forest, `low` tier, 512 px textures | 382 x 598 | 59.7 fps | 21 ms | 41 ms | up to 234 | up to 1.5 million |
+
+60 frames per second is the limit there, so the numbers do not show how much power is left. The forest
+draws one ninth of the pixels of the screen. Not measured: longer play on a warm phone, older phones,
+Android, and Safari itself.
 
 ## Game platforms
 
