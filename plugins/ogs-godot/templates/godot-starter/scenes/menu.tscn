@@ -1,0 +1,269 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="menu"]
+[ext_resource type="Theme" path="res://ui_theme.tres" id="theme"]
+
+[node name="Menu" type="CanvasLayer"]
+layer = 10
+visible = false
+script = ExtResource("menu")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Shade" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.04, 0.1, 0.35)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitlePage" type="PanelContainer" parent="Root/Center"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Column" type="VBoxContainer" parent="Root/Center/TitlePage"]
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Root/Center/TitlePage/Column"]
+theme_type_variation = &"TitleLabel"
+text = "Firefly Garden"
+horizontal_alignment = 1
+
+[node name="Best" type="Label" parent="Root/Center/TitlePage/Column"]
+unique_name_in_owner = true
+text = ""
+horizontal_alignment = 1
+
+[node name="Play" type="Button" parent="Root/Center/TitlePage/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+text = "Play"
+
+[node name="TitleSettings" type="Button" parent="Root/Center/TitlePage/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+text = "Settings"
+
+[node name="Quit" type="Button" parent="Root/Center/TitlePage/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+text = "Quit"
+
+[node name="Help" type="Label" parent="Root/Center/TitlePage/Column"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
+modulate = Color(1, 1, 1, 0.7)
+text = "Move: WASD or left stick   Jump: Space or A\nCamera: mouse or right stick   Pause: Esc or Start"
+horizontal_alignment = 1
+
+[node name="PausePage" type="PanelContainer" parent="Root/Center"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Column" type="VBoxContainer" parent="Root/Center/PausePage"]
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Root/Center/PausePage/Column"]
+theme_type_variation = &"TitleLabel"
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Root/Center/PausePage/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+text = "Resume"
+
+[node name="Restart" type="Button" parent="Root/Center/PausePage/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+text = "Start again"
+
+[node name="PauseSettings" type="Button" parent="Root/Center/PausePage/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+text = "Settings"
+
+[node name="PauseToTitle" type="Button" parent="Root/Center/PausePage/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+text = "Back to title"
+
+[node name="ResultsPage" type="PanelContainer" parent="Root/Center"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Column" type="VBoxContainer" parent="Root/Center/ResultsPage"]
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ResultsTitle" type="Label" parent="Root/Center/ResultsPage/Column"]
+unique_name_in_owner = true
+theme_type_variation = &"TitleLabel"
+text = "Dawn is here"
+horizontal_alignment = 1
+
+[node name="ResultsText" type="Label" parent="Root/Center/ResultsPage/Column"]
+unique_name_in_owner = true
+text = ""
+horizontal_alignment = 1
+
+[node name="Again" type="Button" parent="Root/Center/ResultsPage/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+text = "Play again"
+
+[node name="ResultsToTitle" type="Button" parent="Root/Center/ResultsPage/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+text = "Back to title"
+
+[node name="SettingsPage" type="PanelContainer" parent="Root/Center"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Center/SettingsPage"]
+unique_name_in_owner = true
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="SettingsColumn" type="VBoxContainer" parent="Root/Center/SettingsPage/Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Root/Center/SettingsPage/Scroll/SettingsColumn"]
+theme_type_variation = &"TitleLabel"
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="MusicRow" type="HBoxContainer" parent="Root/Center/SettingsPage/Scroll/SettingsColumn"]
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/MusicRow"]
+custom_minimum_size = Vector2(190, 0)
+size_flags_horizontal = 3
+text = "Music"
+
+[node name="Music" type="HSlider" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 44)
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+
+[node name="EffectsRow" type="HBoxContainer" parent="Root/Center/SettingsPage/Scroll/SettingsColumn"]
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/EffectsRow"]
+custom_minimum_size = Vector2(190, 0)
+size_flags_horizontal = 3
+text = "Effects"
+
+[node name="Effects" type="HSlider" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/EffectsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 44)
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+
+[node name="LookSpeedRow" type="HBoxContainer" parent="Root/Center/SettingsPage/Scroll/SettingsColumn"]
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/LookSpeedRow"]
+custom_minimum_size = Vector2(190, 0)
+size_flags_horizontal = 3
+text = "Camera speed"
+
+[node name="LookSpeed" type="HSlider" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/LookSpeedRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 44)
+size_flags_vertical = 4
+min_value = 0.2
+max_value = 3.0
+step = 0.05
+
+[node name="QualityRow" type="HBoxContainer" parent="Root/Center/SettingsPage/Scroll/SettingsColumn"]
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/QualityRow"]
+custom_minimum_size = Vector2(190, 0)
+size_flags_horizontal = 3
+text = "Graphics"
+
+[node name="Quality" type="OptionButton" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/QualityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 48)
+
+[node name="InvertYRow" type="HBoxContainer" parent="Root/Center/SettingsPage/Scroll/SettingsColumn"]
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/InvertYRow"]
+custom_minimum_size = Vector2(190, 0)
+size_flags_horizontal = 3
+text = "Invert camera up and down"
+
+[node name="InvertY" type="CheckButton" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/InvertYRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 44)
+
+[node name="ScreenShakeRow" type="HBoxContainer" parent="Root/Center/SettingsPage/Scroll/SettingsColumn"]
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/ScreenShakeRow"]
+custom_minimum_size = Vector2(190, 0)
+size_flags_horizontal = 3
+text = "Screen shake"
+
+[node name="ScreenShake" type="CheckButton" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/ScreenShakeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 44)
+
+[node name="FullscreenRow" type="HBoxContainer" parent="Root/Center/SettingsPage/Scroll/SettingsColumn"]
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/FullscreenRow"]
+custom_minimum_size = Vector2(190, 0)
+size_flags_horizontal = 3
+text = "Full screen"
+
+[node name="Fullscreen" type="CheckButton" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/FullscreenRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 44)
+
+[node name="MeasurementsRow" type="HBoxContainer" parent="Root/Center/SettingsPage/Scroll/SettingsColumn"]
+theme_override_constants/separation = 24
+
+[node name="Label" type="Label" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/MeasurementsRow"]
+custom_minimum_size = Vector2(190, 0)
+size_flags_horizontal = 3
+text = "Show measurements"
+
+[node name="Measurements" type="CheckButton" parent="Root/Center/SettingsPage/Scroll/SettingsColumn/MeasurementsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 44)
+
+[node name="Back" type="Button" parent="Root/Center/SettingsPage/Scroll/SettingsColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 56)
+text = "Back"

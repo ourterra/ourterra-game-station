@@ -6,6 +6,7 @@ import { LUTCubeLoader } from 'three/addons/loaders/LUTCubeLoader.js';
 import { SunLight } from 'three/addons/lights/SunLight.js';
 import { createAudio } from './audio.js';
 import { createFog, renderSunDepth } from './fog.js';
+import { installPerf } from './perf.js';
 import { createPipeline } from './pipeline.js';
 import { createSatchel } from './props.js';
 import { createRain } from './rain.js';
@@ -334,6 +335,7 @@ async function main() {
       window.__ready = true;
     }
   });
+  installPerf({ canvas, name: 'Rainy Forest' }); // F3, four taps in the top left corner, or ?perf in the address
 }
 
 main().catch((error) => {

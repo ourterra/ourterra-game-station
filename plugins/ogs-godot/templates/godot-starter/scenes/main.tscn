@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="main"]
+[ext_resource type="PackedScene" path="res://scenes/world.tscn" id="world"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/camera_rig.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="hud"]
+[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="touch"]
+[ext_resource type="PackedScene" path="res://scenes/menu.tscn" id="menu"]
+
+[sub_resource type="SphereShape3D" id="arm_shape"]
+radius = 0.25
+
+[node name="Main" type="Node"]
+script = ExtResource("main")
+
+[node name="World" parent="." instance=ExtResource("world")]
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="CameraRig" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("camera")
+target = NodePath("../Player")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig"]
+collision_mask = 1
+shape = SubResource("arm_shape")
+spring_length = 6.5
+margin = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/SpringArm3D"]
+current = true
+fov = 62.0
+near = 0.1
+far = 1600.0
+
+[node name="Fireflies" type="Node3D" parent="."]
+
+[node name="Slimes" type="Node3D" parent="."]
+
+[node name="Hud" parent="." instance=ExtResource("hud")]
+
+[node name="TouchControls" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("touch")
+
+[node name="Stick" type="VirtualJoystick" parent="TouchControls"]
+action_left = &"move_left"
+action_right = &"move_right"
+action_up = &"move_forward"
+action_down = &"move_back"
+joystick_mode = 1
+joystick_size = 170.0
+tip_size = 80.0
+deadzone_ratio = 0.12
+
+[node name="Jump" type="TouchScreenButton" parent="TouchControls"]
+action = "jump"
+
+[node name="Pause" type="TouchScreenButton" parent="TouchControls"]
+action = "pause"
+
+[node name="Menu" parent="." instance=ExtResource("menu")]

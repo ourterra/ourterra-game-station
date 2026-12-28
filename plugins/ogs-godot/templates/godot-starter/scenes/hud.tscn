@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="hud"]
+[ext_resource type="Theme" path="res://ui_theme.tres" id="theme"]
+
+[node name="Hud" type="CanvasLayer"]
+visible = false
+script = ExtResource("hud")
+
+[node name="Hurt" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9, 0.15, 0.1, 0)
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 18
+
+[node name="Row" type="HBoxContainer" parent="Margin"]
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="Left" type="HBoxContainer" parent="Margin/Row"]
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Score" type="Label" parent="Margin/Row/Left"]
+unique_name_in_owner = true
+theme_type_variation = &"HudLabel"
+text = "0"
+
+[node name="Combo" type="Label" parent="Margin/Row/Left"]
+unique_name_in_owner = true
+theme_type_variation = &"PopLabel"
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="Margin/Row"]
+unique_name_in_owner = true
+theme_type_variation = &"HudLabel"
+text = "1:00"
+
+[node name="Right" type="HBoxContainer" parent="Margin/Row"]
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 2
+
+[node name="Hearts" type="Control" parent="Margin/Row/Right"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 44)
+mouse_filter = 2

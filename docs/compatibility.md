@@ -1,6 +1,6 @@
 # Compatibility
 
-The tables were checked on 27 December 2026 on Linux (x86-64, no GPU).
+The tables were checked on 27 and 28 December 2026 on Linux (x86-64, no GPU).
 
 ## Tools
 
@@ -8,7 +8,7 @@ The tables were checked on 27 December 2026 on Linux (x86-64, no GPU).
 |---|---|---|
 | Claude Code | 2.1.358 | all 15 plugins validate and load; the session hook runs |
 | Python | 3.9, 3.11, 3.13 | tests on 3.9 and 3.13; generators on 3.9; pygame needs 3.11+ |
-| Godot | 4.8 stable | code compiled; forest rendered with Forward+ and Compatibility (software); web export run in Chrome with reduced vegetation |
+| Godot | 4.8 stable | code compiled; starter loaded, run, tested by simulated play, and its web export played in Chrome at phone size with touch; forest rendered with Forward+ and Compatibility (software), web export run in Chrome with reduced vegetation |
 | three.js / Vite | 0.188.0 / 8.4 | web templates built and run in headless Chrome |
 | Phaser | 4.3.0 | starter built and run in headless Chrome |
 | PixiJS | 8.24.0 | starter rule tests; built and played in headless Chrome at desktop and phone size |

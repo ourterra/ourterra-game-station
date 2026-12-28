@@ -28,6 +28,9 @@ Drag to look, `WASD` or arrows to walk, `C` auto-walk, `Q` next quality tier, `M
 Keys `1`–`5` switch fog, rain, colour grading, shadows and bloom off and on. Touch
 screens get buttons.
 
+`F3`, or four quick taps in the top left corner, opens a panel that measures frame times on this
+device and copies or saves a report. Measure an exported release build.
+
 Arguments after `--`: `--quality=low|medium|high`, `--off=fog,rain`, `--z=-10`,
 `--yaw=0.5`, `--pitch=-0.3`, `--screenshot=/path/shot.png --frames=12` (renders and
 quits, for tests; give the reflection probe at least 8 frames).

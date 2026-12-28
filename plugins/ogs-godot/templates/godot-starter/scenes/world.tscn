@@ -1,0 +1,271 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="world"]
+[ext_resource type="Shader" path="res://shaders/ground.gdshader" id="ground"]
+[ext_resource type="Shader" path="res://shaders/sea.gdshader" id="sea"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.13, 0.2, 0.44, 1)
+sky_horizon_color = Color(0.98, 0.62, 0.42, 1)
+sky_curve = 0.16
+sky_energy_multiplier = 1.3
+ground_bottom_color = Color(0.3, 0.3, 0.4, 1)
+ground_horizon_color = Color(0.98, 0.62, 0.42, 1)
+sun_angle_max = 14.0
+sun_curve = 0.08
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.56, 0.6, 0.86, 1)
+ambient_light_sky_contribution = 0.35
+ambient_light_energy = 0.85
+tonemap_mode = 2
+tonemap_exposure = 1.1
+tonemap_white = 4.0
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.92, 0.6, 0.48, 1)
+fog_density = 0.0035
+fog_sky_affect = 0.0
+
+[sub_resource type="ShaderMaterial" id="ground_material"]
+shader = ExtResource("ground")
+
+[sub_resource type="ShaderMaterial" id="sea_material"]
+shader = ExtResource("sea")
+
+[sub_resource type="StandardMaterial3D" id="cliff_material"]
+albedo_color = Color(0.43, 0.36, 0.35, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="stone_material"]
+albedo_color = Color(0.56, 0.53, 0.55, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="moss_material"]
+albedo_color = Color(0.33, 0.44, 0.24, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderShape3D" id="ground_shape"]
+height = 1.0
+radius = 20.0
+
+[sub_resource type="CylinderMesh" id="ground_mesh"]
+material = SubResource("ground_material")
+top_radius = 20.0
+bottom_radius = 19.6
+height = 1.0
+radial_segments = 72
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cliff_mesh"]
+material = SubResource("cliff_material")
+top_radius = 19.5
+bottom_radius = 15.0
+height = 5.0
+radial_segments = 26
+rings = 2
+
+[sub_resource type="PlaneMesh" id="sea_mesh"]
+material = SubResource("sea_material")
+size = Vector2(3000, 3000)
+
+[sub_resource type="BoxShape3D" id="stonea_shape"]
+size = Vector3(3.2, 1, 3.2)
+
+[sub_resource type="BoxMesh" id="stonea_mesh"]
+material = SubResource("stone_material")
+size = Vector3(3.2, 1, 3.2)
+
+[sub_resource type="BoxMesh" id="stonea_moss"]
+material = SubResource("moss_material")
+size = Vector3(3.28, 0.1, 3.28)
+
+[sub_resource type="BoxShape3D" id="stoneb_shape"]
+size = Vector3(2.7, 2.3, 2.7)
+
+[sub_resource type="BoxMesh" id="stoneb_mesh"]
+material = SubResource("stone_material")
+size = Vector3(2.7, 2.3, 2.7)
+
+[sub_resource type="BoxMesh" id="stoneb_moss"]
+material = SubResource("moss_material")
+size = Vector3(2.78, 0.1, 2.78)
+
+[sub_resource type="BoxShape3D" id="stonec_shape"]
+size = Vector3(2.5, 3.6, 2.5)
+
+[sub_resource type="BoxMesh" id="stonec_mesh"]
+material = SubResource("stone_material")
+size = Vector3(2.5, 3.6, 2.5)
+
+[sub_resource type="BoxMesh" id="stonec_moss"]
+material = SubResource("moss_material")
+size = Vector3(2.58, 0.1, 2.58)
+
+[sub_resource type="BoxShape3D" id="stoned_shape"]
+size = Vector3(3.4, 1.2, 2.7)
+
+[sub_resource type="BoxMesh" id="stoned_mesh"]
+material = SubResource("stone_material")
+size = Vector3(3.4, 1.2, 2.7)
+
+[sub_resource type="BoxMesh" id="stoned_moss"]
+material = SubResource("moss_material")
+size = Vector3(3.48, 0.1, 2.78)
+
+[sub_resource type="BoxShape3D" id="stonee_shape"]
+size = Vector3(2.5, 2.5, 2.5)
+
+[sub_resource type="BoxMesh" id="stonee_mesh"]
+material = SubResource("stone_material")
+size = Vector3(2.5, 2.5, 2.5)
+
+[sub_resource type="BoxMesh" id="stonee_moss"]
+material = SubResource("moss_material")
+size = Vector3(2.58, 0.1, 2.58)
+
+[sub_resource type="BoxShape3D" id="stonef_shape"]
+size = Vector3(2.4, 0.9, 2.4)
+
+[sub_resource type="BoxMesh" id="stonef_mesh"]
+material = SubResource("stone_material")
+size = Vector3(2.4, 0.9, 2.4)
+
+[sub_resource type="BoxMesh" id="stonef_moss"]
+material = SubResource("moss_material")
+size = Vector3(2.48, 0.1, 2.48)
+
+[node name="World" type="Node3D"]
+script = ExtResource("world")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.56, 2.35, 0)
+light_color = Color(1.0, 0.82, 0.64, 1)
+light_energy = 1.5
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 2.6
+shadow_blur = 1.4
+directional_shadow_mode = 1
+directional_shadow_max_distance = 46.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+
+[node name="Cliff" type="MeshInstance3D" parent="."]
+position = Vector3(0, -3.4, 0)
+mesh = SubResource("cliff_mesh")
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+position = Vector3(0, -3.1, 0)
+cast_shadow = 0
+mesh = SubResource("sea_mesh")
+
+[node name="Plants" type="StaticBody3D" parent="."]
+
+[node name="StoneA" type="StaticBody3D" parent="."]
+position = Vector3(6, 0.5, -5)
+rotation = Vector3(0, 0.15, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="StoneA"]
+shape = SubResource("stonea_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="StoneA"]
+mesh = SubResource("stonea_mesh")
+
+[node name="Moss" type="MeshInstance3D" parent="StoneA"]
+cast_shadow = 0
+position = Vector3(0, 0.455, 0)
+mesh = SubResource("stonea_moss")
+
+[node name="StoneB" type="StaticBody3D" parent="."]
+position = Vector3(9.3, 1.15, -8.2)
+rotation = Vector3(0, -0.3, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="StoneB"]
+shape = SubResource("stoneb_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="StoneB"]
+mesh = SubResource("stoneb_mesh")
+
+[node name="Moss" type="MeshInstance3D" parent="StoneB"]
+cast_shadow = 0
+position = Vector3(0, 1.105, 0)
+mesh = SubResource("stoneb_moss")
+
+[node name="StoneC" type="StaticBody3D" parent="."]
+position = Vector3(5.6, 1.8, -10.9)
+rotation = Vector3(0, 0.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="StoneC"]
+shape = SubResource("stonec_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="StoneC"]
+mesh = SubResource("stonec_mesh")
+
+[node name="Moss" type="MeshInstance3D" parent="StoneC"]
+cast_shadow = 0
+position = Vector3(0, 1.755, 0)
+mesh = SubResource("stonec_moss")
+
+[node name="StoneD" type="StaticBody3D" parent="."]
+position = Vector3(-7, 0.6, 4.5)
+rotation = Vector3(0, 0.35, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="StoneD"]
+shape = SubResource("stoned_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="StoneD"]
+mesh = SubResource("stoned_mesh")
+
+[node name="Moss" type="MeshInstance3D" parent="StoneD"]
+cast_shadow = 0
+position = Vector3(0, 0.555, 0)
+mesh = SubResource("stoned_moss")
+
+[node name="StoneE" type="StaticBody3D" parent="."]
+position = Vector3(-10.2, 1.25, 1.6)
+rotation = Vector3(0, -0.2, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="StoneE"]
+shape = SubResource("stonee_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="StoneE"]
+mesh = SubResource("stonee_mesh")
+
+[node name="Moss" type="MeshInstance3D" parent="StoneE"]
+cast_shadow = 0
+position = Vector3(0, 1.205, 0)
+mesh = SubResource("stonee_moss")
+
+[node name="StoneF" type="StaticBody3D" parent="."]
+position = Vector3(-3.4, 0.45, -9)
+rotation = Vector3(0, 0.8, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="StoneF"]
+shape = SubResource("stonef_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="StoneF"]
+mesh = SubResource("stonef_mesh")
+
+[node name="Moss" type="MeshInstance3D" parent="StoneF"]
+cast_shadow = 0
+position = Vector3(0, 0.405, 0)
+mesh = SubResource("stonef_moss")

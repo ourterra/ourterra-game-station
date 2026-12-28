@@ -11,7 +11,7 @@ marketplace.json
  ├─ ogs-unity     │ engine setup, conventions, tests, export/build, one specialist each
  ├─ ogs-unreal    │
  ├─ ogs-roblox    ├ Unity, Unreal and Roblox work next to the official vendor plugins
- ├─ ogs-defold    │ Roblox, Defold, LÖVE, Bevy, pygame and Ebitengine come with a starter and a checker
+ ├─ ogs-defold    │ Godot, web, Roblox, Defold, LÖVE, Bevy, pygame and Ebitengine come with a starter and a checker
  ├─ ogs-love      │
  ├─ ogs-bevy      │
  ├─ ogs-pygame    │

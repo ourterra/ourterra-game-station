@@ -6,7 +6,7 @@ except the gaps listed in EXPECTED_GAPS.
 
     python3 tests/engine_smoke.py godot pygame love defold bevy roblox ebitengine web
 
-Godot needs a 4.5+ binary (GODOT_BIN) and is checked on the forest demo; pygame runs on this
+Godot needs a 4.8 binary (GODOT_BIN) and is checked on its starter and the forest demo; pygame runs on this
 Python (3.11+ with pygame-ce); LÖVE needs love or LOVE_BIN (plus xvfb-run on Linux without a
 screen) and luajit; Defold needs BOB_JAR and Java 25; Bevy needs the Rust version in its Cargo.toml;
 Roblox needs rojo, luau-lsp and lune on PATH (ROBLOX_DEFINITIONS may name the type file);
@@ -25,7 +25,7 @@ PLAYTEST = os.path.join(ROOT, "plugins", "ogs-web", "scripts", "playtest.mjs")
 DEFINITIONS = os.environ.get("ROBLOX_DEFINITIONS")
 # engine: (extra checker arguments, Lua unit tests of the starter)
 ENGINES = {
-    "godot": ([], None),
+    "godot": (["--run", "240", "--test"], None),
     "pygame": (["--python", sys.executable], None),
     "love": ([], "tests/test_rules.lua"),
     "defold": ([], "tests/test_rules.lua"),
@@ -36,8 +36,8 @@ ENGINES = {
 # Parts that need software a test machine cannot run.
 EXPECTED_GAPS = {"roblox": ("run: play it in Roblox Studio",)}
 WEB_STARTERS = ("phaser", "three", "pixi")
-# engines whose project to check is not templates/<engine>-starter of their own plugin
-PROJECTS = {"godot": ("ogs-graphics", "godot-forest")}
+# more projects for an engine's checker: (plugin, template, extra checker arguments)
+MORE_PROJECTS = {"godot": [("ogs-graphics", "godot-forest", [])]}
 
 
 def shell(command, cwd, timeout=900):
@@ -57,8 +57,8 @@ def shell(command, cwd, timeout=900):
     return []
 
 
-def playtest(folder, dist):
-    return shell(["node", PLAYTEST, "--dir", dist, "--keys", "ArrowRight:900", "--expect-change",
+def playtest(folder, dist, *more):
+    return shell(["node", PLAYTEST, "--dir", dist, "--keys", "ArrowRight:900", "--expect-change", *more,
                   "--out", os.path.join(folder, "playtest")], folder)
 
 
@@ -75,25 +75,20 @@ def web(folder):
         found = []
         for step in steps:
             found = found or shell(step, target)
-        found = found or playtest(target, "dist")
+        found = found or playtest(target, "dist", "--measure", "1")
         problems += [f"{name}: {problem}" for problem in found]
     return problems
 
 
-def smoke(engine, folder):
-    """Return the list of problems for one engine."""
-    if engine == "web":
-        return web(folder)
-    args, lua_tests = ENGINES[engine]
-    plugin = os.path.join(ROOT, "plugins", f"ogs-{engine}")
-    target = os.path.join(folder, engine)
-    owner, name = PROJECTS.get(engine, (f"ogs-{engine}", f"{engine}-starter"))
-    shutil.copytree(os.path.join(ROOT, "plugins", owner, "templates", name), target,
+def copy_template(plugin, name, folder):
+    target = os.path.join(folder, name)
+    shutil.copytree(os.path.join(ROOT, "plugins", plugin, "templates", name), target,
                     ignore=shutil.ignore_patterns("__pycache__", "target", ".godot"))
-    if engine == "ebitengine":
-        problems = shell(["go", "mod", "tidy"], target, timeout=1800)
-        if problems:
-            return problems
+    return target
+
+
+def run_checker(engine, plugin, target, args):
+    """Run an engine's checker on a project and return its complaints."""
     command = [sys.executable, os.path.join(plugin, "scripts", "check_project.py"), "--target", target, "--json", *args]
     result = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=4 * 3600)
     try:
@@ -105,7 +100,24 @@ def smoke(engine, folder):
     gaps = EXPECTED_GAPS.get(engine, ())
     problems = [f"ERROR {line}" for line in report["errors"]]
     problems += [f"WARNING {line}" for line in report["warnings"]]
-    problems += [f"NOT CHECKED {line}" for line in report["not_checked"] if not line.startswith(gaps)]
+    return problems + [f"NOT CHECKED {line}" for line in report["not_checked"] if not line.startswith(gaps)]
+
+
+def smoke(engine, folder):
+    """Return the list of problems for one engine."""
+    if engine == "web":
+        return web(folder)
+    args, lua_tests = ENGINES[engine]
+    plugin = os.path.join(ROOT, "plugins", f"ogs-{engine}")
+    target = copy_template(f"ogs-{engine}", f"{engine}-starter", folder)
+    if engine == "ebitengine":
+        problems = shell(["go", "mod", "tidy"], target, timeout=1800)
+        if problems:
+            return problems
+    problems = run_checker(engine, plugin, target, args)
+    for owner, name, more_args in MORE_PROJECTS.get(engine, []):
+        problems += [f"{name}: {line}" for line in
+                     run_checker(engine, plugin, copy_template(owner, name, folder), more_args)]
     if lua_tests:
         problems += shell(["luajit", lua_tests], target, timeout=600)
     if engine == "ebitengine" and not problems:

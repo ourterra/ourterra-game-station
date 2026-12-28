@@ -72,6 +72,27 @@ class GodotCheckerTest(unittest.TestCase):
               '[preset.0]\n\nname="Android"\nplatform="Android"\nkeystore/release_password="hunter2"\n')
         self.assertIn("password", self.messages("errors"))
 
+    def test_example_in_a_comment_is_not_a_reference(self):
+        write(self.root, "sound.gd", 'extends Node\n## Use preload("res://jump.wav") for your own.\n')
+        self.assertEqual(self.report()["errors"], [])
+        write(self.root, "sound.gd", 'extends Node\nvar jump = preload("res://jump.wav")\n')
+        self.assertIn("jump.wav", self.messages("errors"))
+
+    def test_runtime_errors_name_the_file(self):
+        output = ("SCRIPT ERROR: Invalid access to property 'x' on a base object of type 'Nil'.\n"
+                  "          at: _process (res://player.gd:12)\n"
+                  "WARNING: 3 ObjectDB instances were leaked at exit\n"
+                  "ERROR: 2 resources still in use at exit\n"
+                  "ERROR: Condition \"p_x\" is true.\n   at: set_x (scene/main/node.cpp:10)\n")
+        self.assertEqual(checker.runtime_errors(output), [
+            "player.gd:12: Invalid access to property 'x' on a base object of type 'Nil'.",
+            'Condition "p_x" is true.'])
+
+    def test_project_without_tests_is_reported(self):
+        errors, reason, _ = checker.run_tests(self.root, "godot", 5)
+        self.assertEqual(errors, [])
+        self.assertIn("no tests/run_tests.gd", reason)
+
     def test_missing_file_is_an_error(self):
         os.remove(os.path.join(self.root, "sky.hdr"))
         self.assertIn("sky.hdr", self.messages("errors"))

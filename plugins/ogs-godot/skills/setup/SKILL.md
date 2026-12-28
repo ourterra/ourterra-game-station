@@ -1,10 +1,18 @@
 ---
 name: setup
-description: Set up a Godot 4 project with renderer, physics, folders, input actions and export targets.
+description: Start a Godot 4 game from a playable starter, or set up a project (renderer, physics, input, export).
 argument-hint: "[project name]"
 ---
 
 # Godot project setup
+
+**Fastest start:** copy the playable starter into an empty folder (existing files are kept), then change it step by step. It is a small 3D game with menus, settings, saves, sound buses, touch and gamepad input, a measuring panel and tests, for Godot 4.8:
+
+```bash
+cp -Rn "${CLAUDE_PLUGIN_ROOT}/templates/godot-starter/." .
+```
+
+Then run `/ogs-core:init --engine godot` and `ogs-godot:test` once to see the baseline pass. For a 2D game, another Godot version or an own structure, set the project up by hand:
 
 1. Find the Godot version the person uses (`godot --version`, `ogs-core:doctor`, or ask). Target that version.
 2. Agree on the target platforms. They decide the renderer:
