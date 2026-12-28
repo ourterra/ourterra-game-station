@@ -67,7 +67,8 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then system=windows-x86_64; else system=macos-aarch64; fi
           cd "$RUNNER_TEMP"
           curl --fail --location --retry 3 -o rokit.zip "https://github.com/rojo-rbx/rokit/releases/download/v1.2.0/rokit-1.2.0-$system.zip"
-          unzip -o rokit.zip -d rokit
+          python -m zipfile -e rokit.zip rokit # Git Bash on Windows has no unzip
+          chmod +x rokit/rokit*
           ./rokit/rokit self-install < /dev/null
           # Only because all runners share GitHub's download limit for visitors.
           ~/.rokit/bin/rokit authenticate github --token "$GITHUB_TOKEN"

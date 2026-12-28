@@ -9,7 +9,7 @@ argument-hint: "[project name]"
 1. What the person needs:
    - **Roblox Studio** (free, Windows or macOS only). On Linux you can write and check code, but not run the game.
    - **The official Roblox Studio plugin** for live building and playtesting: run `/plugin`, search for "Roblox Studio", install. In Studio turn on **Assistant > … > Manage MCP Servers > Enable Studio as MCP server**. Ask before installing; it lets the assistant change the open place.
-   - **Rokit**, which installs the pinned tools: download the release for their system from https://github.com/rojo-rbx/rokit/releases, then run `./rokit self-install` (Windows: `.\rokit.exe self-install`). A Claude session that is already open does not find new programs: restart it, or call them from `~/.rokit/bin`.
+   - **Rokit**, which installs the pinned tools: download the release for their system from https://github.com/rojo-rbx/rokit/releases, unpack it (Git Bash on Windows has no `unzip`: use `Expand-Archive` in PowerShell), then run `./rokit self-install` (Windows: `.\rokit.exe self-install`). A Claude session that is already open does not find new programs: restart it, or call them from `~/.rokit/bin`.
 2. Copy the starter into an empty project folder (existing files are kept):
 
 ```bash
