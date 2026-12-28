@@ -111,6 +111,13 @@ func _test_play() -> void:
 	await _seconds(0.5)
 	_expect(game.state == game.State.TITLE and game.menu.visible, "the game starts with the title")
 	_expect(game.fireflies.get_child_count() == game.firefly_count, "fireflies are placed")
+	var wide: Vector2i = root.size
+	for size: Vector2i in [Vector2i(400, 800), Vector2i(1280, 720)]:
+		root.size = size
+		await process_frame
+		var seen: Vector2 = root.get_visible_rect().size
+		_expect(absf(minf(seen.x, seen.y) - 720.0) < 2.0, "the interface fits a window of %d x %d" % [size.x, size.y])
+	root.size = wide
 	game.menu.get_node("%Play").pressed.emit()
 	await _seconds(0.3)
 	_expect(game.state == game.State.PLAYING and not game.menu.visible, "Play starts a round")

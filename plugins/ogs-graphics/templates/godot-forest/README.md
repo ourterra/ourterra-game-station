@@ -12,7 +12,7 @@ Ourterra Game Station repository; Python 3.9+ with `numpy` and `Pillow`).
 
 ```bash
 python3 "$ASSETS/gen_textures.py" mud moss leather --size 1024 --out assets/textures
-python3 "$ASSETS/gen_meshes.py" all --out assets/models --textures assets/textures
+python3 "$ASSETS/gen_meshes.py" nature --out assets/models --textures assets/textures
 python3 "$ASSETS/gen_sky.py" --preset storm --out assets/sky
 python3 "$ASSETS/gen_lut.py" storm --out assets/lut
 python3 "$ASSETS/gen_audio.py" rain wind thunder step_mud --out assets/audio

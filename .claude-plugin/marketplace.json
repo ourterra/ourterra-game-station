@@ -4,8 +4,8 @@
     "name": "ourterra"
   },
   "metadata": {
-    "description": "112 skills, 33 agents and 21 tools: a modular game studio for Claude Code. Godot, Unity, Unreal Engine, the web, Defold, Roblox, LÖVE, Bevy, pygame and Ebitengine.",
-    "version": "0.5.0"
+    "description": "112 skills, 33 agents and 22 tools: a modular game studio for Claude Code. Godot, Unity, Unreal Engine, the web, Defold, Roblox, LÖVE, Bevy, pygame and Ebitengine.",
+    "version": "0.6.0"
   },
   "plugins": [
     {
@@ -95,7 +95,7 @@
     {
       "name": "ogs-assets",
       "source": "./plugins/ogs-assets",
-      "description": "Generate your own textures, skies, LUTs, sounds and meshes, and keep a license ledger.",
+      "description": "Generate your own surfaces, effects, models, skies, LUTs and sounds, and keep a license ledger.",
       "category": "development"
     }
   ]

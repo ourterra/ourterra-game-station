@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Generate tileable PBR texture sets and alpha foliage cards.
 
-Surfaces (bark, mud, leather, rock, moss): <name>_albedo.png (sRGB),
+Nature: bark, mud, leather, rock, moss. Buildings: brick, stone, plaster, slate, cobble,
+planks (painted boards), wood (bare), metal (painted, rusty), iron. Each writes <name>_albedo.png (sRGB),
 <name>_normal.png (OpenGL, +Y up: Godot, Unity, three.js, glTF), <name>_orm.png
-(R=AO, G=roughness, B=metallic), <name>_height.png and, for mud,
-<name>_wetness.png. Cards (needles, fern, grass): <name>_albedo.png with alpha,
-drawn bottom (attachment) to top (tip). Needs numpy and Pillow.
+(R=AO, G=roughness, B=metallic), <name>_height.png and, for mud, <name>_wetness.png.
+A building surface covers 2 m x 2 m: a wall 6 m long repeats it three times.
+Cards (needles, fern, grass): <name>_albedo.png with alpha, drawn bottom (attachment)
+to top (tip). Needs numpy and Pillow.
 """
 import argparse
 import os
+import re
 import sys
 
 import numpy as np
@@ -17,34 +20,9 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import ogs_noise as noise  # noqa: E402
+from built_surfaces import BUILT, PAINTED  # noqa: E402
 from ledger import record  # noqa: E402
-
-
-def color(rgb):
-    return np.array(rgb, dtype=np.float32) / 255.0
-
-
-def mix(a, b, t):
-    t = np.clip(t, 0, 1)
-    if np.ndim(a) and np.shape(a)[-1] == 3 and np.ndim(t) == 2:
-        t = t[..., None]
-    return a * (1 - t) + b * t
-
-
-def box_blur(image, radius):
-    """Wrap-around box blur, so tiling is preserved."""
-    total = np.zeros_like(image)
-    for shift in range(-radius, radius + 1):
-        total += np.roll(image, shift, axis=0)
-    result = np.zeros_like(image)
-    for shift in range(-radius, radius + 1):
-        result += np.roll(total, shift, axis=1)
-    return result / (2 * radius + 1) ** 2
-
-
-def occlusion(height, size, strength):
-    blurred = box_blur(height, max(2, size // 96))
-    return np.clip(1.0 - np.clip(blurred - height, 0, None) * strength, 0.0, 1.0)
+from ogs_surface import color, mix, occlusion  # noqa: E402
 
 
 def bark(size, seed):
@@ -295,8 +273,9 @@ def grass(size, seed):
     return finish_card(canvas, alpha)
 
 
-MATERIALS = {"bark": bark, "mud": mud, "leather": leather, "rock": rock, "moss": moss}
+MATERIALS = {"bark": bark, "mud": mud, "leather": leather, "rock": rock, "moss": moss, **BUILT}
 CARDS = {"needles": needles, "fern": fern, "grass": grass}
+GROUPS = {"nature": ["bark", "mud", "leather", "rock", "moss", *CARDS], "buildings": list(BUILT)}
 
 
 def normal_map(height, depth, directx=False):
@@ -318,7 +297,7 @@ def save(path, data):
     return path
 
 
-def generate(name, size, seed, out, directx=False, unity=False):
+def generate(name, size, seed, out, directx=False, unity=False, paint=None):
     os.makedirs(out, exist_ok=True)
 
     def target(kind):
@@ -327,9 +306,9 @@ def generate(name, size, seed, out, directx=False, unity=False):
     if name in CARDS:
         card = CARDS[name](size, seed)
         return [save(target("albedo"), np.dstack([card["albedo"], card["alpha"]]))]
-    maps = MATERIALS[name](size, seed)
+    maps = MATERIALS[name](size, seed, paint) if name in PAINTED else MATERIALS[name](size, seed)
 
-    metallic = np.zeros_like(maps["height"])
+    metallic = maps.get("metallic", np.zeros_like(maps["height"]))
     files = [
         save(target("albedo"), maps["albedo"]),
         save(target("normal"), normal_map(maps["height"], maps["depth"], directx)),
@@ -346,21 +325,31 @@ def generate(name, size, seed, out, directx=False, unity=False):
     return files
 
 
+def hex_color(text):
+    if not re.fullmatch(r"#?[0-9a-fA-F]{6}", text):
+        raise argparse.ArgumentTypeError(f"{text!r} is not a color like #40706f")
+    return tuple(bytes.fromhex(text.lstrip("#")))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("materials", nargs="+", choices=sorted(MATERIALS) + sorted(CARDS) + ["all"])
+    parser.add_argument("materials", nargs="+", choices=[*sorted(MATERIALS), *sorted(CARDS), *GROUPS, "all"])
     parser.add_argument("--out", default="assets/textures")
     parser.add_argument("--size", type=int, default=1024)
     parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--color", type=hex_color, help=f"main color of {', '.join(PAINTED)}, for example #a8503c")
     parser.add_argument("--directx", action="store_true", help="flip the normal green channel (Unreal)")
     parser.add_argument("--unity", action="store_true", help="also write metallic-smoothness and AO maps")
     args = parser.parse_args(argv)
     if not 64 <= args.size <= 4096 or args.size & (args.size - 1):
         parser.error("--size must be a power of two between 64 and 4096")
-    names = sorted(MATERIALS) + sorted(CARDS) if "all" in args.materials else args.materials
+    names = [name for wish in args.materials for name in GROUPS.get(wish, [wish])]
+    names = sorted(MATERIALS) + sorted(CARDS) if "all" in names else names
+    if args.color and not set(names) & set(PAINTED):
+        parser.error(f"--color works for {', '.join(PAINTED)}")
     written = []
     for name in names:
-        files = generate(name, args.size, args.seed, args.out, args.directx, args.unity)
+        files = generate(name, args.size, args.seed, args.out, args.directx, args.unity, args.color)
         record(files, "generated: ogs-assets gen_textures.py", f"material={name} seed={args.seed}")
         written += files
         print(f"{name}: " + ", ".join(os.path.basename(f) for f in files))

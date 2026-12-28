@@ -44,10 +44,9 @@ func _ready() -> void:
 	%Quit.visible = not (OS.has_feature("web") or OS.has_feature("mobile"))
 	%Fullscreen.get_parent().visible = not Settings.is_phone()
 	if Settings.is_phone():
-		get_window().content_scale_factor = PHONE_SCALE
 		%Help.text = "Left thumb: move. Right thumb: look around."
-	get_viewport().size_changed.connect(_fit_settings)
-	_fit_settings()
+	get_viewport().size_changed.connect(_fit_interface)
+	_fit_interface()
 	for button: BaseButton in find_children("*", "BaseButton"):
 		button.pressed.connect(Sound.play.bind("click"))
 	for key: String in _sliders:
@@ -87,6 +86,19 @@ func show_results(rules: RoundRules, best_score: int, is_best: bool) -> void:
 	%ResultsTitle.text = "Dawn is here" if rules.hearts > 0 else "Out of hearts"
 	%ResultsText.text = "%d points, %d fireflies\n%s" % [rules.score, rules.collected,
 			"New best score!" if is_best else "Best score: %d" % best_score]
+
+
+## The shorter side of the screen sets the size of the interface. The engine alone would fit the whole
+## 1280 x 720 design into the width of an upright phone, and nobody could read it.
+func _fit_interface() -> void:
+	var window: Window = get_window()
+	var size: Vector2 = window.size.max(Vector2i.ONE)
+	var design: Vector2 = window.content_scale_size
+	var fitted: float = minf(size.x / design.x, size.y / design.y)
+	var factor: float = minf(size.x, size.y) / design.y / fitted * (PHONE_SCALE if Settings.is_phone() else 1.0)
+	if not is_equal_approx(factor, window.content_scale_factor):
+		window.content_scale_factor = factor
+	_fit_settings()
 
 
 ## The settings scroll when the screen is too low for all of them.

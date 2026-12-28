@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate low-poly vegetation and rocks as GLB, built for instancing.
+"""Generate low-poly plants, rocks and props as GLB, built for instancing.
 
-Kinds: spruce, pine, rock, fern, grass. Each writes <kind>_<n>.glb (and
-<kind>_<n>_lod1.glb for trees and rocks). Units are metres, Y is up, the pivot
+Nature: spruce, pine, rock, fern, grass. Props: barrel, crate, pipe (straight and
+elbow), lamp, fence (a 2 m piece), bench. Each writes <kind>_<n>.glb (and
+<kind>_<n>_lod1.glb, except for fern and grass). Units are metres, Y is up, the pivot
 is at the base. Materials point to shared PNGs in --textures (missing ones are
 generated); --embed packs them into each GLB. Foliage is double-sided with an
 alpha-mask material and vertex colours for depth. Needs numpy and Pillow.
@@ -21,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ogs_noise as noise  # noqa: E402
 import gen_textures  # noqa: E402
 from ledger import record  # noqa: E402
+from props import PROPS  # noqa: E402
 
 MATERIALS = {
     "bark": dict(texture="bark", factor=(1, 1, 1), roughness=0.92, maps=True),
@@ -28,6 +30,10 @@ MATERIALS = {
     "fern": dict(texture="fern", factor=(1, 1, 1), roughness=0.8, mask=True),
     "grass": dict(texture="grass", factor=(1, 1, 1), roughness=0.8, mask=True),
     "rock": dict(texture="rock", factor=(1, 1, 1), roughness=0.9, maps=True),
+    "wood": dict(texture="wood", factor=(1, 1, 1), roughness=0.85, maps=True),
+    "metal": dict(texture="metal", factor=(1, 1, 1), roughness=0.5, maps=True),
+    "iron": dict(texture="iron", factor=(1, 1, 1), roughness=0.6, maps=True),
+    "glass": dict(factor=(0.45, 0.4, 0.3), roughness=0.2, glow=(1.0, 0.72, 0.36)),
 }
 
 
@@ -63,6 +69,15 @@ class Part:
     @property
     def triangles(self):
         return len(self.indices) // 3
+
+    def face_outwards(self):
+        """Turn every triangle whose winding does not match its vertex normals."""
+        index = np.array(self.indices, np.int64).reshape(-1, 3)
+        corners = np.array(self.positions, np.float64)[index]
+        facing = np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0])
+        wrong = np.einsum("ij,ij->i", facing, np.array(self.normals, np.float64)[index].sum(axis=1)) < 0
+        index[wrong] = index[wrong][:, ::-1]
+        self.indices = index.ravel().tolist()
 
 
 def unit(v):
@@ -226,7 +241,23 @@ def fronds(rng, material, count, length_range, width, pitch_range, droop_range, 
     return [part]
 
 
-def build(kind, seed, lod):
+def prop(kind, seed, lod, variant):
+    parts = []
+
+    def new_part(material):
+        parts.append(Part(material))
+        return parts[-1]
+
+    rng = np.random.default_rng([seed, sorted(PROPS).index(kind)])
+    built = PROPS[kind](rng, lod, new_part, variant) if kind == "pipe" else PROPS[kind](rng, lod, new_part)
+    for part in built:
+        part.face_outwards()
+    return built
+
+
+def build(kind, seed, lod, variant=1):
+    if kind in PROPS:
+        return prop(kind, seed, lod, variant)
     rng = np.random.default_rng(seed * 101 + {"spruce": 1, "pine": 2, "rock": 3, "fern": 4, "grass": 5}[kind])
     if kind in ("spruce", "pine"):
         return conifer(rng, lod, kind)
@@ -239,6 +270,8 @@ def build(kind, seed, lod):
 
 def texture_files(material):
     spec = MATERIALS[material]
+    if "texture" not in spec:
+        return {}
     kinds = ["albedo", "normal", "orm"] if spec.get("maps") else ["albedo"]
     return {kind: f"{spec['texture']}_{kind}.png" for kind in kinds}
 
@@ -247,7 +280,7 @@ def ensure_textures(materials, folder, size, seed):
     created = []
     for material in materials:
         if all(os.path.isfile(os.path.join(folder, name)) for name in texture_files(material).values()):
-            continue
+            continue  # already there, or a material without pictures
         created += gen_textures.generate(MATERIALS[material]["texture"], size, seed, folder)
     return created
 
@@ -293,7 +326,9 @@ def write_glb(path, parts, texture_dir=None, embed=False):
         spec = MATERIALS[part.material]
         pbr = {"baseColorFactor": [*spec["factor"], 1.0], "metallicFactor": 0.0, "roughnessFactor": spec["roughness"]}
         material = {"name": part.material, "pbrMetallicRoughness": pbr}
-        if texture_dir:
+        if "glow" in spec:
+            material["emissiveFactor"] = list(spec["glow"])
+        if texture_dir and "texture" in spec:
             names = texture_files(part.material)
             pbr["baseColorTexture"] = texture(names["albedo"])
             if "normal" in names:
@@ -302,7 +337,7 @@ def write_glb(path, parts, texture_dir=None, embed=False):
                 material["occlusionTexture"] = orm
                 pbr["metallicRoughnessTexture"] = orm
                 pbr["roughnessFactor"] = 1.0
-                pbr["metallicFactor"] = 1.0  # the blue channel of the ORM map is zero
+                pbr["metallicFactor"] = 1.0  # the blue channel of the ORM map holds the metal, mostly zero
         if spec.get("mask"):
             material.update(alphaMode="MASK", alphaCutoff=0.35, doubleSided=True)
         materials.append(material)
@@ -341,9 +376,10 @@ def write_glb(path, parts, texture_dir=None, embed=False):
 
 
 def main(argv=None):
-    kinds = ["spruce", "pine", "rock", "fern", "grass"]
+    groups = {"nature": ["spruce", "pine", "rock", "fern", "grass"], "props": list(PROPS)}
+    kinds = [kind for group in groups.values() for kind in group]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("kinds", nargs="+", choices=kinds + ["all"])
+    parser.add_argument("kinds", nargs="+", choices=[*kinds, *groups, "all"])
     parser.add_argument("--out", default="assets/models")
     parser.add_argument("--textures", help="shared texture folder (default: ../textures next to --out)")
     parser.add_argument("--no-textures", action="store_true", help="materials without images")
@@ -352,7 +388,7 @@ def main(argv=None):
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--texture-size", type=int, default=512)
     args = parser.parse_args(argv)
-    selected = kinds if "all" in args.kinds else args.kinds
+    selected = kinds if "all" in args.kinds else [k for name in args.kinds for k in groups.get(name, [name])]
     os.makedirs(args.out, exist_ok=True)
     texture_dir = None
     if not args.no_textures:
@@ -360,9 +396,9 @@ def main(argv=None):
     written = []
     for kind in selected:
         for variant in range(1, args.variants + 1):
-            lods = (0, 1) if kind in ("spruce", "pine", "rock") else (0,)
+            lods = (0,) if kind in ("fern", "grass") else (0, 1)
             for lod in lods:
-                parts = build(kind, args.seed + variant - 1, lod)
+                parts = build(kind, args.seed + variant - 1, lod, variant)
                 if texture_dir:
                     created = ensure_textures([p.material for p in parts], texture_dir, args.texture_size, args.seed)
                     if created:

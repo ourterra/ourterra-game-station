@@ -194,6 +194,13 @@ class Content(unittest.TestCase):
                     texts.add(handle.read())
             self.assertEqual(len(texts), 1, f"the copies of {name} differ")
 
+    def test_flipbook_example_is_the_code_of_the_street(self):
+        # The street runs in CI, so the example in the skill is known to work as long as they match.
+        with open(os.path.join(ROOT, "plugins", "ogs-systems", "skills", "vfx", "references", "flipbooks.md"), encoding="utf-8") as handle:
+            example = re.search(r"```gdscript\n(.*?)```", handle.read(), re.S).group(1)
+        with open(os.path.join(ROOT, "plugins", "ogs-assets", "templates", "godot-street", "flipbook.gd"), encoding="utf-8") as handle:
+            self.assertEqual(handle.read(), example)
+
     def test_former_name_is_gone(self):
         former = re.compile("c" + r"gs[-_:]|claude[ -]game[ -]" + "station", re.I)
         tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True).stdout.decode("utf-8")

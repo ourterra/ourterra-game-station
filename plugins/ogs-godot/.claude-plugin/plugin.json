@@ -1,7 +1,7 @@
 {
   "name": "ogs-godot",
   "displayName": "Ourterra Game Station Godot",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Godot 4: playable starter with tests, setup, conventions, add-ons, headless project checks and exports to web, desktop, iOS and Android.",
   "author": { "name": "ourterra" },
   "license": "MIT",

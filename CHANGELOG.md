@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 (unreleased)
+## 0.6.0 (2026-12-28)
 
 ### Added
 
@@ -11,9 +11,20 @@
   records frame times, resolution, draw calls and memory and makes a report to send back
   (`perf.js`, `perf_overlay.gd`). `playtest.mjs --measure` records the same report.
 - The Godot checker plays the main scene (`--run`) and runs the project's tests (`--test`).
+- **Surfaces for buildings** (`gen_textures.py buildings`): brick, stone, plaster, slate, cobble, painted
+  planks, bare wood, painted rusty metal and iron, each 2 m x 2 m, with a colour option.
+- **Effects** (`gen_flipbooks.py`): smoke, a fire that repeats without a jump, explosion, dust and
+  sparks as sheets of 64 frames from a small fluid simulation, with code that plays them in Godot
+  and three.js and the settings for other engines (`ogs-systems:vfx`).
+- **Props** (`gen_meshes.py props`): barrel, crate, pipe, lamp, fence and bench with a second, lighter
+  version, metre-true texture coordinates and vertex shading. No Blender needed.
+- `templates/godot-street` in `ogs-assets`: a Godot scene made only of generated assets.
+- Tests for all asset generators. The engine checks run the generator commands from the READMEs of
+  the forest and street demos and play the scenes with the result, the three.js forest included.
 
 ### Fixed
 
+- The interface of the Godot starter is readable on an upright phone.
 - The README promised playable starters for Godot, Unity and Unreal. None existed.
 - The automated tests on macOS moved to the workflow that is started by hand. GitHub often has no free
   macOS machine, and a job that never started marked good commits as failed.

@@ -97,8 +97,8 @@ jobs:
           curl --fail --location --retry 3 -o globalTypes.d.luau https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/1.71.0/scripts/globalTypes.None.d.luau
           echo "$RUNNER_TEMP/rbx" >> "$GITHUB_PATH"
           echo "ROBLOX_DEFINITIONS=$RUNNER_TEMP/rbx/globalTypes.d.luau" >> "$GITHUB_ENV"
-      - name: Install pygame
-        run: python -m pip install pygame-ce==2.5.9
+      - name: Install pygame and the packages of the asset generators
+        run: python -m pip install pygame-ce==2.5.9 numpy pillow
       - name: Download Godot
         run: |
           curl --fail --location --retry 3 -o "$RUNNER_TEMP/godot.zip" https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
