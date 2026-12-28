@@ -35,6 +35,51 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -v
 
+  first-use:
+    # What a new user does: install the station from GitHub, then set up a Roblox game with the skill's own commands.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.os == 'windows' && '["windows-latest"]' || inputs.os == 'macos' && '["macos-latest"]' || '["windows-latest", "macos-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the station with Claude Code
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin marketplace add "$GITHUB_REPOSITORY#$GITHUB_REF_NAME"
+          for plugin in ogs-core ogs-roblox; do claude plugin install "$plugin@ourterra-game-station"; done
+          claude plugin list
+          cp -R ~/.claude/plugins/cache/ourterra-game-station/ogs-roblox/* "$RUNNER_TEMP/ogs-roblox"
+      - name: Install Rokit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then system=windows-x86_64; else system=macos-aarch64; fi
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o rokit.zip "https://github.com/rojo-rbx/rokit/releases/download/v1.2.0/rokit-1.2.0-$system.zip"
+          unzip -o rokit.zip -d rokit
+          ./rokit/rokit self-install < /dev/null
+          # Only because all runners share GitHub's download limit for visitors.
+          ~/.rokit/bin/rokit authenticate github --token "$GITHUB_TOKEN"
+      - name: Set up a Roblox game with the commands of the skill
+        run: |
+          mkdir "$RUNNER_TEMP/game" && cd "$RUNNER_TEMP/game"
+          export PATH="$HOME/.rokit/bin:$PATH"
+          python "$GITHUB_WORKSPACE/tests/skill_commands.py" "$RUNNER_TEMP/ogs-roblox" setup
+          python "$RUNNER_TEMP/ogs-roblox/scripts/check_project.py" --target . --json | tee ../report.json
+          python -c 'import json; r = json.load(open("../report.json")); assert not r["errors"] and len(r["not_checked"]) == 1, r'
+          rojo build -o build.rbxlx
+
   engines:
     # The same real-engine checks as the Linux job in ci.yml.
     strategy:

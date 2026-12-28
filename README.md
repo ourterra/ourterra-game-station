@@ -50,6 +50,14 @@ In Claude Code:
 /reload-plugins
 ```
 
+The **Code** tab of the desktop app has a plugin manager instead of these commands (**+ > Add plugins**). You can
+also run the commands in a terminal, because the app reads the same settings:
+
+```text
+claude plugin marketplace add ourterra/ourterra-game-station
+claude plugin install ogs-core@ourterra-game-station
+```
+
 For cloud sessions, also from a phone: open <https://claude.ai/customize/plugins>, add the marketplace
 from the repository `https://github.com/ourterra/ourterra-game-station`, turn on the plugins and start
 a new session.
