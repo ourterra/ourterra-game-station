@@ -1,10 +1,22 @@
 # Changelog
 
-## Unreleased
+## 0.6.1 (2026-12-28)
 
 ### Added
 
 - First measurements on a phone, in `docs/compatibility.md`.
+- An ignore file in the web, Roblox and Ebitengine starters, so installed packages and builds stay out
+  of the Git history of a new game.
+
+### Fixed
+
+- The Godot starter and the Godot forest open without script warnings in the editor.
+- Sentences in the plugin READMEs that no longer matched what was checked.
+
+### Changed
+
+- The tests refuse leftovers: system, log and backup files, spaces at the end of lines and starters
+  without an ignore file. The engine check treats the Godot editor's script warnings as errors.
 
 ## 0.6.0 (2026-12-28)
 

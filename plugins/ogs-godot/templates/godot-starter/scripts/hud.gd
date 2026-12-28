@@ -23,6 +23,7 @@ func show_round(rules: RoundRules) -> void:
 	_combo.text = "x%d" % rules.combo if rules.combo > 1 else ""
 	_combo.modulate.a = clampf(rules.combo_left / RoundRules.COMBO_SECONDS * 2.0, 0.0, 1.0)
 	var seconds: int = ceili(rules.time_left)
+	@warning_ignore("integer_division")
 	_time.text = "%d:%02d" % [seconds / 60, seconds % 60]
 	_time.modulate = HEART_COLOR if seconds <= 10 else Color.WHITE
 	if rules.hearts != _hearts:

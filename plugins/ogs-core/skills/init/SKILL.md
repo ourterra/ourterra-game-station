@@ -15,7 +15,7 @@ The installer only adds. It never overwrites a file; it appends missing lines to
 2. Preview:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/init_project.py" --engine <engine> --target . 
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/init_project.py" --engine <engine> --target .
 ```
 
 3. Show the person the list of files that would be created or changed, and anything skipped.

@@ -3,7 +3,7 @@
 **Promise:** Words alone create a world I can act in.  
 **Study:** Zork, 80 Days  
 **Common mixes:** management, mystery, education  
-**Engine fit:** a web build; Ink or Twine (outside the Station) for writing
+**Engine fit:** a web build; Ink or Twine (outside the station) for writing
 
 ## Core loop
 

@@ -58,6 +58,7 @@ func _process(delta: float) -> void:
 	if _to_next_note > 0.0:
 		return
 	_to_next_note += BEAT
+	@warning_ignore("integer_division")
 	var root: int = ROOTS[(_step / 8) % ROOTS.size()]
 	if _step % 8 == 0:
 		_play_note(root - 12, 0.0)

@@ -1,7 +1,7 @@
 {
   "name": "ogs-roblox",
   "displayName": "Ourterra Game Station Roblox",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Roblox games as Rojo projects: playable starter, server-authority conventions, type checks against the Roblox API, tests and publishing.",
   "author": {
     "name": "ourterra"

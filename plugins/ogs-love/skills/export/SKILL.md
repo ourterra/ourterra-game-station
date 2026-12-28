@@ -51,6 +51,6 @@ Open `http://localhost:8000`; `file://` does not work. `-c` builds the compatibi
 
 ## Android and iOS
 
-Android builds use https://github.com/love2d/love-android with the game embedded; iOS needs a Mac with Xcode and the LÖVE sources. Follow the current README of each. This Station has not verified either build.
+Android builds use https://github.com/love2d/love-android with the game embedded; iOS needs a Mac with Xcode and the LÖVE sources. Follow the current README of each. The station has not verified either build.
 
 Publishing and signing with real certificates are the person's actions: prepare the files and give the exact commands.

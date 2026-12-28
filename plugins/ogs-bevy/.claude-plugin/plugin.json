@@ -1,7 +1,7 @@
 {
   "name": "ogs-bevy",
   "displayName": "Ourterra Game Station Bevy",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Bevy games in Rust: playable starter with tests, ECS conventions, a project checker and desktop and web builds.",
   "author": { "name": "ourterra" },
   "license": "MIT",

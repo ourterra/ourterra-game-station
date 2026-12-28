@@ -41,6 +41,6 @@ Testing phones: a browser that only emulates the pixel density (a headless test 
 
 ## Phones
 
-Bevy can build for iOS and Android (see `examples/mobile` in the Bevy repository). This Station has not verified either.
+Bevy can build for iOS and Android (see `examples/mobile` in the Bevy repository). The station has not verified either.
 
 Publishing and signing are the person's actions: prepare the files and give the exact commands.

@@ -11,7 +11,7 @@ Arguments: $ARGUMENTS
 1. Run:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/license_audit.py" --root . 
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/license_audit.py" --root .
 ```
 
 On Windows use `py -3` instead of `python3`.

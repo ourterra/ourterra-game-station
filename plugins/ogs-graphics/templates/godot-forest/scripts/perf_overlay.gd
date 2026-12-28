@@ -140,11 +140,18 @@ func _make_report() -> Dictionary:
 		"draw_calls": _peak(_draw_calls),
 		"primitives": _peak(_primitives),
 		"memory_mb": {
-			"video": snappedf(video, 0.1) if video > 0.0 else null,
-			"main": snappedf(main_memory, 0.1) if main_memory > 0.0 else null,
+			"video": _known(video),
+			"main": _known(main_memory),
 		},
 		"not_available": missing,
 	}
+
+
+## Null when the platform does not tell.
+func _known(megabytes: float) -> Variant:
+	if megabytes > 0.0:
+		return snappedf(megabytes, 0.1)
+	return null
 
 
 func _summary(values: PackedFloat32Array) -> Dictionary:

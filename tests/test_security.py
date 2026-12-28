@@ -4,10 +4,10 @@ They do not replace reading a pull request: a change can also edit these tests.
 """
 import os
 import re
-import subprocess
 import unittest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from support import ROOT, tracked_files
+
 WORKFLOWS = os.path.join(ROOT, ".github", "workflows")
 THIS_FILE = "tests/test_security.py"
 
@@ -17,11 +17,6 @@ HIDDEN = re.compile("[\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-
 INLINE_COMMAND = re.compile(r"(^|[^A-Za-z0-9`])!`[^`]+`", re.M)
 PIPED_INTO_SHELL = re.compile(r"(curl|wget|iwr|Invoke-WebRequest)[^\n|]*\|\s*(sudo\s+)?(ba|z|da)?sh\b|\biex\b", re.I)
 BINARY = (".png", ".jpg")
-
-
-def tracked_files():
-    output = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True).stdout.decode("utf-8")
-    return [name for name in output.split("\0") if name and os.path.isfile(os.path.join(ROOT, name))]
 
 
 def read(name):

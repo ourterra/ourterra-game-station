@@ -1,0 +1,6 @@
+build.rbxl
+build.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+sourcemap.json
+globalTypes.d.luau
