@@ -60,5 +60,6 @@ report. The editor and debug builds are slower than what players get.
 5. The project uses the Compatibility renderer, so it runs in browsers, on phones and on old
    computers. For desktop only, switch to Forward+ and add effects with the `ogs-graphics` skills.
 
-Checked with Godot 4.8 on Linux: tests, screenshots, web export in Chrome at phone size with touch.
-Not checked: desktop, Android and iOS exports, a real phone, a real gamepad.
+Checked with Godot 4.8: the tests on Linux, Windows and macOS; screenshots and the web export in Chrome
+at phone size with touch on Linux; the web export on one iPhone, at 60 frames per second, the limit there,
+for 20 seconds. Not checked: desktop, Android and iOS exports, a real gamepad.

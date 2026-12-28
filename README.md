@@ -54,8 +54,9 @@ For cloud sessions, also from a phone: open <https://claude.ai/customize/plugins
 from the repository `https://github.com/ourterra/ourterra-game-station`, turn on the plugins and start
 a new session.
 
-Then install the modules you need. Every plugin adds its skill descriptions to the context, so
-install only what the project uses, and normally one engine plugin (up to three fit comfortably).
+Then install the modules you need, for example `/plugin install ogs-godot@ourterra-game-station`, and run
+`/reload-plugins` again. Every plugin adds its skill descriptions to the context, so install only what the
+project uses, and normally one engine plugin (up to three fit comfortably).
 
 | Plugin | For | Skills | Agents |
 |---|---|---|---|

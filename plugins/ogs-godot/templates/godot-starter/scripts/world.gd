@@ -193,4 +193,5 @@ func _apply_quality(key: String) -> void:
 		return
 	var quality: Settings.Quality = Settings.value("quality")
 	_sun.shadow_enabled = quality != Settings.Quality.LOW
+	@warning_ignore("integer_division")
 	_grass.multimesh.visible_instance_count = [0, _grass.multimesh.instance_count / 2, -1][quality]

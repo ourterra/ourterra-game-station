@@ -1,0 +1,5 @@
+/gemrun
+*.exe
+*.test
+dist/
+/shot*.png

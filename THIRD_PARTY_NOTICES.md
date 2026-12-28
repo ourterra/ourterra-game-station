@@ -22,8 +22,7 @@ Games built from the Ebitengine starter contain these; ship their licence notice
 |---|---|
 | Terrain3D, godot_voxel (Voxel Tools), Effekseer and Effekseer for Godot 4 | MIT |
 | LimboAI (code; its logo is CC BY 4.0) | MIT |
-| gdUnit4 | MIT |
-| GUT | check the repository |
+| gdUnit4, GUT | MIT |
 | Ink, inkjs, Yarn Spinner, Dialogic | MIT |
 | recast-navigation-js | MIT |
 | @dimforge/rapier3d-compat | Apache-2.0 |

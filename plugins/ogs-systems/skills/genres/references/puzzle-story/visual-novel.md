@@ -3,7 +3,7 @@
 **Promise:** Get close to characters and see where my choices lead.  
 **Study:** Steins;Gate, Doki Doki Literature Club  
 **Common mixes:** dating sim, mystery, management  
-**Engine fit:** Godot, Unity or a web build; Ren'Py (outside the Station) is built for this
+**Engine fit:** Godot, Unity or a web build; Ren'Py (outside the station) is built for this
 
 ## Core loop
 

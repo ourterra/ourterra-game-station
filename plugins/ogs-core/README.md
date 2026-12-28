@@ -14,7 +14,7 @@ Add the marketplace once (see the repository README), then:
 
 - **Workflow skills** from idea to release: brief, design, plan, implement, build-play-improve loop, test, review, performance, privacy, accessibility, localization, licenses, release, teaching.
 - **Code reviewer** subagent with fresh eyes. The other studio roles are in the optional `ogs-team` plugin.
-- **Safety hooks** that protect engine-generated files, binary assets and signing secrets, and check that edited JSON, Python and GDScript still parse.
+- **Safety hooks** that protect engine-generated files, binary assets and signing secrets, and check that edited JSON, Python, GDScript, Lua, Luau and Go files still parse.
 - **Project templates** installed by `/ogs-core:init`: `CLAUDE.md`, path-scoped rules, permission deny list, engine `.gitignore`, Git LFS attributes, design templates and an asset ledger.
 
 ## Start

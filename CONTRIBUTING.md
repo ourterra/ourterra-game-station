@@ -9,6 +9,8 @@ plugins/<name>/skills/<skill>/    SKILL.md, references/, scripts/
 plugins/<name>/agents/            subagents
 plugins/ogs-core/hooks/           session, edit guard and data checks
 plugins/*/templates/              files copied into projects
+docs/                             design, comparison, compatibility, teaching, release steps
+evals/                            requests that should call a skill, and the script that tries them
 tests/                            repository tests
 ```
 
@@ -37,12 +39,12 @@ GODOT_BIN=/path/to/godot GODOT_NUPKGS=/path/to/GodotSharp/Tools/nupkgs python3 t
 
 Groups without a tool are reported as skipped, not as passed.
 
-Run the starters with their real tools (LÖVE; `BOB_JAR` and Java 25 for Defold; Rust for Bevy;
-pygame-ce on Python 3.11+; Rojo, luau-lsp and Lune for Roblox; Go for Ebitengine; Node and
+Run the starters with their real tools (Godot 4.8 in `GODOT_BIN`; LÖVE; `BOB_JAR` and Java 25 for Defold;
+Rust for Bevy; pygame-ce on Python 3.11+; Rojo, luau-lsp and Lune for Roblox; Go for Ebitengine; Node and
 Playwright for Ebitengine and the web starters):
 
 ```bash
-python3 tests/engine_smoke.py pygame love defold bevy roblox ebitengine web
+python3 tests/engine_smoke.py godot pygame love defold bevy roblox ebitengine web
 ```
 
 Validate the plugins:

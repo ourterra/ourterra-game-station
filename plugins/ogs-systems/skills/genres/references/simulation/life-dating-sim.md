@@ -3,7 +3,7 @@
 **Promise:** Relationships and daily choices tell my story.  
 **Study:** The Sims, Monster Prom  
 **Common mixes:** visual novel, management, RPG  
-**Engine fit:** Godot, Unity or a web build; Ren'Py (outside the Station) for story-heavy games
+**Engine fit:** Godot, Unity or a web build; Ren'Py (outside the station) for story-heavy games
 
 ## Core loop
 

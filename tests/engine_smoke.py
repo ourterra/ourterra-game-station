@@ -7,12 +7,12 @@ except the gaps listed in EXPECTED_GAPS.
     python3 tests/engine_smoke.py godot pygame love defold bevy roblox ebitengine web
 
 Godot needs a 4.8 binary (GODOT_BIN), numpy and Pillow, and is checked on its starter and on the forest and
-street demos with freshly generated assets; pygame runs on this Python (3.11+ with pygame-ce); LÖVE needs love or LOVE_BIN (plus xvfb-run on Linux without a
-screen) and luajit; Defold needs BOB_JAR and Java 25; Bevy needs the Rust version in its Cargo.toml;
-Roblox needs rojo, luau-lsp and lune on PATH (ROBLOX_DEFINITIONS may name the type file);
-Ebitengine needs Go and network access to fetch modules; Ebitengine and web need Node,
-with Playwright found through PLAYWRIGHT_PATH for the browser playtests; web also builds and plays
-the three.js forest with fresh assets.
+street demos with freshly generated assets; pygame runs on this Python (3.11+ with pygame-ce); LÖVE needs
+love or LOVE_BIN (plus xvfb-run on Linux without a screen) and luajit; Defold needs BOB_JAR and Java 25;
+Bevy needs the Rust version in its Cargo.toml; Roblox needs rojo, luau-lsp and lune on PATH
+(ROBLOX_DEFINITIONS may name the type file); Ebitengine needs Go and network access to fetch modules;
+Ebitengine and web need Node, with Playwright found through PLAYWRIGHT_PATH for the browser playtests; web
+also builds and plays the three.js forest with fresh assets.
 """
 import json
 import os
@@ -47,6 +47,13 @@ MORE_PROJECTS = {"godot": [("ogs-graphics", "godot-forest", ["--run", "60"]),
 # the generators run at small sizes here
 SMALL = {"gen_textures.py": ["--size", "128"], "gen_meshes.py": ["--texture-size", "128"],
          "gen_flipbooks.py": ["--frame", "64"], "gen_sky.py": ["--width", "256"]}
+# The Godot editor shows these by default. Here they are errors, so a new game starts with an empty warning list.
+GODOT_WARNINGS = """unassigned_variable unassigned_variable_op_assign unused_variable unused_local_constant
+    unused_private_class_variable unused_parameter unused_signal shadowed_variable shadowed_variable_base_class
+    shadowed_global_identifier unreachable_code unreachable_pattern standalone_expression standalone_ternary
+    incompatible_ternary integer_division narrowing_conversion static_called_on_instance redundant_await
+    int_as_enum_without_cast int_as_enum_without_match enum_variable_without_default confusable_identifier
+    confusable_local_declaration confusable_local_usage confusable_capture_reassignment""".split()
 
 
 def shell(command, cwd, timeout=900):
@@ -88,9 +95,14 @@ def web(folder):
 
 
 def copy_template(plugin, name, folder):
+    """Copy a template; in a Godot project the editor's warnings become errors."""
     target = os.path.join(folder, name)
     shutil.copytree(os.path.join(ROOT, "plugins", plugin, "templates", name), target,
                     ignore=shutil.ignore_patterns("__pycache__", "target", ".godot", "node_modules", "dist"))
+    settings = os.path.join(target, "project.godot")
+    if os.path.isfile(settings):
+        with open(settings, "a", encoding="utf-8") as handle:
+            handle.write("\n[debug]\n\n" + "".join(f"gdscript/warnings/{warning}=2\n" for warning in GODOT_WARNINGS))
     return target
 
 

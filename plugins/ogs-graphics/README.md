@@ -34,8 +34,9 @@ Add the marketplace once (see the repository README) and install `ogs-core` firs
 ## What is tested
 
 - three.js template: built with Vite and rendered in headless Chrome at three quality tiers,
-  including a phone-sized viewport with touch controls.
-- Godot template: imported headless and rendered with the Forward+ renderer.
-- All rendering checks ran on a software renderer. **Frame rates on real devices are not
-  measured.** Unity and Unreal guidance was checked against documentation and source code,
-  not in their editors.
+  including a phone-sized viewport with touch controls. Its `low` tier ran on one iPhone at 60 frames
+  per second, the limit there, for 20 seconds.
+- Godot template: imported headless and rendered with the Forward+ and Compatibility renderers.
+- All other rendering ran on a software renderer. **Measure on your own devices**: F3, or four quick
+  taps in the top left corner, opens a panel that records it.
+- Unity and Unreal guidance was checked against documentation and source code, not in their editors.

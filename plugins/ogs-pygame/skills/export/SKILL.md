@@ -38,6 +38,6 @@ Requirements: entry `main.py` in the project folder, `async def main()` with `aw
 
 ## Phones
 
-Use the web build. Native iOS or Android store packages are outside what this Station covers for pygame.
+Use the web build. Native iOS or Android store packages are outside what the station covers for pygame.
 
 Uploading and publishing are the person's actions: prepare the files and give the exact commands.

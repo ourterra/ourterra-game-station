@@ -6,16 +6,15 @@ import glob
 import json
 import os
 import re
-import subprocess
 import unittest
 
+from support import ROOT, tracked_files
 
 try:
     import yaml
 except ImportError as error:  # reported as skipped, never as passed
     raise unittest.SkipTest("PyYAML is required: python3 -m pip install pyyaml") from error
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLUGINS = os.path.join(ROOT, "plugins")
 # Skill names plus descriptions that Claude Code lists to the model stay under this size for a project
 # that installs every general plugin and up to three engine plugins.
@@ -203,14 +202,14 @@ class Content(unittest.TestCase):
 
     def test_former_name_is_gone(self):
         former = re.compile("c" + r"gs[-_:]|claude[ -]game[ -]" + "station", re.I)
-        tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True).stdout.decode("utf-8")
+        tracked = tracked_files()
         if not tracked:
             self.skipTest("not a Git checkout")
-        for name in filter(None, tracked.split("\0")):
+        for name in tracked:
             with self.subTest(file=name):
                 self.assertIsNone(former.search(name))
                 path = os.path.join(ROOT, name)
-                if name == "CHANGELOG.md" or name.endswith((".lock", ".png")) or not os.path.isfile(path):
+                if name == "CHANGELOG.md" or name.endswith((".lock", ".png")):
                     continue
                 with open(path, encoding="utf-8", errors="replace") as handle:
                     self.assertIsNone(former.search(handle.read()))
@@ -224,6 +223,41 @@ class Content(unittest.TestCase):
                 for number, line in enumerate(handle, 1):
                     with self.subTest(file=os.path.relpath(path, ROOT), line=number):
                         self.assertIsNone(placeholder.search(line), line.strip())
+
+
+class Leftovers(unittest.TestCase):
+    """Nothing that only a draft or the author's computer needed, and none of it in new projects."""
+
+    FILES = re.compile(r"(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini|__pycache__|node_modules|dist|target|\.godot|\.idea"
+                       r"|\.vscode)(/|$)|\.(log|tmp|bak|orig|rej|swp|pyc|zip|import|uid)$|~$", re.I)
+
+    def setUp(self):
+        self.names = tracked_files()
+        if not self.names:
+            self.skipTest("not a Git checkout")
+
+    def test_no_system_build_or_backup_files(self):
+        self.assertEqual([name for name in self.names if self.FILES.search(name)], [])
+
+    def test_no_spaces_at_the_end_of_lines(self):
+        found = []
+        for name in self.names:
+            if name.endswith((".png", ".jpg")):
+                continue
+            with open(os.path.join(ROOT, name), encoding="utf-8") as handle:
+                for number, line in enumerate(handle.read().split("\n"), 1):
+                    # exactly two spaces after text are a line break in Markdown
+                    is_break = name.endswith(".md") and re.search(r"\S  $", line)
+                    if line != line.rstrip() and not is_break:
+                        found.append(f"{name}:{number}")
+        self.assertEqual(found, [])
+
+    def test_every_starter_ignores_what_it_builds(self):
+        for folder in sorted(glob.glob(os.path.join(PLUGINS, "*", "templates", "*", ""))):
+            if folder.startswith(os.path.join(PLUGINS, "ogs-core", "")):
+                continue  # init_project.py writes this file from its parts
+            with self.subTest(template=os.path.relpath(folder, PLUGINS)):
+                self.assertTrue(os.path.isfile(os.path.join(folder, ".gitignore")))
 
 
 if __name__ == "__main__":

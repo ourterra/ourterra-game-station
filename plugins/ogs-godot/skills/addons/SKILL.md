@@ -13,7 +13,7 @@ Check what Godot already does before adding anything: Jolt physics, navigation m
 | Voxel or smooth destructible terrain | Voxel Tools (godot_voxel) | MIT | github.com/Zylann/godot_voxel |
 | Complex VFX authored in an editor | Effekseer for Godot 4 | MIT | github.com/effekseer/EffekseerForGodot4 |
 | Unit and scene tests | gdUnit4 | MIT | github.com/godot-gdunit-labs/gdUnit4 |
-| Simpler unit tests | GUT | read its LICENSE | github.com/bitwes/Gut |
+| Simpler unit tests | GUT | MIT | github.com/bitwes/Gut |
 
 ## Adding one
 
