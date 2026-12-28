@@ -8,17 +8,18 @@ argument-hint: "[project name]"
 
 1. What the person needs:
    - **Roblox Studio** (free, Windows or macOS only). On Linux you can write and check code, but not run the game.
-   - **The official Roblox Studio plugin** for live building and playtesting: run `/plugin`, search for "Roblox Studio", install. Ask before installing; it lets the assistant change the open place.
-   - **Rokit**, which installs the pinned tools: download the release for their system from https://github.com/rojo-rbx/rokit/releases, then run `./rokit self-install` (Windows: `.\rokit.exe self-install`) and open a new terminal.
+   - **The official Roblox Studio plugin** for live building and playtesting: run `/plugin`, search for "Roblox Studio", install. In Studio turn on **Assistant > … > Manage MCP Servers > Enable Studio as MCP server**. Ask before installing; it lets the assistant change the open place.
+   - **Rokit**, which installs the pinned tools: download the release for their system from https://github.com/rojo-rbx/rokit/releases, unpack it (Git Bash on Windows has no `unzip`: use `Expand-Archive` in PowerShell), then run `./rokit self-install` (Windows: `.\rokit.exe self-install`). A Claude session that is already open does not find new programs: restart it, or call them from `~/.rokit/bin`.
 2. Copy the starter into an empty project folder (existing files are kept):
 
 ```bash
 cp -Rn "${CLAUDE_PLUGIN_ROOT}/templates/roblox-starter/." .
 ```
 
-3. Install the tools and the Roblox type definitions. `rokit install` asks to trust each tool once.
+3. Install the tools and the Roblox type definitions. `rokit install` stops at tools that are not trusted yet, and Claude cannot answer its question. Name the three tools to the person, then trust them first:
 
 ```bash
+rokit trust rojo-rbx/rojo JohnnyMorganz/luau-lsp lune-org/lune
 rokit install
 curl -L -o globalTypes.d.luau https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/1.71.0/scripts/globalTypes.None.d.luau
 ```
