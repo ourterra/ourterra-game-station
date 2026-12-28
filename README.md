@@ -145,9 +145,12 @@ Checked by hand on Linux:
   Compatibility renderers, and its web export runs in headless Chrome with reduced vegetation
   (all on software rendering, which is too slow for the full web scene).
 
-Not tested: a physical Mac or Windows PC; the plugins inside Claude Code on macOS or Windows; how
-the games look and how fast they run on real devices (the starters contain a panel that measures it);
-builds on phones; desktop, Android and iOS exports of the Godot starter; the Roblox starter inside
+Measured by hand on one iPhone, in the web view of the Claude app: the Godot starter and the three.js
+forest hold 60 frames per second for 20 seconds ([numbers](docs/compatibility.md#measured-on-a-phone)).
+
+Not tested: a physical Mac or Windows PC; the plugins inside Claude Code on macOS or Windows; how fast
+the games run on any other device (the starters contain a panel that measures it); apps built for
+phones; desktop, Android and iOS exports of the Godot starter; the Roblox starter inside
 Roblox Studio (and installing its tools with Rokit); Unity and Unreal inside their editors; Unreal
 C++ compilation; generation with real AI models; whether Claude picks the intended skill for a
 request (a trigger evaluation is included, but has not been run:
