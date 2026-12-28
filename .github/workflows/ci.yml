@@ -27,8 +27,8 @@ jobs:
             python: "3.9"
           - os: windows-latest
             python: "3.9"
-          - os: macos-latest
-            python: "3.13"
+          # macOS is in engines-desktop.yml: GitHub often has no free macOS machine, and a job that
+          # never starts would mark a good commit as failed.
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:

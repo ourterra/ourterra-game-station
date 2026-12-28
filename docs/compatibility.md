@@ -26,9 +26,9 @@ The tables were checked on 27 December 2026 on Linux (x86-64, no GPU).
 ## Operating systems
 
 The scripts and hooks are written for macOS, Windows (with Git for Windows) and Linux. CI runs the
-automated tests on all three with every push. The real-engine checks run on Linux with every push;
-they have also passed on GitHub's Windows and Apple Silicon macOS machines, where they are started
-by hand. A physical Mac or Windows PC, and the plugins inside Claude Code on these systems, have not
+automated tests on Linux and Windows and the real-engine checks on Linux with every change. The tests
+on macOS and the engine checks on Windows and macOS are started by hand, because GitHub often has no
+free macOS machine; all of them have passed on GitHub's Windows and Apple Silicon macOS machines. A physical Mac or Windows PC, and the plugins inside Claude Code on these systems, have not
 been tested.
 
 ## Game platforms

@@ -2,17 +2,18 @@
 
 **112 skills · 33 agents · 21 command-line tools · 74 genre guides · 10 engines and platforms · 15 plugins**
 
-A game studio for Claude Code: workflow skills, role agents, safety hooks, project templates and
-playable starters for **Godot 4**, **browser games** (three.js, Phaser, PixiJS), **Unity 6**,
-**Unreal Engine 5**, **Roblox**, **Defold**, **LÖVE**, **Bevy**, **pygame** and **Ebitengine**.
+A game studio for Claude Code: workflow skills, role agents, safety hooks and project templates.
+Playable starters for **browser games** (three.js, Phaser, PixiJS), **Roblox**, **Defold**, **LÖVE**,
+**Bevy**, **pygame** and **Ebitengine**; setup, conventions and project checks for **Godot 4**,
+**Unity 6** and **Unreal Engine 5**, which have no starter yet.
 
 ![A rainy forest with wet ground, mist and storm clouds, running in a browser](docs/images/forest.jpg)
 
 *The three.js showcase, captured in Chrome. Its textures, models, sky and sounds come from the
 station's own generators.*
 
-> **Beta.** The automated checks run on Linux, Windows and macOS, but no complete game has been made
-> with the station yet. Please report what breaks in the
+> **Beta.** The automated checks run on Linux and Windows with every change and on macOS by hand, but
+> no complete game has been made with the station yet. Please report what breaks in the
 > [issues](https://github.com/ourterra/ourterra-game-station/issues).
 
 > Unofficial community project. Not affiliated with or endorsed by Anthropic, the Godot
@@ -99,10 +100,10 @@ to a project. It never overwrites existing files.
 
 ## What is tested, and what is not
 
-CI runs on every push to `main`:
+CI runs on every pull request and every push to `main`:
 
 - automated tests for the repository structure, the hooks, the project checkers, the trigger
-  runner and the ComfyUI client: Python 3.9 and 3.13 on Linux and Windows, 3.13 on macOS
+  runner and the ComfyUI client: Python 3.9 and 3.13 on Linux and Windows
   (test packages: `python3 -m pip install -r tests/requirements.txt`);
 - the real engines on Linux (`tests/engine_smoke.py`): the Godot forest demo loads; the pygame,
   LÖVE, Defold, Bevy and Ebitengine starters pass their checkers; the Roblox starter is built with
@@ -114,7 +115,8 @@ CI runs on every push to `main`:
 - security checks of the files and workflows (`tests/test_security.py`).
 
 The workflow "Engines on Windows and macOS", started by hand, runs the same real-engine checks on
-GitHub's Windows and Apple Silicon macOS machines. All of them have passed on both. The Windows
+GitHub's Windows and Apple Silicon macOS machines, and the automated tests on macOS. All of them have
+passed on both. The Windows
 machine has no graphics card, so LÖVE runs there with Mesa's software OpenGL.
 
 Checked by hand on Linux:

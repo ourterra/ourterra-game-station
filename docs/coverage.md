@@ -20,7 +20,7 @@ with a model; no side-by-side model evaluation has been run.
 | Rendering showcase | none | none | rainy forest in three.js and Godot |
 | Accessibility, localisation, privacy, licences | yes | no dedicated skills | dedicated skills |
 | Trigger evaluation | skill test workflow | with recorded results | query set and runner included, not yet run |
-| Automated tests and CI | specs and a rubric | CI on three systems, examples executed | tests on three systems, real-engine checks (Windows and macOS started by hand), compiled examples |
+| Automated tests and CI | specs and a rubric | CI on three systems, examples executed | tests on Linux and Windows with every change, on macOS by hand; real-engine checks (Windows and macOS started by hand), compiled examples |
 
 ## Where the others are ahead
 
