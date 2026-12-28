@@ -3,7 +3,7 @@
  * Automated browser playtest.
  *
  *   node playtest.mjs --dir dist [--keys "ArrowRight:900,Space:200"] [--expect-change]
- *   node playtest.mjs --url http://localhost:5173
+ *   node playtest.mjs --url http://localhost:5173 --measure 5
  *
  * For each viewport it loads the game, records console errors and failed requests,
  * checks the screen is not blank, plays the key sequence (and a drag on phones),
@@ -24,6 +24,7 @@ const HELP = `Options:
   --viewports LIST     desktop,phone (default both), or WIDTHxHEIGHT such as 320x180
   --expect-change      fail if window.__game.state() is unchanged after input
   --seconds N          frame-rate sample length (default 2)
+  --measure N          record N seconds with the starters' measuring panel (perf.js) into report.json
   --load-timeout N     seconds to wait for a slow load or screenshot (default 60)
   --ignore REGEX       console messages to ignore
   --channel NAME       browser channel, e.g. chrome or msedge`;
@@ -39,6 +40,7 @@ function parseArgs(argv) {
     else if (flag === '--keys') options.keys = value();
     else if (flag === '--viewports') options.viewports = value();
     else if (flag === '--seconds') options.seconds = Number(value());
+    else if (flag === '--measure') options.measure = Number(value());
     else if (flag === '--load-timeout') options.loadTimeout = Number(value());
     else if (flag === '--ignore') options.ignore = new RegExp(value());
     else if (flag === '--channel') options.channel = value();
@@ -201,6 +203,11 @@ async function testViewport(browser, url, options, name) {
       else if (JSON.stringify(result.before) === JSON.stringify(result.after)) problems.push('input changed nothing');
     }
     result.fps = await frameRate(page, options.seconds);
+    if (options.measure) {
+      result.perf = await page.evaluate((seconds) => window.__perf?.record(seconds) ?? null, options.measure);
+      if (!result.perf) problems.push('window.__perf is missing: the game does not install perf.js');
+      else if (result.perf.draw_calls?.most === 0) problems.push('the measuring panel counted no draw calls');
+    }
   } catch (error) {
     problems.push(`test failed: ${error.message.split('\n')[0]}`);
   }
@@ -237,7 +244,8 @@ async function main() {
   for (const result of results) {
     failed += result.problems.length;
     console.log(`${result.viewport}: ${result.problems.length ? 'FAIL' : 'OK'} fps=${result.fps ?? '?'} `
-      + `state ${JSON.stringify(result.before)} -> ${JSON.stringify(result.after)}`);
+      + `state ${JSON.stringify(result.before)} -> ${JSON.stringify(result.after)}`
+      + (result.perf ? ` draw calls ${result.perf.draw_calls?.most ?? '?'} triangles ${result.perf.triangles?.most ?? '?'}` : ''));
     for (const problem of result.problems.slice(0, 20)) console.log(`  ${problem}`);
   }
   console.log(`Screenshots and report.json in ${options.out}. Frame rate from a headless browser is not device performance.`);

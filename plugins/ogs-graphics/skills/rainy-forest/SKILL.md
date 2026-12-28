@@ -26,7 +26,8 @@ volumetric fog, refraction and caustics, and a film LUT. All assets are generate
 6. Take a screenshot (three.js: open `?still=1`; Godot: `-- --screenshot=shot.png --frames=12`)
    and look at it before you report success.
 7. Tell the user the controls, how to switch effects off with keys 1-5, and that frame rate
-   on their devices is not measured yet.
+   on their devices is not measured yet: F3, or four quick taps in the top left corner, opens
+   a panel that records it and makes a report.
 
 To reuse one effect in the user's game, copy that file or shader and adapt it; the README
 of each template says where each technique lives.

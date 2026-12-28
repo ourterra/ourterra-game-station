@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createLoop } from './loop.js';
 import { createInput } from './input.js';
 import { createAudio } from './audio.js';
+import { installPerf } from './perf.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -108,6 +109,7 @@ window.addEventListener('resize', resize);
 resize();
 
 createLoop(renderer, update, render).start();
+installPerf({ canvas: renderer.domElement, name: 'Crystal Run' }); // F3, or ?perf in the address
 
 // Read by the automated playtest (ogs-web/scripts/playtest.mjs). Harmless in production.
 window.__game = {

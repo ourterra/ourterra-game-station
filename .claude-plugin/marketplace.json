@@ -23,7 +23,7 @@
     {
       "name": "ogs-godot",
       "source": "./plugins/ogs-godot",
-      "description": "Godot 4 specialist: setup, conventions, add-ons, tests, export.",
+      "description": "Godot 4 specialist: playable starter, setup, conventions, add-ons, tests, export.",
       "category": "development"
     },
     {

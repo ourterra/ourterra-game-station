@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/firefly.gd" id="firefly"]
+
+[sub_resource type="SphereShape3D" id="shape"]
+radius = 0.75
+
+[sub_resource type="StandardMaterial3D" id="core"]
+shading_mode = 0
+albedo_color = Color(3.2, 2.5, 1.3, 1)
+
+[sub_resource type="SphereMesh" id="core_mesh"]
+material = SubResource("core")
+radius = 0.11
+height = 0.22
+radial_segments = 12
+rings = 6
+
+[sub_resource type="Gradient" id="glow_gradient"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 0.86, 0.45, 0.85, 1, 0.72, 0.28, 0.3, 1, 0.6, 0.2, 0)
+
+[sub_resource type="GradientTexture2D" id="glow_texture"]
+gradient = SubResource("glow_gradient")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="halo"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_texture = SubResource("glow_texture")
+billboard_mode = 1
+disable_fog = true
+
+[sub_resource type="QuadMesh" id="halo_mesh"]
+material = SubResource("halo")
+size = Vector2(1.7, 1.7)
+
+[sub_resource type="StandardMaterial3D" id="pool"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.5)
+albedo_texture = SubResource("glow_texture")
+disable_fog = true
+
+[sub_resource type="PlaneMesh" id="pool_mesh"]
+material = SubResource("pool")
+size = Vector2(2.8, 2.8)
+
+[sub_resource type="StandardMaterial3D" id="spark"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("glow_texture")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="spark_mesh"]
+material = SubResource("spark")
+size = Vector2(0.34, 0.34)
+
+[sub_resource type="Curve" id="fade"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Firefly" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("firefly")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="Light" type="Node3D" parent="."]
+
+[node name="Core" type="MeshInstance3D" parent="Light"]
+cast_shadow = 0
+mesh = SubResource("core_mesh")
+
+[node name="Halo" type="MeshInstance3D" parent="Light"]
+cast_shadow = 0
+mesh = SubResource("halo_mesh")
+
+[node name="Pool" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.06, 0)
+cast_shadow = 0
+mesh = SubResource("pool_mesh")
+
+[node name="Burst" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 18
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.95
+mesh = SubResource("spark_mesh")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -3, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+damping_min = 2.0
+damping_max = 3.0
+scale_amount_curve = SubResource("fade")

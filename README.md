@@ -3,9 +3,9 @@
 **112 skills · 33 agents · 21 command-line tools · 74 genre guides · 10 engines and platforms · 15 plugins**
 
 A game studio for Claude Code: workflow skills, role agents, safety hooks and project templates.
-Playable starters for **browser games** (three.js, Phaser, PixiJS), **Roblox**, **Defold**, **LÖVE**,
-**Bevy**, **pygame** and **Ebitengine**; setup, conventions and project checks for **Godot 4**,
-**Unity 6** and **Unreal Engine 5**, which have no starter yet.
+Playable starters for **Godot 4**, **browser games** (three.js, Phaser, PixiJS), **Roblox**,
+**Defold**, **LÖVE**, **Bevy**, **pygame** and **Ebitengine**; setup, conventions and project checks
+for **Unity 6** and **Unreal Engine 5**, which have no starter yet.
 
 ![A rainy forest with wet ground, mist and storm clouds, running in a browser](docs/images/forest.jpg)
 
@@ -60,7 +60,7 @@ install only what the project uses, and normally one engine plugin (up to three 
 |---|---|---|---|
 | `ogs-core` | the workflow, hooks, project templates (install first) | 33 | 1 |
 | `ogs-team` | 20 studio roles and a team workflow | 1 | 20 |
-| `ogs-godot` | Godot 4: setup, conventions, add-ons, tests, export | 5 | 1 |
+| `ogs-godot` | Godot 4: starter, setup, conventions, add-ons, checker, export | 5 | 1 |
 | `ogs-web` | browser games with three.js, Phaser or PixiJS; mobile wrappers, publishing, play-testing | 5 | 1 |
 | `ogs-unity` | Unity 6, next to Unity's official plugin | 5 | 1 |
 | `ogs-unreal` | Unreal Engine 5, next to Epic's Unreal MCP plugin | 5 | 1 |
@@ -85,9 +85,14 @@ Open your game folder (or an empty one) in Claude Code:
 `/ogs-core:init` adds `CLAUDE.md`, path rules, ignore files, design templates and an asset ledger
 to a project. It never overwrites existing files.
 
+![The Godot starter: a small figure with a lantern collects fireflies on an island at dusk](docs/images/godot-starter.jpg)
+
+*The Godot starter: a complete small game with menus, settings, saves, touch and gamepad input, and
+tests that play it. It uses no asset files.*
+
 ![Two starters: a platform game in Phaser and a 3D game in three.js](docs/images/starters.jpg)
 
-*Starters look plain on purpose: controls and scoring work, the art is yours.*
+*The other starters look plain on purpose: controls and scoring work, the art is yours.*
 
 ## How it works
 
@@ -105,7 +110,8 @@ CI runs on every pull request and every push to `main`:
 - automated tests for the repository structure, the hooks, the project checkers, the trigger
   runner and the ComfyUI client: Python 3.9 and 3.13 on Linux and Windows
   (test packages: `python3 -m pip install -r tests/requirements.txt`);
-- the real engines on Linux (`tests/engine_smoke.py`): the Godot forest demo loads; the pygame,
+- the real engines on Linux (`tests/engine_smoke.py`): the Godot starter is loaded, run and played by
+  its own tests, and the Godot forest demo loads; the pygame,
   LÖVE, Defold, Bevy and Ebitengine starters pass their checkers; the Roblox starter is built with
   Rojo, type-checked against the Roblox API and its rules tested with Lune; the Phaser, three.js
   and PixiJS starters are built and played in Chrome;
@@ -121,7 +127,8 @@ machine has no graphics card, so LÖVE runs there with Mesa's software OpenGL.
 
 Checked by hand on Linux:
 
-- in Chrome: the Bevy web build follows mouse and touch on a 2x screen, the LÖVE web page fits
+- in Chrome: the Godot starter's web export at phone size with touch (stick, jump, camera, pause);
+  the Bevy web build follows mouse and touch on a 2x screen, the LÖVE web page fits
   phone screens and follows touch, and the Ebitengine browser build follows keys and touch;
 - the asset generators on Python 3.9; the ComfyUI workflows were accepted by ComfyUI 0.50.0 and
   the image and audio download paths run, with empty stand-in model files;
@@ -131,7 +138,8 @@ Checked by hand on Linux:
   (all on software rendering, which is too slow for the full web scene).
 
 Not tested: a physical Mac or Windows PC; the plugins inside Claude Code on macOS or Windows; how
-the games look and how fast they run on real devices; builds on phones; the Roblox starter inside
+the games look and how fast they run on real devices (the starters contain a panel that measures it);
+builds on phones; desktop, Android and iOS exports of the Godot starter; the Roblox starter inside
 Roblox Studio (and installing its tools with Rokit); Unity and Unreal inside their editors; Unreal
 C++ compilation; generation with real AI models; whether Claude picks the intended skill for a
 request (a trigger evaluation is included, but has not been run:

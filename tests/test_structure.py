@@ -183,6 +183,17 @@ class Content(unittest.TestCase):
         with open(os.path.join(ROOT, ".claude-plugin", "marketplace.json"), encoding="utf-8") as handle:
             self.assertIn(f"{skills} skills, {agents} agents and {tools} tools", handle.read())
 
+    def test_measuring_panels_are_identical_copies(self):
+        # Every starter is copied alone into a project, so each needs its own file.
+        for name in ("perf.js", "perf_overlay.gd"):
+            copies = glob.glob(os.path.join(ROOT, "plugins", "*", "templates", "**", name), recursive=True)
+            self.assertGreater(len(copies), 1, name)
+            texts = set()
+            for path in copies:
+                with open(path, encoding="utf-8") as handle:
+                    texts.add(handle.read())
+            self.assertEqual(len(texts), 1, f"the copies of {name} differ")
+
     def test_former_name_is_gone(self):
         former = re.compile("c" + r"gs[-_:]|claude[ -]game[ -]" + "station", re.I)
         tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True).stdout.decode("utf-8")

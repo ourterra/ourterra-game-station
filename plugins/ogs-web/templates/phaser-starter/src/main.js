@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { installPerf } from './perf.js';
 
 const WIDTH = 960;
 const HEIGHT = 540;
@@ -79,5 +80,6 @@ new Phaser.Game({
   backgroundColor: '#10161f',
   physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 1200 } } },
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  callbacks: { postBoot: (game) => installPerf({ canvas: game.canvas, name: document.title }) }, // F3, or ?perf
   scene: [Play],
 });

@@ -2,6 +2,16 @@
 
 ## 0.6.0 (unreleased)
 
+### Added
+
+- **Godot starter** (`ogs-godot`): a small complete 3D game with forgiving jumps, a third-person
+  camera, keyboard, mouse, gamepad and touch input, title, pause, settings, saves with a backup,
+  sound buses and synthesized sound, and tests that play the game.
+- **Measuring on the device**: a panel in the browser and Godot starters and in both forest demos
+  records frame times, resolution, draw calls and memory and makes a report to send back
+  (`perf.js`, `perf_overlay.gd`). `playtest.mjs --measure` records the same report.
+- The Godot checker plays the main scene (`--run`) and runs the project's tests (`--test`).
+
 ### Fixed
 
 - The README promised playable starters for Godot, Unity and Unreal. None existed.

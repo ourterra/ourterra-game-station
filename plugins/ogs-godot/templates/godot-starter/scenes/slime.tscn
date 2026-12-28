@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/slime.gd" id="slime"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.36
+height = 0.74
+
+[sub_resource type="SphereShape3D" id="touch_shape"]
+radius = 0.55
+
+[sub_resource type="StandardMaterial3D" id="jelly"]
+albedo_color = Color(0.48, 0.3, 0.68, 1)
+roughness = 0.18
+rim_enabled = true
+rim = 0.6
+rim_tint = 0.6
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.06, 0.05, 0.1, 1)
+roughness = 0.2
+
+[sub_resource type="SphereMesh" id="jelly_mesh"]
+material = SubResource("jelly")
+radius = 0.5
+height = 0.84
+radial_segments = 28
+rings = 14
+
+[sub_resource type="SphereMesh" id="eye_mesh"]
+material = SubResource("white")
+radius = 0.115
+height = 0.23
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="pupil_mesh"]
+material = SubResource("dark")
+radius = 0.06
+height = 0.12
+radial_segments = 10
+rings = 5
+
+[node name="Slime" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("slime")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("shape")
+
+[node name="Touch" type="Area3D" parent="."]
+position = Vector3(0, 0.4, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Touch"]
+shape = SubResource("touch_shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Jelly" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 0.4, 0)
+mesh = SubResource("jelly_mesh")
+
+[node name="LeftEye" type="MeshInstance3D" parent="Model"]
+position = Vector3(-0.17, 0.52, -0.38)
+mesh = SubResource("eye_mesh")
+
+[node name="RightEye" type="MeshInstance3D" parent="Model"]
+position = Vector3(0.17, 0.52, -0.38)
+mesh = SubResource("eye_mesh")
+
+[node name="LeftPupil" type="MeshInstance3D" parent="Model"]
+position = Vector3(-0.16, 0.52, -0.45)
+mesh = SubResource("pupil_mesh")
+
+[node name="RightPupil" type="MeshInstance3D" parent="Model"]
+position = Vector3(0.16, 0.52, -0.45)
+mesh = SubResource("pupil_mesh")

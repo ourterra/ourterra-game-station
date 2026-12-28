@@ -4,6 +4,8 @@
 Static checks always run. With a Godot 4.5+ binary it also imports the project and
 loads every script, shader, scene and resource headless. Running the import writes
 Godot's usual cache (.godot/, *.uid, *.import), as opening the editor would.
+--run plays the main scene without a screen and reports its errors; --test runs
+tests/run_tests.gd, which must print its failures and quit with 1 if there are any.
 
 Exit codes: 0 no errors, 1 errors found, 2 not a Godot project.
 """
@@ -18,6 +20,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK_SCRIPT = os.path.join(HERE, "godot_check.gd")
+TEST_SCRIPT = "tests/run_tests.gd"
 SKIP_DIRS = {".godot", ".git", ".claude", "addons", "build", "builds", "export"}
 
 # Effects missing from a renderer (Godot renderer feature tables, 4.8).
@@ -96,7 +99,8 @@ def check_references(root, errors, warnings):
         text = read(path)
         where = os.path.relpath(path, root).replace(os.sep, "/")
         if path.endswith(".gd"):
-            for target in literal.findall(text):
+            code = re.sub(r"^\s*#.*$", "", text, flags=re.M)  # an example in a comment is not a reference
+            for target in literal.findall(code):
                 if not os.path.exists(res_to_path(root, target)):
                     errors.append(f"{where}: missing file {target}")
             continue
@@ -225,6 +229,49 @@ def engine_check(root, binary, include_addons, timeout):
     return flatten(report["failures"]), [], None, f"Godot {version}: loaded {report['checked']} files"
 
 
+def runtime_errors(output):
+    """The distinct errors in Godot's output, each with the project file it came from."""
+    lines, found = output.splitlines(), {}
+    for number, line in enumerate(lines):
+        match = re.match(r"(?:SCRIPT |USER )?ERROR: (.+)", line.strip())
+        if not match or " at exit" in match.group(1):  # leftovers while closing are not game errors
+            continue
+        place = re.search(r"res://[^)\s]+", " ".join(lines[number + 1:number + 3]))
+        found[f"{place.group(0)[len('res://'):]}: {match.group(1)}" if place else match.group(1)] = None
+    return list(found)
+
+
+def play(root, binary, frames, timeout):
+    """Run the main scene without a screen. Return (errors, not_checked, summary)."""
+    command = [binary, "--headless", "--fixed-fps", "60", "--path", root, "--quit-after", str(frames)]
+    try:
+        result = run(command, timeout)
+    except subprocess.TimeoutExpired:
+        return [f"run: the game did not finish {frames} frames within {timeout} s"], None, ""
+    errors = [f"run: {line}" for line in runtime_errors(result.stdout + "\n" + result.stderr)]
+    if result.returncode != 0 and not errors:
+        errors.append(f"run: the game ended with exit code {result.returncode}")
+    return errors, None, "" if errors else f"run: {frames} frames of the main scene without errors"
+
+
+def run_tests(root, binary, timeout):
+    """Run the project's own test script. Return (errors, not_checked, summary)."""
+    if not os.path.isfile(os.path.join(root, *TEST_SCRIPT.split("/"))):
+        return [], f"tests: the project has no {TEST_SCRIPT}", ""
+    command = [binary, "--headless", "--fixed-fps", "60", "--path", root, "--script", f"res://{TEST_SCRIPT}"]
+    try:
+        result = run(command, timeout)
+    except subprocess.TimeoutExpired:
+        return [f"tests: did not finish within {timeout} s"], None, ""
+    output = result.stdout + "\n" + result.stderr
+    failures = [f"tests: {line.strip()}" for line in output.splitlines() if line.strip().startswith("FAIL")]
+    failures += [f"tests: {line}" for line in runtime_errors(output)]
+    if result.returncode != 0 and not failures:
+        failures.append(f"tests: exit code {result.returncode}: {output.strip()[-300:]}")
+    summary = next((line.strip() for line in result.stdout.splitlines() if re.match(r"\d+ checks?\b", line)), "passed")
+    return failures, None, "" if failures else f"tests: {summary}"
+
+
 def flatten(failures):
     """One line per distinct problem; errors that name their own file keep that name only."""
     lines = {}
@@ -251,7 +298,7 @@ def dotnet_check(root, timeout):
     return sorted(set(lines))[:30] or ["dotnet build failed: " + result.stdout.strip()[-500:]], None
 
 
-def check(root, binary=None, use_engine=True, include_addons=False, timeout=600):
+def check(root, binary=None, use_engine=True, include_addons=False, timeout=600, frames=0, tests=False):
     errors, warnings, not_checked, info = [], [], [], []
     settings = project_settings(read(os.path.join(root, "project.godot")))
     check_settings(root, settings, errors, warnings)
@@ -273,6 +320,15 @@ def check(root, binary=None, use_engine=True, include_addons=False, timeout=600)
                 not_checked.append(f"engine check: {reason}")
             if summary:
                 info.append(summary)
+            steps = []
+            if frames and not reason:
+                steps.append(play(root, binary, frames, timeout))
+            if tests and not reason:
+                steps.append(run_tests(root, binary, timeout))
+            for step_errors, step_reason, step_summary in steps:
+                errors += step_errors
+                not_checked += [step_reason] if step_reason else []
+                info += [step_summary] if step_summary else []
     else:
         not_checked.append("engine check: skipped with --no-engine")
     return {"errors": errors, "warnings": warnings, "not_checked": not_checked, "info": info}
@@ -284,6 +340,8 @@ def main(argv=None):
     parser.add_argument("--godot", help="path to the Godot binary")
     parser.add_argument("--no-engine", action="store_true")
     parser.add_argument("--include-addons", action="store_true")
+    parser.add_argument("--run", type=int, default=0, metavar="FRAMES", help="play the main scene for so many frames")
+    parser.add_argument("--test", action="store_true", help=f"run {TEST_SCRIPT}")
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
@@ -291,7 +349,7 @@ def main(argv=None):
     if not os.path.isfile(os.path.join(root, "project.godot")):
         print(f"ERROR: no project.godot in {root}")
         return 2
-    report = check(root, args.godot, not args.no_engine, args.include_addons, args.timeout)
+    report = check(root, args.godot, not args.no_engine, args.include_addons, args.timeout, args.run, args.test)
     if args.json:
         print(json.dumps(report, indent=2))
     else:

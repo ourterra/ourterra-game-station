@@ -1,5 +1,6 @@
 import { Application, Container, Graphics, Sprite, Text } from 'pixi.js';
 import { createInput } from './input.js';
+import { installPerf } from './perf.js';
 import { createRound } from './rules.js';
 
 const STEP = 1 / 60;
@@ -65,6 +66,8 @@ async function main() {
       : `Gems ${round.score}   Time ${Math.ceil(round.timeLeft)}`;
     if (label.text !== text) label.text = text;
   });
+
+  installPerf({ canvas: app.canvas, name: document.title }); // F3, or ?perf in the address
 
   // Read by the automated playtest (ogs-web/scripts/playtest.mjs). Harmless in production.
   window.__game = {
