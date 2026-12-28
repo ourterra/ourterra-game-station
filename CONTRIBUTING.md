@@ -54,5 +54,10 @@ for p in plugins/*; do claude plugin validate --strict "$p"; done
 
 ## Pull requests
 
+Every change goes through a branch and a pull request, the owner's changes too: people who install the
+station get what is on `main` at that moment, so only checked work belongs there.
+
 Keep them small. Say what you ran and what you could not check. Do not add third-party files
-without their licence and a line in `THIRD_PARTY_NOTICES.md`.
+without their licence and a line in `THIRD_PARTY_NOTICES.md`. The only binary files are PNG and JPG
+pictures (`tests/test_security.py`): models, sounds and fonts are generated or made by the person who
+uses them.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0 (unreleased)
+
+### Fixed
+
+- The README promised playable starters for Godot, Unity and Unreal. None existed.
+- The automated tests on macOS moved to the workflow that is started by hand. GitHub often has no free
+  macOS machine, and a job that never started marked good commits as failed.
+
+### Changed
+
+- Every change now goes through a branch and a pull request, and only checked work reaches `main`.
+
 ## 0.5.0 (2026-12-27)
 
 The first public version.
