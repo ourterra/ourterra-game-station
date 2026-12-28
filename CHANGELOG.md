@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 (unreleased)
+## 0.6.0 (2026-12-28)
 
 ### Added
 
@@ -20,10 +20,11 @@
   version, metre-true texture coordinates and vertex shading. No Blender needed.
 - `templates/godot-street` in `ogs-assets`: a Godot scene made only of generated assets.
 - Tests for all asset generators. The engine checks run the generator commands from the READMEs of
-  both Godot demos and play the scenes with the result.
+  the forest and street demos and play the scenes with the result, the three.js forest included.
 
 ### Fixed
 
+- The interface of the Godot starter is readable on an upright phone.
 - The README promised playable starters for Godot, Unity and Unreal. None existed.
 - The automated tests on macOS moved to the workflow that is started by hand. GitHub often has no free
   macOS machine, and a job that never started marked good commits as failed.

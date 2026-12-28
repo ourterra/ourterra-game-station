@@ -335,7 +335,7 @@ async function main() {
       window.__ready = true;
     }
   });
-  installPerf({ canvas, name: 'Rainy Forest' }); // F3, four taps in the top left corner, or ?perf in the address
+  installPerf({ canvas: renderer.domElement, name: 'Rainy Forest' }); // F3, four taps in the top left corner, or ?perf in the address
 }
 
 main().catch((error) => {

@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "112 skills, 33 agents and 22 tools: a modular game studio for Claude Code. Godot, Unity, Unreal Engine, the web, Defold, Roblox, LÖVE, Bevy, pygame and Ebitengine.",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "plugins": [
     {

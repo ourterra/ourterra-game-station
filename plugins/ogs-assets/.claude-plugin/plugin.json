@@ -1,7 +1,7 @@
 {
   "name": "ogs-assets",
   "displayName": "Ourterra Game Station Assets",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Make your own game assets offline: PBR surfaces, smoke and fire effects, low-poly plants and props, HDR skies, colour LUTs and sounds, plus free asset sources and local AI generation through ComfyUI.",
   "author": { "name": "ourterra" },
   "license": "MIT",

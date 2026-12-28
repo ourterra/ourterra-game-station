@@ -120,7 +120,7 @@ CI runs on every pull request and every push to `main`:
   its own tests; the Godot forest and street demos run with assets generated on the spot; the pygame,
   LÖVE, Defold, Bevy and Ebitengine starters pass their checkers; the Roblox starter is built with
   Rojo, type-checked against the Roblox API and its rules tested with Lune; the Phaser, three.js
-  and PixiJS starters are built and played in Chrome;
+  and PixiJS starters and the three.js forest are built and played in Chrome;
 - code examples compiled: GDScript and Godot shaders with Godot 4.8, C# with the .NET SDK (Unity
   C# for syntax only), JavaScript with Node;
 - `claude plugin validate --strict` for every plugin;

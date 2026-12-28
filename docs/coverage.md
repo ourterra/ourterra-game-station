@@ -8,7 +8,7 @@ Compared on 27 December 2026 with these versions:
 Counts say little about quality. The table lists what each project contains, not how well it works
 with a model; no side-by-side model evaluation has been run.
 
-| | Claude-Code-Game-Studios | awesome-gamedev-agent-skills | Ourterra Game Station 0.5.0 |
+| | Claude-Code-Game-Studios | awesome-gamedev-agent-skills | Ourterra Game Station 0.6.0 |
 |---|---|---|---|
 | Form | project template | skill collection | plugin marketplace, 15 modules |
 | Skills | 78 | 82 and a router | 112 |

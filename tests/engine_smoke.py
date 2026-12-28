@@ -11,7 +11,8 @@ street demos with freshly generated assets; pygame runs on this Python (3.11+ wi
 screen) and luajit; Defold needs BOB_JAR and Java 25; Bevy needs the Rust version in its Cargo.toml;
 Roblox needs rojo, luau-lsp and lune on PATH (ROBLOX_DEFINITIONS may name the type file);
 Ebitengine needs Go and network access to fetch modules; Ebitengine and web need Node,
-with Playwright found through PLAYWRIGHT_PATH for the browser playtests.
+with Playwright found through PLAYWRIGHT_PATH for the browser playtests; web also builds and plays
+the three.js forest with fresh assets.
 """
 import json
 import os
@@ -36,7 +37,10 @@ ENGINES = {
 }
 # Parts that need software a test machine cannot run.
 EXPECTED_GAPS = {"roblox": ("run: play it in Roblox Studio",)}
-WEB_STARTERS = ("phaser", "three", "pixi")
+# web projects: (plugin, template, extra playtest arguments)
+WEB_PROJECTS = [("ogs-web", "phaser-starter", []), ("ogs-web", "three-starter", []), ("ogs-web", "pixi-starter", []),
+                # heavy without a graphics card, so only the lighter version for phones
+                ("ogs-graphics", "three-forest", ["--viewports", "phone", "--load-timeout", "240"])]
 # more projects for an engine's checker: (plugin, template, extra checker arguments)
 MORE_PROJECTS = {"godot": [("ogs-graphics", "godot-forest", ["--run", "60"]),
                            ("ogs-assets", "godot-street", ["--run", "60"])]}
@@ -68,19 +72,17 @@ def playtest(folder, dist, *more):
 
 
 def web(folder):
-    """Build every web starter and play it in a browser."""
+    """Build every web starter and the forest demo, and play them in a browser."""
     problems = []
-    for name in WEB_STARTERS:
-        target = os.path.join(folder, name)
-        shutil.copytree(os.path.join(ROOT, "plugins", "ogs-web", "templates", f"{name}-starter"), target,
-                        ignore=shutil.ignore_patterns("node_modules", "dist"))
+    for plugin, name, more_args in WEB_PROJECTS:
+        target = copy_template(plugin, name, folder)
         steps = [["npm", "install", "--no-audit", "--no-fund"], ["npm", "run", "build"]]
         if os.path.isdir(os.path.join(target, "tests")):
             steps.append(["npm", "test"])
-        found = []
+        found = make_assets(target)
         for step in steps:
             found = found or shell(step, target)
-        found = found or playtest(target, "dist", "--measure", "1")
+        found = found or playtest(target, "dist", "--measure", "1", *more_args)
         problems += [f"{name}: {problem}" for problem in found]
     return problems
 
@@ -88,15 +90,17 @@ def web(folder):
 def copy_template(plugin, name, folder):
     target = os.path.join(folder, name)
     shutil.copytree(os.path.join(ROOT, "plugins", plugin, "templates", name), target,
-                    ignore=shutil.ignore_patterns("__pycache__", "target", ".godot"))
+                    ignore=shutil.ignore_patterns("__pycache__", "target", ".godot", "node_modules", "dist"))
     return target
 
 
 def make_assets(target):
     """Run the generator commands from a template's README, so they are tested as well."""
-    problems = []
-    with open(os.path.join(target, "README.md"), encoding="utf-8") as handle:
-        lines = [line for line in handle if line.startswith('python3 "$ASSETS/')]
+    problems, lines = [], []
+    readme = os.path.join(target, "README.md")
+    if os.path.isfile(readme):
+        with open(readme, encoding="utf-8") as handle:
+            lines = [line for line in handle if line.startswith('python3 "$ASSETS/')]
     for line in lines:
         name, *arguments = shlex.split(line.replace("$ASSETS/", ""))[1:]
         script = os.path.join(ROOT, "plugins", "ogs-assets", "scripts", name)

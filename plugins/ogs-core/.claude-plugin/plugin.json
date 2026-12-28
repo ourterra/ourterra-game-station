@@ -1,7 +1,7 @@
 {
   "name": "ogs-core",
   "displayName": "Ourterra Game Station Core",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Workflow skills, safety hooks, a code reviewer and project templates for making games with Claude Code.",
   "author": {
     "name": "ourterra"
