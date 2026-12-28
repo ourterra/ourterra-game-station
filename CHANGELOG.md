@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.2 (2026-12-28)
+
+### Fixed
+
+- `ogs-roblox:setup`: `rokit install` stopped at a question that Claude cannot answer. The skill now trusts
+  the three pinned tools first, after the person's yes.
+
+### Added
+
+- How to install the station in the desktop app and from a terminal.
+- The manual workflow installs the station from GitHub with Claude Code on Windows and macOS and sets up a
+  Roblox game with the commands of the skill, with nobody at the keyboard.
+
 ## 0.6.1 (2026-12-28)
 
 ### Added

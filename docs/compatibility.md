@@ -12,7 +12,7 @@ The tables were checked on 27 and 28 December 2026 on Linux (x86-64, no GPU).
 | three.js / Vite | 0.188.0 / 8.4 | web templates built and run in headless Chrome |
 | Phaser | 4.3.0 | starter built and run in headless Chrome |
 | PixiJS | 8.24.0 | starter rule tests; built and played in headless Chrome at desktop and phone size |
-| Rojo, luau-lsp, Lune | 7.8.1, 1.71.0, 0.11.2 | Roblox starter built, type-checked and tested; not played in Studio; Rokit install not run |
+| Rojo, luau-lsp, Lune | 7.8.1, 1.71.0, 0.11.2 | Roblox starter built, type-checked and tested; tools installed with Rokit on Windows; not played in Studio |
 | Go, Ebitengine | 1.27.5, 2.10.7 | tests; builds for Windows, macOS, Linux and browser; run under a virtual screen; browser build played in Chrome |
 | pygame-ce | 2.5.9 | starter run without a screen, tests, desktop package; web build (pygbag) not verified |
 | LÖVE | 11.5 | starter run under a virtual screen, tests, `.love` and desktop packaging; love.js page with keyboard, and fitted to phone screens with touch |

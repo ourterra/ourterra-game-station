@@ -137,8 +137,9 @@ CI runs on every pull request and every push to `main`:
 
 The workflow "Engines on Windows and macOS", started by hand, runs the same real-engine checks on
 GitHub's Windows and Apple Silicon macOS machines, and the automated tests on macOS. All of them have
-passed on both. The Windows
-machine has no graphics card, so LÖVE runs there with Mesa's software OpenGL.
+passed on both. The Windows machine has no graphics card, so LÖVE runs there with Mesa's software OpenGL.
+The workflow also does what a new user does: it installs the station from GitHub with Claude Code and sets
+up a Roblox game with the commands of the skill. That has passed on Windows.
 
 Checked by hand on Linux:
 
@@ -157,11 +158,10 @@ Checked by hand on Linux:
 Measured by hand on one iPhone, in the web view of the Claude app: the Godot starter and the three.js
 forest hold 60 frames per second for 20 seconds ([numbers](docs/compatibility.md#measured-on-a-phone)).
 
-Not tested: a physical Mac or Windows PC; the plugins inside Claude Code on macOS or Windows; how fast
-the games run on any other device (the starters contain a panel that measures it); apps built for
+Not tested: a physical Mac or Windows PC; working with the plugins in Claude Code on macOS or Windows; how
+fast the games run on any other device (the starters contain a panel that measures it); apps built for
 phones; desktop, Android and iOS exports of the Godot starter; the Roblox starter inside
-Roblox Studio (and installing its tools with Rokit); Unity and Unreal inside their editors; Unreal
-C++ compilation; generation with real AI models; whether Claude picks the intended skill for a
+Roblox Studio; Unity and Unreal inside their editors; Unreal C++ compilation; generation with real AI models; whether Claude picks the intended skill for a
 request (a trigger evaluation is included, but has not been run:
 `python3 evals/run_triggers.py --limit 5`, on Windows `py -3 evals\run_triggers.py --limit 5`; it
 uses your account).
