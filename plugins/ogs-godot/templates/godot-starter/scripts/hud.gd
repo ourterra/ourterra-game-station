@@ -7,6 +7,7 @@ const EMPTY_COLOR: Color = Color(1.0, 1.0, 1.0, 0.22)
 
 var _hearts: int = RoundRules.MAX_HEARTS
 
+@onready var _margin: Control = $Margin
 @onready var _score: Label = %Score
 @onready var _combo: Label = %Combo
 @onready var _time: Label = %Time
@@ -35,6 +36,7 @@ func show_round(rules: RoundRules) -> void:
 func pop(text: String, from: Vector2) -> void:
 	var label := Label.new()
 	label.text = text
+	label.theme = _margin.theme  # a control right under a CanvasLayer inherits no theme
 	label.theme_type_variation = &"PopLabel"
 	add_child(label)
 	label.position = from - label.get_minimum_size() * 0.5

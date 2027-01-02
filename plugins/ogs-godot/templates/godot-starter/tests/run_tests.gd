@@ -153,6 +153,9 @@ func _test_play() -> void:
 	firefly.place(player.global_position + Vector3.UP * 0.8, 0.0)
 	await _seconds(0.3)
 	_expect(game.rules.collected >= 1 and game.rules.score >= 10, "touching a firefly scores")
+	var message: Label = game.hud.get_child(-1)
+	var message_size: int = game.hud.get_node("%Combo").get_theme_font_size("font_size")
+	_expect(message.text.begins_with("+") and message.get_theme_font_size("font_size") == message_size, "the points appear in the style of the interface")
 	await _seconds(1.2)
 	_expect(firefly.global_position.distance_to(player.global_position) > 2.0, "the firefly comes back elsewhere")
 
