@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.3 (2027-01-02)
+
+### Fixed
+
+- Godot starter: the points and "Squash!" appeared small and white instead of in the golden style of the
+  interface, hard to read on a phone.
+
 ## 0.6.2 (2026-12-28)
 
 ### Fixed
